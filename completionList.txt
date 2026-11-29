@@ -1115,6 +1115,7 @@ RANGED WEAPONS:
 (^) Riven Splitter
 (^) Shardcannon
 (^) Shimmershot
+(X) Shrapnel Slugger
 (^) Sleetfire
 (^) Sunflower Seed Shooter
 (^) Tactical SMG
@@ -1329,7 +1330,7 @@ NO POST-ML CONTENT YET.
 EXPLOSIVE WEAPONS:
 |---
 (^) Abrasion Blaster
-(^) Ace Shrapnel
+(␡) Ace Shrapnel
 (^) Ameballoon
 (^) Bang Snap
 (^) Bloombomb
