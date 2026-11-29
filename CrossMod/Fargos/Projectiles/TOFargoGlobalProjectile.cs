@@ -1,4 +1,5 @@
 ﻿using Fargowiltas.Projectiles.Explosives;
+using MonoMod.Cil;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -16,12 +17,21 @@ namespace Origins.CrossMod.Fargos.Projectiles {
 			}
 		}
 		public override void SetDefaults(Projectile proj) {
-			if (projectileTypes.ContainsKey(proj.type)) proj.MakeExplosive(projectileTypes[proj.type]);
+			if (projectileTypes.TryGetValue(proj.type, out DamageClass value)) proj.MakeExplosive(value);
 		}
 
 		[NoJIT]
 		public static void FargosProjectile(GlobalProjectile self) {
-			self.SetExplosiveData<ShurikenProj>(DamageClasses.ThrownExplosive, homingMulti: 0, priority: ProjectileExtensions.TurretTargetPriority.none);
+			self.SetExplosiveData<ShurikenProj>(DamageClasses.ThrownExplosive, 12, 1, 0, priority: ProjectileExtensions.TurretTargetPriority.none);
+			Origins.ExplosiveBaseDamage.Add(ModContent.ProjectileType<ShurikenProj>(), 23);
+
+			MonoModHooks.Modify(typeof(ShurikenProj).GetMethod(nameof(ModProjectile.OnKill)), iL => {
+				ILCursor c = new(iL);
+				c.GotoNext(MoveType.After, inst => inst.MatchCall<WorldGen>("CanKillTile"));
+				c.EmitLdarg0();
+				c.EmitDelegate(CanSplodeTiles);
+			});
 		}
+		public static bool CanSplodeTiles(bool CanKillTile, Projectile proj) => CanKillTile && !Main.player[proj.owner].OriginPlayer().pincushion;
 	}
 }
