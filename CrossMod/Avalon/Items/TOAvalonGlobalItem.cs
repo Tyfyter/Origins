@@ -1,6 +1,7 @@
 ﻿using Avalon.Common;
 using Avalon.Items.Weapons.Magic.Other;
 using Avalon.Items.Weapons.Magic.Wands;
+using Avalon.Items.Weapons.Melee.Swords;
 using Avalon.ModSupport.MLL.Items;
 using Origins.Items.Materials;
 using System;
@@ -33,10 +34,16 @@ namespace Origins.CrossMod.Avalon.Items {
 				statsModified = true;
 			}
 
+			if (item.IsType<AeonsEternity>() || item.IsType<TrueAeonsEternity>()) {
+				item.MakeExplosive();
+				statsModified = true;
+			}
+
 			if (item.IsType<AcidBomb>() || item.IsType<BloodBomb>()) {
 				item.ammo = ItemID.Bomb;
 				item.MakeExplosive(DamageClasses.ThrownExplosive);
 				item.notAmmo = true;
+				item.noMelee = true;
 				statsModified = true;
 			}
 

@@ -38,6 +38,10 @@ namespace Origins.CrossMod.Avalon.Projectiles {
 		public static void Projectiles(GlobalProjectile self) {
 			self.SetExplosiveData<Blahcket>();
 			self.SetExplosiveData<BoomlashProj>();
+			self.SetExplosiveData<AeonStar>(homingMulti: 0, priority: PE.TurretTargetPriority.shiny);
+			self.SetExplosiveData<TrueAeonStar>(homingMulti: 0, priority: PE.TurretTargetPriority.shiny);
+			self.SetExplosiveData<TrueAeonStarShard>(32, 1, 5, 1, PE.TurretTargetPriority.shiny);
+			self.SetExplosiveData<AeonExplosion>(homingMode: 0, priority: PE.TurretTargetPriority.none, noMultishot: true);
 			self.SetExplosiveData<MagicGrenadeProj>(32);
 			self.SetExplosiveData<MagicGrenadeBoom>(homingMulti: 0, priority: PE.TurretTargetPriority.none, noMultishot: true);
 			int acidBomb = ProjectileType<AcidBombProj>();
