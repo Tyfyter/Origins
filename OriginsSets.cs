@@ -254,6 +254,19 @@ namespace Origins {
 				ProjectileID.LavaGrenade, 2,
 				ProjectileID.HoneyGrenade, 2
 			);
+			public static int[] NotExplodeOnNPCContact { get; } = ProjectileID.Sets.Factory.CreateNamedSet(nameof(NotExplodeOnNPCContact))
+			.Description("Should this explosive not explode upon contact with NPCs")
+			.RegisterIntSet(0,
+				ProjectileID.Bomb, 32,
+				ProjectileID.StickyBomb, 32,
+				ProjectileID.Dynamite, 32,
+				ProjectileID.StickyDynamite, 32,
+				ProjectileID.BombFish, 32,
+				ProjectileID.DryBomb, 32,
+				ProjectileID.WetBomb, 32,
+				ProjectileID.LavaBomb, 32,
+				ProjectileID.HoneyBomb, 32
+			);
 			public static bool[] CanBeDeflected { get; } = ProjectileID.Sets.Factory.CreateNamedSet(nameof(CanBeDeflected))
 			.Description("Controls whether compatible projectile deflection and reflection effects will affect the projectile")
 			.RegisterBoolSet(true,

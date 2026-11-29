@@ -76,6 +76,7 @@ namespace Origins.Items {
 				item.ammo = ItemID.Bomb;
 				item.DamageType = DamageClasses.ThrownExplosive;
 				item.notAmmo = true;
+				item.noMelee = true;
 				statsModified = true;
 				break;
 

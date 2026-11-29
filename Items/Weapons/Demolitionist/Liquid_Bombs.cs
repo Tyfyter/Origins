@@ -79,6 +79,11 @@ namespace Origins.Projectiles.Weapons {
 		public override LocalizedText DisplayName => Item.DisplayName;
 		public override string Texture => Item.Texture;
 		protected override bool CloneNewInstances => true;
+		public override void SetStaticDefaults() {
+			this.SetupTripwireValues(12, 1);
+			Origins.DamageModOnHit[Type] = true;
+			OriginsSets.Projectiles.NotExplodeOnNPCContact[Type] = 32;
+		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.LavaBomb);
 			Projectile.aiStyle = ProjAIStyleID.Explosive;

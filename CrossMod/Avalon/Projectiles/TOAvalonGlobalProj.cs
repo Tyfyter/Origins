@@ -48,10 +48,12 @@ namespace Origins.CrossMod.Avalon.Projectiles {
 			self.SetExplosiveData(acidBomb, DamageClasses.ThrownExplosive, 12, 1);
 			Origins.ExplosiveBaseDamage.Add(acidBomb, 70);
 			Origins.DamageModOnHit[acidBomb] = true;
+			OriginsSets.Projectiles.NotExplodeOnNPCContact[acidBomb] = 32;
 			int bloodBomb = ProjectileType<BloodBombProj>();
 			self.SetExplosiveData(bloodBomb, DamageClasses.ThrownExplosive, 12, 1);
 			Origins.ExplosiveBaseDamage.Add(bloodBomb, 70);
 			Origins.DamageModOnHit[bloodBomb] = true;
+			OriginsSets.Projectiles.NotExplodeOnNPCContact[bloodBomb] = 32;
 			self.SetExplosiveData<AcidGrenadeProj>(32, 2);
 			self.SetExplosiveData<AcidMineProj>(32, 2);
 			self.SetExplosiveData<AcidRocketProj>(32, 2);

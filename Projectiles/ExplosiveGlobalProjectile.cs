@@ -242,20 +242,8 @@ namespace Origins.Projectiles {
 					hitbox.Inflate((int)(modifier.ApplyTo(hitbox.Width) - hitbox.Width), (int)(modifier.ApplyTo(hitbox.Height) - hitbox.Height));
 				}
 			}
-			switch (projectile.type) {
-				case ProjectileID.Bomb:
-				case ProjectileID.StickyBomb:
-				case ProjectileID.Dynamite:
-				case ProjectileID.StickyDynamite:
-				case ProjectileID.BombFish:
-				case ProjectileID.DryBomb:
-				case ProjectileID.WetBomb:
-				case ProjectileID.LavaBomb:
-				case ProjectileID.HoneyBomb:
-				if (hitbox.Width < 32) {
-					hitbox = default;
-				}
-				break;
+			if (hitbox.Width < OriginsSets.Projectiles.NotExplodeOnNPCContact[projectile.type]) {
+				hitbox = default;
 			}
 		}
 		public override bool? Colliding(Projectile projectile, Rectangle projHitbox, Rectangle targetHitbox) {
