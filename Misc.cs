@@ -6516,34 +6516,35 @@ namespace Origins {
 			OriginsSets.Projectiles.HomingEffectivenessMultiplier[type] = multiplier;
 			OriginsSets.Projectiles.HomingEffectivenessMode[type] = mode;
 		}
-		public static void SetExplosiveData(int type, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low) {
+		public static void SetExplosiveData(int type, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) {
 			SetupTripwireValues(type, tripwireRange, tripwireStyle);
 			SetupTurretTargetPriorities(type, priority);
 			SetupHoming(type, homingMulti, homingMode);
+			OriginsSets.Projectiles.NoMultishot[type] = noMultishot;
 		}
-		public static void SetExplosiveData<TExplosive>(int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low) where TExplosive : ModProjectile {
-			SetExplosiveData(ModContent.ProjectileType<TExplosive>(), tripwireRange, tripwireStyle, homingMulti, homingMode, priority);
+		public static void SetExplosiveData<TExplosive>(int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) where TExplosive : ModProjectile {
+			SetExplosiveData(ModContent.ProjectileType<TExplosive>(), tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
-		public static void SetExplosiveData(this GlobalProjectile self, int type, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low) {
+		public static void SetExplosiveData(this GlobalProjectile self, int type, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) {
 			FieldInfo? projectileTypes = self.GetType().GetField("projectileTypes", BindingFlags.Static | BindingFlags.Public | BindingFlags.DeclaredOnly);
 			if (projectileTypes is FieldInfo id) {
 				if (id.FieldType == typeof(HashSet<int>)) (id.GetValue(null) as HashSet<int>).Add(type);
 				if (id.FieldType == typeof(Dictionary<int, DamageClass>)) (id.GetValue(null) as Dictionary<int, DamageClass>).Add(type, null);
 			}
-			SetExplosiveData(type, tripwireRange, tripwireStyle, homingMulti, homingMode, priority);
+			SetExplosiveData(type, tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
-		public static void SetExplosiveData(this GlobalProjectile self, int type, DamageClass damageClass, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low) {
+		public static void SetExplosiveData(this GlobalProjectile self, int type, DamageClass damageClass, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) {
 			FieldInfo? projectileTypes = self.GetType().GetField("projectileTypes", BindingFlags.Static | BindingFlags.Public | BindingFlags.DeclaredOnly);
 			if (projectileTypes is FieldInfo id) {
 				if (id.FieldType == typeof(Dictionary<int, DamageClass>)) (id.GetValue(null) as Dictionary<int, DamageClass>).Add(type, damageClass);
 			}
-			SetExplosiveData(type, tripwireRange, tripwireStyle, homingMulti, homingMode, priority);
+			SetExplosiveData(type, tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
-		public static void SetExplosiveData<TExplosive>(this GlobalProjectile self, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low) where TExplosive : ModProjectile {
-			self.SetExplosiveData(ModContent.ProjectileType<TExplosive>(), tripwireRange, tripwireStyle, homingMulti, homingMode, priority);
+		public static void SetExplosiveData<TExplosive>(this GlobalProjectile self, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) where TExplosive : ModProjectile {
+			self.SetExplosiveData(ModContent.ProjectileType<TExplosive>(), tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
-		public static void SetExplosiveData<TExplosive>(this GlobalProjectile self, DamageClass damageClass, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low) where TExplosive : ModProjectile {
-			self.SetExplosiveData(ModContent.ProjectileType<TExplosive>(), damageClass, tripwireRange, tripwireStyle, homingMulti, homingMode, priority);
+		public static void SetExplosiveData<TExplosive>(this GlobalProjectile self, DamageClass damageClass, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low,bool noMultishot = false) where TExplosive : ModProjectile {
+			self.SetExplosiveData(ModContent.ProjectileType<TExplosive>(), damageClass, tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
 	}
 	public static class ContentExtensions {

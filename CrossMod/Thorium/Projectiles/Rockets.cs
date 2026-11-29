@@ -29,7 +29,8 @@ namespace Origins.CrossMod.Thorium.Projectiles {
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 3;
 			AmmoID.Sets.SpecificLauncherAmmoProjectileMatches.GetOrAdd(ModContent.ItemType<TheJavelin>()).Add(Item.Type, Type);
-			Projectile.SetupTripwireValues(16);
+			this.SetupTripwireValues(16);
+			this.SetupHoming(0.3f);
 			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
@@ -108,7 +109,7 @@ namespace Origins.CrossMod.Thorium.Projectiles {
 		protected override bool CloneNewInstances => true;
 		public override void SetStaticDefaults() {
 			AmmoID.Sets.SpecificLauncherAmmoProjectileMatches.GetOrAdd(ModContent.ItemType<IllumiteBarrage>()).Add(Item.Type, Type);
-			Projectile.SetupTripwireValues(48, 1);
+			this.SetupTripwireValues(48, 1);
 			Defensive_Turret.OohShiny[Type] = true;
 		}
 		public override void SetDefaults() {
@@ -183,7 +184,7 @@ namespace Origins.CrossMod.Thorium.Projectiles {
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 2;
 			AmmoID.Sets.SpecificLauncherAmmoProjectileMatches.GetOrAdd(ModContent.ItemType<MicroLauncher>()).Add(Item.Type, Type);
-			Projectile.SetupTripwireValues(36, 1);
+			this.SetupTripwireValues(36, 1);
 			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
@@ -260,7 +261,7 @@ namespace Origins.CrossMod.Thorium.Projectiles {
 		protected override bool CloneNewInstances => true;
 		public override void SetStaticDefaults() {
 			AmmoID.Sets.SpecificLauncherAmmoProjectileMatches.GetOrAdd(ModContent.ItemType<BuffaloLauncher>()).Add(Item.Type, Type);
-			Projectile.SetupTripwireValues(48, 1);
+			this.SetupTripwireValues(48, 1);
 			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
