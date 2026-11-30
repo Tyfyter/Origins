@@ -11,9 +11,8 @@ namespace Origins.Items.Accessories {
 		];
 		public override void SetStaticDefaults() {
 			AmmoID.Sets.SpecificLauncherAmmoProjectileFallback[Type] = ItemID.RocketLauncher;
-			glowmask = Origins.AddGlowMask(this);
+			Origins.AddGlowMask(this);
         }
-        static short glowmask;
         public override void SetDefaults() {
 			Item.DefaultToAccessory(38, 20);
 			Item.value = Item.sellPrice(gold: 5);
@@ -25,21 +24,20 @@ namespace Origins.Items.Accessories {
 			Item.shootSpeed = 5;
 			Item.useAmmo = AmmoID.Rocket;
 			Item.UseSound = SoundID.Item61;
-            Item.glowMask = glowmask;
         }
 		public override void AddRecipes() {
 			CreateRecipe()
             .AddIngredient(ItemID.TitanGlove)
-            .AddIngredient(ModContent.ItemType<Destructive_Claws>())
-			.AddIngredient(ModContent.ItemType<Gun_Glove>())
+            .AddIngredient<Destructive_Claws>()
+			.AddIngredient<Gun_Glove>()
             .AddTile(TileID.TinkerersWorkbench)
 			.Register();
 		}
 		public override void UpdateEquip(Player player) {
-			OriginPlayer originPlayer = player.GetModPlayer<OriginPlayer>();
+			OriginPlayer originPlayer = player.OriginPlayer();
 			player.GetAttackSpeed(DamageClasses.Explosive) += 0.1f;
-            player.GetModPlayer<OriginPlayer>().explosiveBlastRadius += 0.15f;
 			player.GetKnockback(DamageClasses.Explosive) += 0.2f;
+            originPlayer.explosiveBlastRadius += 0.15f;
             originPlayer.explosiveThrowSpeed += 0.25f;
             originPlayer.destructiveClaws = true;
 			originPlayer.gunGlove = true;

@@ -619,7 +619,7 @@ ACCESSORIES:
 (^) Automated Returns Handler
 (^) Bark Shield
 (^) Binding Book
-(#, ^2) Blast Miner's Glove !!!
+(☻) Blast Miner's Glove !!!
 (^) Blast-Proof Core
 (^) Blast-Resistant Plate
 (#2, ^2) Blood Donor Bag !!! (missing ally boost effect)
@@ -628,7 +628,7 @@ ACCESSORIES:
 (^) Bomb Charm
 (^) Bomb Charm of Regeneration
 (^) Bomb Handling Device
-(#, ^2) Bomb-Throwing Bomb Throwing Glove !!!
+(♦) Bomb-Throwing Bomb Throwing Glove !!!
 (^) Boomerang Magnet
 (^) Breathing Unit
 (^) Brine-Leafed Clover
@@ -667,7 +667,7 @@ ACCESSORIES:
 (^) Eitrite Gun Magazine
 (^) Eitrite Watch
 (^) Evil Bar Gun Magazines
-(#, ^2) Excavator's Glove !!!
+(☻) Excavator's Glove !!!
 (^) Exo-Arm
 (^) Exo-Legs
 (^) Exo-Suit
@@ -703,7 +703,7 @@ ACCESSORIES:
 (X) Helpful Cloak
 (^) Hive Jacket
 (^) I-WTPA Standard
-(#, ^2) Industrial-Grade Arm !!!
+(☻) Industrial-Grade Arm !!!
 (^) Infusion Bag
 (^) Iron Lung
 (^) IV Bag

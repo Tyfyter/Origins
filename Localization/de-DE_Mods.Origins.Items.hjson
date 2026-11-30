@@ -908,7 +908,7 @@ Pneumatic_Bomb_Thrower: {
 	// DisplayName: Pneumatic Bomb Thrower
 	/* Tooltip:
 		'''
-		50% increased explosive throwing velocity
+		+50% increased explosive throwing velocity
 		Also commonly referred to as the 'True Bomb Yeeter'
 		''' */
 }
@@ -8903,5 +8903,35 @@ Demolisher_Jacket: {
 		{$Flak_Jacket.Tooltip}
 		Periodically explode while in danger
 		Explosives will detonate near enemies
+		''' */
+}
+
+Blast_Miner_Glove: {
+	// DisplayName: Blast Miner's Glove
+	/* Tooltip:
+		'''
+		+15% explosive velocity
+		+10% chance to not consume ammo
+		''' */
+}
+
+Bomb_Throwing_Bomb_Throwing_Glove: {
+	// DisplayName: Bomb-Throwing Bomb Throwing Glove
+	/* Tooltip:
+		'''
+		{$Blast_Miner_Glove.Tooltip}
+		Shoots grenades or bombs as you swing
+		''' */
+}
+
+// Excavators_Glove.DisplayName: Excavator's Glove
+
+Industrial_Grade_Arm: {
+	// DisplayName: Industrial-Grade Arm
+	/* Tooltip:
+		'''
+		{$Blast_Miner_Glove.Tooltip}
+		+50% increased explosive throwing velocity
+		{$Hazard_Charm.Tooltip}
 		''' */
 }
