@@ -15,7 +15,7 @@ namespace Origins.Items.Accessories {
 			OriginsSets.Armor.Front.DrawsInNeckLayer[Item.frontSlot] = true;
 		}
 		public override void SetDefaults() {
-			Item.DefaultToAccessory(20, 34);
+			Item.DefaultToAccessory(34, 30);
 			Item.damage = 81;
 			Item.knockBack = 4f;
 			Item.defense = 3;
