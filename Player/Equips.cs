@@ -128,20 +128,7 @@ namespace Origins {
 			}
 			if (blizzardwalkerJacket) {
 				if (blizzardwalkerActiveTime < Blizzardwalkers_Jacket.max_active_time) {
-					bool blizzardwalkerDanger = false;
-					if (Player.nearbyActiveNPCs > 0) {
-						const int range = 16 * 15;
-						const int rangeSQ = range * range;
-						const int bossRange = 16 * 45;
-						const int bossRangeSQ = bossRange * bossRange;
-						for (int i = 0; i < Main.maxNPCs; i++) {
-							NPC npc = Main.npc[i];
-							if (npc.active && npc.damage > 0 && npc.npcSlots > 0 && Player.DistanceSQ(npc.Center) <= ((npc.boss || NPCID.Sets.ShouldBeCountedAsBoss[npc.type]) ? bossRangeSQ : rangeSQ)) {
-								blizzardwalkerDanger = true;
-							}
-						}
-					}
-					if (blizzardwalkerDanger) {
+					if (Player.IsInDanger(15, 45, false, true)) {
 						const int decayRate = 6;
 						if (blizzardwalkerActiveTime > decayRate) {
 							blizzardwalkerActiveTime -= decayRate;
@@ -170,6 +157,16 @@ namespace Origins {
 							});
 						}
 					}
+				}
+			}
+			if (demoJacket && flakJacketItem is not null) {
+				if (demoJacketActiveTime < Demolisher_Jacket.max_active_time) {
+					if (Player.IsInDanger(10, 20, false, true)) {
+						demoJacketActiveTime++;
+					} else demoJacketActiveTime.Cooldown();
+				} else {
+					Flak_Jacket.DoFlakExplosion(Player, Player.GetSource_Accessory(flakJacketItem), demoJacketItem);
+					demoJacketActiveTime = 0;
 				}
 			}
 			if (Player.miscEquips[3]?.ModItem is Ravel ravel) {

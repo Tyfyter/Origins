@@ -4076,6 +4076,45 @@ namespace Origins {
 				return instr.Operand;
 			});
 		}
+		/// <summary>
+		/// Checks if the player is within range of an <see cref="Terraria.NPC"/> that can hurt the player
+		/// </summary>
+		/// <param name="player">the <see cref="Terraria.Player"/> to check from</param>
+		/// <param name="range">the range to check for <see cref="Terraria.NPC"/>s, premultiplied by 16</param>
+		/// <param name="bossRange">the range to check for bosses, premultiplied by 16</param>
+		/// <param name="includeProjectiles">Also check for <see cref="Terraria.Projectile"/>s that can hurt the player</param>
+		/// <param name="pvp">Also check for other <see cref="Terraria.Player"/>s that are on an opposing team, if <paramref name="includeProjectiles"/> is true that'll also look for <see cref="Terraria.Projectile"/>s that're from players in opposing teams</param>
+		/// <returns></returns>
+		public static bool IsInDanger(this Player player, int range, int bossRange, bool includeProjectiles = false, bool pvp = false) {
+			int Range = 16 * range;
+			int RangeSQ = Range * Range;
+			if (player.nearbyActiveNPCs > 0) {
+				int BossRange = 16 * bossRange;
+				int BossRangeSQ = BossRange * BossRange;
+				for (int i = 0; i < Main.maxNPCs; i++) {
+					NPC npc = Main.npc[i];
+					bool isBoss = npc.boss || NPCID.Sets.ShouldBeCountedAsBoss[npc.type];
+					float checkRange = isBoss ? BossRangeSQ : RangeSQ;
+					if (npc.active && npc.damage > 0 && !npc.friendly && npc.npcSlots > 0 && player.DistanceSQ(npc.Center) <= checkRange) {
+						return true;
+					}
+				}
+			}
+			if (includeProjectiles) {
+				for (int i = 0; i < Main.maxProjectiles; i++) {
+					Projectile proj = Main.projectile[i];
+					if (proj.active && proj.damage > 0 && (proj.hostile || (Main.player[proj.owner].InOpposingTeam(player) && proj.owner != player.whoAmI && pvp)) && player.DistanceSQ(proj.Center) <= RangeSQ) {
+						return true;
+					}
+				}
+			}
+			if (pvp) {
+				foreach (Player otherPlayer in player.HostilePlayers()) {
+					if (player.DistanceSQ(otherPlayer.MountedCenter) <= RangeSQ) return true;
+				}
+			}
+			return false;
+		}
 	}
 	public static class ShopExtensions {
 		public static NPCShop InsertAfter<T>(this NPCShop shop, int targetItem, params Condition[] condition) where T : ModItem =>
@@ -6543,7 +6582,7 @@ namespace Origins {
 		public static void SetExplosiveData<TExplosive>(this GlobalProjectile self, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) where TExplosive : ModProjectile {
 			self.SetExplosiveData(ModContent.ProjectileType<TExplosive>(), tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
-		public static void SetExplosiveData<TExplosive>(this GlobalProjectile self, DamageClass damageClass, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low,bool noMultishot = false) where TExplosive : ModProjectile {
+		public static void SetExplosiveData<TExplosive>(this GlobalProjectile self, DamageClass damageClass, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) where TExplosive : ModProjectile {
 			self.SetExplosiveData(ModContent.ProjectileType<TExplosive>(), damageClass, tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
 	}

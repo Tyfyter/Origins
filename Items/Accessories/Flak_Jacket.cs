@@ -1,10 +1,10 @@
 ﻿using Origins.Dev;
 using Origins.Items.Weapons.Ranged;
 using Origins.Projectiles;
-using PegasusLib;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -32,6 +32,22 @@ namespace Origins.Items.Accessories {
 			player.OriginPlayer().flakJacketItem = Item;
 		}
 		public override bool WeaponPrefix() => true;
+		public static void DoFlakExplosion(Player player, IEntitySource source, Item jacket = null) {
+			OriginPlayer oP = player.OriginPlayer();
+			jacket ??= oP.flakJacketItem;
+			if (!(jacket?.IsAir ?? true)) {
+				int damage = player.GetWeaponDamage(jacket);
+				float knockback = player.GetWeaponKnockback(jacket);
+				player.SpawnProjectile(
+					source,
+					player.MountedCenter,
+					Vector2.Zero,
+					jacket.shoot,
+					damage,
+					knockback
+				);
+			}
+		}
 	}
 	public class Flak_Jacket_Explosion : ExplosionProjectile {
 		public override DamageClass DamageType => DamageClasses.Explosive;

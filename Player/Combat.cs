@@ -969,18 +969,7 @@ namespace Origins {
 					barkShieldItem.TurnToAir(true);
 				}
 			}
-			if (!(flakJacketItem?.IsAir ?? true)) {
-				int damage = Player.GetWeaponDamage(flakJacketItem);
-				float knockback = Player.GetWeaponKnockback(flakJacketItem);
-				Player.SpawnProjectile(
-					Player.GetSource_Accessory_OnHurt(flakJacketItem, info.DamageSource),
-					Player.MountedCenter,
-					Vector2.Zero,
-					flakJacketItem.shoot,
-					damage,
-					knockback
-				);
-			}
+			Flak_Jacket.DoFlakExplosion(Player, Player.GetSource_Accessory_OnHurt(flakJacketItem, info.DamageSource));
 			if (flakDashJacketItem is not null) flakDashJacketHit = info.DamageSource;
 			if (fullSend && info.DamageSource.SourceOtherIndex == OtherDeathReasonID.Fall) {
 				const float maxDist = 240 * 240;

@@ -436,6 +436,10 @@ namespace Origins {
 		public bool drippedIt;
 		[AutoReset] public bool hiveJacket;
 		[AutoReset] public bool bloodRobot;
+		public bool demoJacket;
+		public int demoJacketActiveTime = 0;
+		[AutoReset] public Item demoJacketItem;
+
 		#endregion
 
 		#region explosive stats
@@ -1165,6 +1169,8 @@ namespace Origins {
 				ResetLaserTag();
 			}
 			laserTagVest = false;
+			if (!demoJacket) demoJacketActiveTime = 0;
+			demoJacket = false;
 
 			flaskBile = false;
 			flaskSalt = false;

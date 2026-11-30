@@ -8895,3 +8895,13 @@ Hive_Jacket: {
 }
 
 // Druidic_Bee_Cloak.DisplayName: Druidic Bee Cloak
+
+Demolisher_Jacket: {
+	// DisplayName: Demolisher Jacket
+	/* Tooltip:
+		'''
+		{$Flak_Jacket.Tooltip}
+		Periodically explode while in danger
+		Explosives will detonate near enemies
+		''' */
+}
