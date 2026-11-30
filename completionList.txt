@@ -2354,7 +2354,7 @@ CROSS-MOD CONTENT:
 (X) Fargo's Unlimited ammo items
 (々) High-powered Green Laser !!!
 (X) Laden Pressure Incantation
-(々) Mech Figurine !!!
+(☻) Mech Figurine !!!
 (^) Keytar
 (^) Riven Chest
 (^) Riven Renewal
