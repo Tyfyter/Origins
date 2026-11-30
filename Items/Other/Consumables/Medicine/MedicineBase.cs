@@ -60,11 +60,7 @@ namespace Origins.Items.Other.Consumables.Medicine {
 			for (int i = 0; i < Player.MaxBuffs; i++) {
 				if (ImmunitySet[player.buffType[i]]) player.DelBuff(i--);
 			}
-			if (ImmunityBuff is not null) {
-				int buffTime = Item.buffTime;
-				if (player.OriginPlayer().medicalMask) buffTime = (int)(buffTime * 1.40f);
-				player.AddBuff(ImmunityBuff.Type, buffTime);
-			}
+			if (ImmunityBuff is not null) player.AddBuff(ImmunityBuff.Type, Item.buffTime);
 			OnUseItem(player);
 			return base.UseItem(player);
 		}
@@ -132,6 +128,10 @@ namespace Origins.Items.Other.Consumables.Medicine {
 		public override string Name => medicine.Name + "_Buff";
 		public override LocalizedText Description => medicine.BuffTooltip;
 		public override string Texture => medicine.BuffTexture ?? base.Texture;
+		public override void SetStaticDefaults() {
+			base.SetStaticDefaults();
+			OriginsSets.Buffs.AshenMedicineBuffs[Type] = true;
+		}
 		public override void Update(Player player, ref int buffIndex) {
 			for (int i = 0; i < player.buffImmune.Length; i++) {
 				player.buffImmune[i] |= medicine.ImmunitySet[i];

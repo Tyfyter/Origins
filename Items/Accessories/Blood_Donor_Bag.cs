@@ -21,7 +21,7 @@ namespace Origins.Items.Accessories {
 			OriginPlayer oP = player.OriginPlayer();
 			player.lifeRegen += 1;
 			player.pStone = true;
-			oP.medicalMask = true;
+			Medical_Mask.ApplyEffect(player);
 			oP.plasmaPhial = true;
 		}
 		public override void AddRecipes() {

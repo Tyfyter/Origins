@@ -18,7 +18,7 @@ namespace Origins.Items.Accessories {
 			Item.value = Item.sellPrice(gold: 11, silver: 60);
 		}
 		public override void UpdateAccessory(Player player, bool hideVisual) {
-			player.OriginPlayer().medicalMask = true;
+			Medical_Mask.ApplyEffect(player);
 			player.blackBelt = true;
 			player.aggro += 400;
 		}

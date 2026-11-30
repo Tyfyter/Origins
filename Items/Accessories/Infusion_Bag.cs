@@ -20,7 +20,7 @@ namespace Origins.Items.Accessories {
 		public override void UpdateAccessory(Player player, bool hideVisual) {
 			OriginPlayer oP = player.OriginPlayer();
 			player.lifeRegen += 1;
-			oP.medicalMask = true;
+			Medical_Mask.ApplyEffect(player);
 			oP.plasmaPhial = true;
 		}
 		public override void AddRecipes() {

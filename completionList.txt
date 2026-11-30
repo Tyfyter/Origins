@@ -622,7 +622,7 @@ ACCESSORIES:
 (☻) Blast Miner's Glove !!!
 (^) Blast-Proof Core
 (^) Blast-Resistant Plate
-(#2, ^2) Blood Donor Bag !!! (missing ally boost effect)
+(☻) Blood Donor Bag !!! (missing ally boost effect)
 (^) Blood-Powered Robot
 (^) Bloody Knuckles
 (^) Bomb Charm
@@ -726,7 +726,7 @@ ACCESSORIES:
 (^) Magic Tripwire
 (^) Makeover Choker
 (^) Master Magician's Cloak
-(#2, ^2, ᗢ) Medical Mask !!! (needs ally boost effect)
+(☻, ᗢ) Medical Mask !!!
 (^) Messy Leech
 (^) Messy Magma Leech
 (^) Mildew Heart
@@ -2229,7 +2229,7 @@ MOUNTS, PETS AND TRANSFORMATIONS:
 (␡) Ninja Ravel
 (␡) Ravel
 (␡) Spider Ravel
-(#2, ^2) Scrap Wagon (SS-22 'Star Soldier') !!! (offset sound and tooltip keybinds and it's done)
+(#2, ^2) Scrap Wagon (SS-22 'Star Soldier') !!! (offset sound and it's done)
 (␡) Stealth Ravel
 (X) Sunflower Veil
 ---

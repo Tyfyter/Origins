@@ -8789,7 +8789,7 @@ Medical_Mask: {
 	DisplayName: Medical Mask
 	Tooltip:
 		'''
-		Grants immunity to infections that don't currently exist
+		Grants immunity to infections that don't currently exist <PH>
 		Increases the duration of medicinal benefits by 40%
 		Medicines applied to nearby allies last 20% longer
 		'''

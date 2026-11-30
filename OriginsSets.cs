@@ -607,6 +607,10 @@ namespace Origins {
 			}
 		}
 		[ReinitializeDuringResizeArrays]
+		public static class Buffs {
+			public static bool[] AshenMedicineBuffs = BuffID.Sets.Factory.CreateNamedSet(nameof(AshenMedicineBuffs)).RegisterBoolSet();
+		}
+		[ReinitializeDuringResizeArrays]
 		public static class WireModes {
 			public static bool[] AshenWires = WireMode.Sets.Factory.CreateNamedSet(nameof(AshenWires)).RegisterBoolSet();
 			public static bool[] GreaterAshenWires = WireMode.Sets.Factory.CreateNamedSet(nameof(GreaterAshenWires)).RegisterBoolSet();

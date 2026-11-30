@@ -1547,14 +1547,9 @@ namespace Origins {
 			return new(knockback * hitDirection * xMult, knockback * yMult);
 		}
 		public static void ApplyBuffTimeModifier(this Player player, float mult, bool[] set, bool invert = false) {
+			if (invert) mult = 1 / mult;
 			for (int i = 0; i < Player.MaxBuffs; i++) {
-				if (set[player.buffType[i]]) {
-					if (invert) {
-						player.buffTime[i] = (int)(player.buffTime[i] / mult);
-					} else {
-						player.buffTime[i] = (int)(player.buffTime[i] * mult);
-					}
-				}
+				if (set[player.buffType[i]]) player.buffTime[i] = (int)(player.buffTime[i] * mult);
 			}
 		}
 		public static void ApplyBuffTimeModifier(this Player player, float mult, int type, bool invert = false) {

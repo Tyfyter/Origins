@@ -429,7 +429,12 @@ namespace Origins {
 		public Action<ActiveSound> loopedWingSoundUpdate;
 		SlotId loopedWingSoundSlot;
 		[AutoReset] public bool superJump;
-		[AutoReset] public bool medicalMask;
+		[AutoReset, OldValueField(nameof(oldMedicalMask))] public bool medicalMask;
+		bool oldMedicalMask;
+		[AutoReset, OldValueField(nameof(oldMedicalMaskAlly))] public bool medicalMaskAlly;
+		bool oldMedicalMaskAlly;
+		public const float medicalMaskSelfMult = 1.4f;
+		public const float medicalMaskOtherMult = 1.2f;
 		[AutoReset] public bool ironLung;
 		[AutoReset] public bool blastProofCore;
 		[AutoReset] public bool drippinIt;
@@ -728,6 +733,8 @@ namespace Origins {
 			iFramesFromHurt.Cooldown();
 			if (vanityTail is null) vanityTailSegments.Clear();
 			if (flakDashJacketItem is null) flakDashJacketHit = null;
+			Player.ApplyBuffTimeAccessory(oldMedicalMask, medicalMask, medicalMaskSelfMult, OriginsSets.Buffs.AshenMedicineBuffs);
+			Player.ApplyBuffTimeAccessory(oldMedicalMaskAlly, medicalMaskAlly, medicalMaskOtherMult, OriginsSets.Buffs.AshenMedicineBuffs);
 			autoReset(this);
 			oldBonuses = 0;
 			if (fiberglassSet || fiberglassDagger) oldBonuses |= 1;
@@ -1523,6 +1530,9 @@ namespace Origins {
 			foreach (FieldInfo field in typeof(TEntity).GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)) {
 				if (field.GetCustomAttribute<AutoResetAttribute>() is not AutoResetAttribute resetAttribute) continue;
 				if (!resetAttribute.IsValidOnField(field)) throw new InvalidOperationException($"{resetAttribute} is not valid on field {field}");
+				foreach (OldValueFieldAttribute item in field.GetCustomAttributes<OldValueFieldAttribute>()) {
+					item.Generate(gen, field, typeof(TEntity));
+				}
 				Action generate = () => resetAttribute.EmitReset(gen, field, @default);
 				foreach (AutoResetIfAttribute item in field.GetCustomAttributes<AutoResetIfAttribute>()) {
 					if (!item.IsValidOnType(typeof(TEntity))) throw new InvalidOperationException($"{item} is not valid on type {typeof(TEntity)}");
@@ -1643,5 +1653,18 @@ namespace Origins {
 			}
 		}
 		public override bool IsValidOnField(FieldInfo field) => GetResetter(field.FieldType) is not null;
+	}
+	[AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = false)]
+	public sealed class OldValueFieldAttribute(string fieldName) : Attribute {
+		[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2208:Instantiate argument exceptions correctly", Justification = "<Pending>")]
+		public void Generate(ILGenerator gen, FieldInfo field, Type type) {
+			FieldInfo oldValueField = type.GetField(fieldName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+			?? throw new ArgumentException($"{type} does not contain a definition for {fieldName}", nameof(fieldName));
+			if (oldValueField.FieldType != field.FieldType) throw new ArgumentException($"{oldValueField} does not match type of {field}", nameof(fieldName));
+			gen.Emit(OpCodes.Ldarg_0);
+			gen.Emit(OpCodes.Ldarg_0);
+			gen.Emit(OpCodes.Ldfld, field);
+			gen.Emit(OpCodes.Stfld, oldValueField);
+		}
 	}
 }

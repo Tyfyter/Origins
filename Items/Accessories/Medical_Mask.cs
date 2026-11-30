@@ -17,8 +17,16 @@ namespace Origins.Items.Accessories {
 			Item.rare = ItemRarityID.Blue;
 			Item.value = Item.sellPrice(silver: 60);
 		}
-		public override void UpdateAccessory(Player player, bool hideVisual) {
-			player.OriginPlayer().medicalMask = true;
+		public override void UpdateAccessory(Player player, bool hideVisual) => ApplyEffect(player);
+		public static void ApplyEffect(Player player) {
+			OriginPlayer originPlayer = player.OriginPlayer();
+			originPlayer.medicalMask = true;
+			originPlayer.medicalMaskAlly = false;
+			foreach (Player other in player.FriendlyPlayers()) {
+				if (other == player) continue;
+				OriginPlayer otherOP = other.OriginPlayer();
+				if (!otherOP.medicalMask) otherOP.medicalMaskAlly = true;
+			}
 		}
 	}
 }

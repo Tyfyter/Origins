@@ -20,7 +20,7 @@ namespace Origins.Items.Accessories {
 		}
 		public override void UpdateAccessory(Player player, bool hideVisual) {
 			OriginPlayer oP = player.OriginPlayer();
-			oP.medicalMask = true;
+			Medical_Mask.ApplyEffect(player);
 			oP.gasMask = true;
 		}
 		public override void UpdateItemDye(Player player, int dye, bool hideVisual) {
