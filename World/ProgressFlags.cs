@@ -27,6 +27,7 @@ public class ProgressFlags : ProgressFlagSystem, IBroken {
 	public static ProgressFlag DownedRivenMimic { get; private set; }
 	public static ProgressFlag DownedTrashCompactorMimic { get; private set; }
 	public static ProgressFlag DownedFaeNymph { get; private set; }
+	public static ProgressFlag DownedCM17 { get; private set; }
 	public static ProgressFlag DownedHA24 { get; private set; }
 	public static ProgressFlag DownedD2L2 { get; private set; }
 
@@ -57,11 +58,10 @@ public class ProgressFlags : ProgressFlagSystem, IBroken {
 			if (Main.eclipse && !Main.IsFastForwardingTime()) SolarEclipseOccurred.Set(true);
 			orig(ref stopEvents);
 		};
-		if (typeof(ProgressFlag).GetEvent("OnSet") is EventInfo @event) {
-			@event.AddEventHandler(DownedDefiledAmalgamation, DownedEvilBoss);
-			@event.AddEventHandler(DownedWorldCracker, DownedEvilBoss);
-			@event.AddEventHandler(DownedTrenchmaker, DownedEvilBoss);
-		}
+		DownedDefiledAmalgamation.OnSet += DownedEvilBoss;
+		DownedWorldCracker.OnSet += DownedEvilBoss;
+		DownedTrenchmaker.OnSet += DownedEvilBoss;
+
 		static void DownedEvilBoss() {
 			if (!NPC.downedBoss2 || Main.rand.NextBool(2)) WorldGen.spawnMeteor = true;
 			NPC.SetEventFlagCleared(ref NPC.downedBoss2, GameEventClearedID.DefeatedEaterOfWorldsOrBrainOfChtulu);

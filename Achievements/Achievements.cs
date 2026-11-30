@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using Origins.Gores.NPCs;
+using Origins.NPCs.Ashen;
 using Origins.NPCs.Ashen.Boss;
 using Origins.NPCs.Brine.Boss;
 using Origins.NPCs.Defiled.Boss;
@@ -34,6 +35,15 @@ namespace Origins.Achievements {
 	}
 	public class Kill_Lost_Diver : SlayerAchievement<Mildew_Carrion> {
 		public override Position GetDefaultPosition() => new After("ITS_HARD");
+	}
+	public class The_Signal : ModAchievement {
+		public override IEnumerable<Position> GetModdedConstraints() => [new After(ModContent.GetInstance<Kill_Trenchmaker>())];
+		public override void SetStaticDefaults() {
+			AddNPCKilledCondition(ModContent.NPCType<CM_17>());
+			AddNPCKilledCondition(ModContent.NPCType<D2L2>());
+			AddNPCKilledCondition(ModContent.NPCType<HA_24>());
+			Achievement.SetCategory(AchievementCategory.Slayer);
+		}
 	}
 	public class Enough_Yap : ModAchievement {
 		public CustomFlagCondition Condition { get; private set; }

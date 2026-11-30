@@ -7,7 +7,9 @@ using Origins.Graphics;
 using Origins.Items.Accessories;
 using Origins.Items.Materials;
 using Origins.Journal;
+using Origins.World;
 using Origins.World.BiomeData;
+using PegasusLib.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -21,11 +23,10 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static Origins.OriginExtensions;
 using static Origins.NPCs.Ashen.Boss.Fire_Lasers_State;
+using static Origins.OriginExtensions;
 using static PegasusLib.KinematicUtils;
 using static Terraria.ModLoader.ModContent;
-using PegasusLib.Graphics;
 
 namespace Origins.NPCs.Ashen {
 	public class CM_17 : Glowing_Mod_NPC, IWikiNPC, IMeleeCollisionDataNPC, IAshenEnemy, IBroken {
@@ -381,6 +382,9 @@ namespace Origins.NPCs.Ashen {
 			} else if (Main.rand.NextBool(5)) {
 				OriginExtensions.SpawnGoreByType(NPC.GetSource_Death(), Main.rand.NextVector2FromRectangle(NPC.Hitbox), NPC.velocity, GoreCache.Ashen_Generic);
 			}
+		}
+		public override void OnKill() {
+			if (NPC.AnyInteractions()) ProgressFlags.DownedCM17.Set();
 		}
 	}
 	public class CM_17_Laser : ModProjectile {

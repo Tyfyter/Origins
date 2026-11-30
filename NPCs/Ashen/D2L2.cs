@@ -299,7 +299,9 @@ public class D2L2 : ModNPC, IAshenEnemy {
 		OriginExtensions.DrawDebugLineSprite(footPos + new Vector2(0, 18), footPos + new Vector2(70, 18), Color.Red, useScreenPos: true);
 		*/
 	}
-	public override void OnKill() => ProgressFlags.DownedD2L2.Set();
+	public override void OnKill() {
+		if (NPC.AnyInteractions()) ProgressFlags.DownedD2L2.Set();
+	}
 	KeyframeAnimation.PlayingState animationControls;
 	static class Editor {
 		public static D2L2 D2L2;

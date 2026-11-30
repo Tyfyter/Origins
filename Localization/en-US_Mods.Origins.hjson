@@ -42,6 +42,7 @@ Conditions: {
 	OnePerWorld: One per world
 	DownedHA24: After defeating a {$NPCs.HA_24.DisplayName}
 	DownedD2L2: After defeating a {$NPCs.D2L2.DisplayName}
+	DownedCM17: After defeating a {$NPCs.CM_17.DisplayName}
 }
 
 ModMenu: {
@@ -3865,6 +3866,11 @@ Achievements: {
 	TheyLookLikeGoodStrongHands: {
 		FriendlyName: They Look Like Good, Strong Hands, Don't They?
 		Description: Kill an enemy being held by a {§Mods.Origins.NPCs.Defiled_Broadcaster.DisplayName}
+	}
+
+	The_Signal: {
+		FriendlyName: The Signal, it’s Calling
+		Description: Defeat a CM-17, D2L2 and HA-24, found patrolling the Ashen Factory, Mines and Scrapyard.
 	}
 }
 

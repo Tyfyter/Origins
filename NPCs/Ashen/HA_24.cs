@@ -201,7 +201,9 @@ public class HA_24 : Glowing_Mod_NPC, IAshenEnemy {
 			ha24.patrolMax = patrolMax;
 		}
 	}
-	public sealed override void OnKill() => ProgressFlags.DownedHA24.Set();
+	public sealed override void OnKill() {
+		if (NPC.AnyInteractions()) ProgressFlags.DownedHA24.Set();
+	}
 }
 public class HA_24_Flying : HA_24, IPlatformNPC {
 	public static new int ID { get; private set; }
