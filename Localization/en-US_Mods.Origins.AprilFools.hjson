@@ -126,7 +126,7 @@ Items: {
 		Tooltip:
 			'''
 			{$Origins.Items.Bomb_Throwing_Bomb_Throwing_Glove.Tooltip}
-			Bombs away!
+			Bombs? Away!
 			'''
 	}
 }
