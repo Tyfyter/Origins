@@ -85,7 +85,7 @@ namespace Origins.CrossMod.Fargos.Items {
 	}
 
 	[ExtendsFromMod("Fargowiltas")]
-	public record class TOSwarms_Action(Player Player, int Type, byte ResponseKey) : AutoSyncedAction {
+	public record class TOSwarms_Action(Player Player, int Type, NetResponseKey ResponseKey) : AutoSyncedAction {
 		public override bool ServerOnly => true;
 		public TOSwarms_Action() : this(default, default, default) { }
 		protected override void Perform() {
@@ -103,11 +103,11 @@ namespace Origins.CrossMod.Fargos.Items {
 
 				SwarmItem.ExtraSpawn(boss);
 
-				new NetResponseKey(ResponseKey).Respond(Player, (byte)usedItems);
+				ResponseKey.Respond(Player, (byte)usedItems);
 
 				ChatHelper.BroadcastChatMessage(NetworkText.FromKey(SwarmItem.GetLocalizationKey("SummonText")), new Color(175, 75, 255));
 			} else {
-				new NetResponseKey(ResponseKey).Respond(Player, (byte)0);
+				ResponseKey.Respond(Player, (byte)0);
 			}
 		}
 	}

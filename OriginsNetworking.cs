@@ -20,6 +20,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI.Chat;
 using static Origins.Origins.NetMessageType;
+using static PegasusLib.Networking.AutoSyncedAction;
 
 namespace Origins {
 	public partial class Origins : Mod {
@@ -612,12 +613,12 @@ namespace Origins {
 		static bool isProcessingResponse;
 		public static bool IsProcessingResponse => isProcessingResponse;
 		static readonly uint[] lastSentTick = new uint[byte.MaxValue + 1];
-		static readonly Action<BinaryReader>[] trigger = new Action<BinaryReader>[byte.MaxValue + 1];
+		static readonly NamedAction[] trigger = new NamedAction[byte.MaxValue + 1];
 		static byte currentIndex;
 		readonly bool valid;
 		public readonly byte index;
 		[System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0290:Use primary constructor", Justification = "Not supposed to stay public")]
-		public NetResponseKey(byte index) {
+		private NetResponseKey(byte index) {
 			this.index = index;
 			valid = true;
 		}
@@ -627,28 +628,28 @@ namespace Origins {
 		}
 		internal static void HandleUnconsumed() {
 			unchecked {
-				byte i = currentIndex++;
+				byte i = currentIndex;
 				do {
-					if (lastSentTick[i] >= OriginSystem.gameTickCount - 600) break;
-					if (trigger[i] is not null) {
-						Origins.instance.Logger.Error($"NetResponseKey {i} ({trigger[i]}) left unconsumed, clearing");
-						trigger[i] = null;
-					}
 					i++;
-				} while (i == currentIndex);
+					if (lastSentTick[i] >= OriginSystem.gameTickCount - 600) break;
+					if (trigger[i].Exists) {
+						Origins.instance.Logger.Error($"NetResponseKey {i} ({trigger[i]}) left unconsumed, clearing");
+						trigger[i] = default;
+					}
+				} while (i != currentIndex);
 			}
 		}
-		public static NetResponseKey Create(Action<BinaryReader> action) {
-			if (trigger[currentIndex] is not null) Origins.instance.Logger.Error($"NetResponseKey {currentIndex} ({trigger[currentIndex]}) left unconsumed, overwriting");
+		public static NetResponseKey Create(Action<BinaryReader> action, string name = null) {
+			if (trigger[currentIndex].Exists) Origins.instance.Logger.Error($"NetResponseKey {currentIndex} ({trigger[currentIndex]}) left unconsumed, overwriting");
 			lastSentTick[currentIndex] = OriginSystem.gameTickCount;
-			trigger[currentIndex] = action;
+			trigger[currentIndex] = new(action, name);
 			unchecked {
 				return new NetResponseKey(currentIndex++);
 			}
 		}
-		public static NetResponseKey ConsumeItem(Item item, int consumeCount = 1) => Create(reader => item.stack -= reader.ReadBoolean().Mul(consumeCount));
-		public static NetResponseKey ConsumeItemsByte(Item item, byte maxConsumed = byte.MaxValue) => Create(reader => item.stack -= byte.Min(reader.ReadByte(), maxConsumed));
-		public static NetResponseKey ConsumeItems(Item item, ushort maxConsumed = 9999) => Create(reader => item.stack -= ushort.Min(reader.ReadUInt16(), maxConsumed));
+		public static NetResponseKey ConsumeItem(Item item, int consumeCount = 1) => Create(reader => item.stack -= reader.ReadBoolean().Mul(consumeCount), $"ConsumeItem({item.Name}, {consumeCount})");
+		public static NetResponseKey ConsumeItemsByte(Item item, byte maxConsumed = byte.MaxValue) => Create(reader => item.stack -= byte.Min(reader.ReadByte(), maxConsumed), $"ConsumeItems({item.Name}, ≤{maxConsumed})");
+		public static NetResponseKey ConsumeItems(Item item, ushort maxConsumed = 9999) => Create(reader => item.stack -= ushort.Min(reader.ReadUInt16(), maxConsumed), $"ConsumeItems({item.Name}, ≤{maxConsumed})");
 		public readonly void Respond(Player to, Action<BinaryWriter> write) {
 			MemoryStream stream = new();
 			write(new(stream));
@@ -666,9 +667,9 @@ namespace Origins {
 		record class Response_Action(byte Index, byte[] Data) : AutoSyncedAction {
 			public Response_Action() : this(default, default) { }
 			protected override void Perform() {
-				if (trigger[Index] is not Action<BinaryReader> action) throw new InvalidOperationException("NetResponseKey never created or already consumed");
+				if (trigger[Index].Action is not Action<BinaryReader> action) throw new InvalidOperationException("NetResponseKey never created or already consumed");
 				action(new BinaryReader(Data.ToMemoryStream()));
-				trigger[Index] = null;
+				trigger[Index] = default;
 			}
 			[AutoSyncSend<byte[]>]
 			public static void WriteArray(BinaryWriter writer, byte[] items) {
@@ -681,6 +682,16 @@ namespace Origins {
 		struct BetterImplFlag : IBroken {
 			static string IBroken.BrokenReason => "Better implementation (hide index, send as NetResponseKey, allow ISyncedAction to be used as a wrapper) possible with new PegasusLib features";
 		}
-
+		[AutoSyncSend<NetResponseKey>]
+		public static void WriteKey(BinaryWriter writer, NetResponseKey key) {
+			writer.Write(key.index);
+		}
+		[AutoSyncReceive<NetResponseKey>]
+		public static NetResponseKey ReadKey(BinaryReader reader) => new(reader.ReadByte());
+		public readonly override string ToString() => valid ? $"{index}: {trigger[index]}" : "Invalid";
+		readonly record struct NamedAction(Action<BinaryReader> Action, string Name = null) {
+			public readonly bool Exists => Action is not null;
+			public override string ToString() => Exists ? (Name ?? Action.Method.Name) : "Disposed";
+		}
 	}
 }
