@@ -8642,7 +8642,11 @@ Star_Soldier_Blade: {
 		'''
 }
 
-High_Powered_Green_Laser.DisplayName: High Powered Green Laser
+High_Powered_Green_Laser: {
+	DisplayName: High-Powered Green Laser
+	Tooltip: ""
+}
+
 Mech_Figurine.DisplayName: Mech Figurine
 Glass_Webbing.DisplayName: Fiberglass Webbing
 SummonDA.DisplayName: <PH> Summon DA

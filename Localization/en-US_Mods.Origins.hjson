@@ -40,6 +40,8 @@ Conditions: {
 	DownedBrainOfCthulhu: "{$Conditions.DownedBrainOfCthulhu}"
 	DownedFaeNymph: After defeating a {$NPCs.Fae_Nymph.DisplayName}
 	OnePerWorld: One per world
+	DownedHA24: After defeating a {$NPCs.HA_24.DisplayName}
+	DownedD2L2: After defeating a {$NPCs.D2L2.DisplayName}
 }
 
 ModMenu: {

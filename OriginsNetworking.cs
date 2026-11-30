@@ -647,9 +647,24 @@ namespace Origins {
 				return new NetResponseKey(currentIndex++);
 			}
 		}
-		public static NetResponseKey ConsumeItem(Item item, int consumeCount = 1) => Create(reader => item.stack -= reader.ReadBoolean().Mul(consumeCount), $"ConsumeItem({item.Name}, {consumeCount})");
-		public static NetResponseKey ConsumeItemsByte(Item item, byte maxConsumed = byte.MaxValue) => Create(reader => item.stack -= byte.Min(reader.ReadByte(), maxConsumed), $"ConsumeItems({item.Name}, ≤{maxConsumed})");
-		public static NetResponseKey ConsumeItems(Item item, ushort maxConsumed = 9999) => Create(reader => item.stack -= ushort.Min(reader.ReadUInt16(), maxConsumed), $"ConsumeItems({item.Name}, ≤{maxConsumed})");
+		public static NetResponseKey ConsumeItemUnattributed(Item item, int consumeCount = 1) =>
+			Create(reader => item.stack -= reader.ReadBoolean().Mul(consumeCount), $"ConsumeItem({item.Name}, {consumeCount})");
+		public static NetResponseKey ConsumeItemsByteUnattributed(Item item, byte maxConsumed = byte.MaxValue) =>
+			Create(reader => item.stack -= byte.Min(reader.ReadByte(), maxConsumed), $"ConsumeItems({item.Name}, ≤{maxConsumed})");
+		public static NetResponseKey ConsumeItemsUnattributed(Item item, ushort maxConsumed = 9999) =>
+			Create(reader => item.stack -= ushort.Min(reader.ReadUInt16(), maxConsumed), $"ConsumeItems({item.Name}, ≤{maxConsumed})");
+		public static NetResponseKey ConsumeItem(Player player, Item item, int consumeCount = 1) =>
+			Create(reader => Consume(player, item, reader.ReadBoolean().Mul(consumeCount)), $"ConsumeItem({player.name}, {item.Name}, {consumeCount})");
+		public static NetResponseKey ConsumeItemsByte(Player player, Item item, byte maxConsumed = byte.MaxValue) =>
+			Create(reader => Consume(player, item, byte.Min(reader.ReadByte(), maxConsumed)), $"ConsumeItems({player.name}, {item.Name}, ≤{maxConsumed})");
+		public static NetResponseKey ConsumeItems(Player player, Item item, ushort maxConsumed = 9999) =>
+			Create(reader => Consume(player, item, ushort.Min(reader.ReadUInt16(), maxConsumed)), $"ConsumeItems({player.name}, {item.Name}, ≤{maxConsumed})");
+		static void Consume(Player player, Item item, int count = 1) {
+			while (count > 0 && item.stack > 0) {
+				if (ItemLoader.ConsumeItem(item, player)) item.stack--;
+				count--;
+			}
+		}
 		public readonly void Respond(Player to, Action<BinaryWriter> write) {
 			MemoryStream stream = new();
 			write(new(stream));

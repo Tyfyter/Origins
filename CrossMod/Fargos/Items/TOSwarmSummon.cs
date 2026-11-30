@@ -56,7 +56,7 @@ namespace Origins.CrossMod.Fargos.Items {
 		}
 		public override bool? UseItem(Player player) {
 			SoundEngine.PlaySound(SoundID.Roar, player.Center);
-			new TOSwarms_Action(player, Type, NetResponseKey.ConsumeItemsByte(Item)).Perform();
+			new TOSwarms_Action(player, Type, NetResponseKey.ConsumeItemsByte(player, Item)).Perform();
 			return true;
 		}
 		public override bool CanUseItem(Player player) {

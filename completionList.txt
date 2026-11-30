@@ -2352,7 +2352,7 @@ CROSS-MOD CONTENT:
 (^) Encrusted Storage Unit
 (^) Encrusted Storage Upgrade
 (X) Fargo's Unlimited ammo items
-(々) High-powered Green Laser !!!
+(☻) High-powered Green Laser !!!
 (X) Laden Pressure Incantation
 (☻) Mech Figurine !!!
 (^) Keytar

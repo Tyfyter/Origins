@@ -102,9 +102,6 @@ namespace Origins.CrossMod.Fargos.Items {
 	public class Suspicious_Trash_Compactor : TOSummons<Trash_Compactor_Mimic> {
 		public override int SortingPriority => 6;
 	}
-	public class High_Powered_Green_Laser : TOSummons<HA_24_Flying> {
-		public override int SortingPriority => 5;
-	}
 	public class Mech_Figurine : TOSummons<D2L2> {
 		public override int SortingPriority => 5;
 	}
