@@ -79,8 +79,8 @@ namespace Origins.CrossMod.Fargos.NPCs {
 					shop.InsertAfter(clownLicense, new Item(ModContent.ItemType<HeartChocolate>()) { shopCustomPrice = Item.buyPrice(gold: 10) }, new Condition("Mods.Fargowiltas.Conditions.NymphDown", nymphCon));
 				}
 
-				shop.InsertAfter<High_Powered_Green_Laser>(ModContent.ItemType<DilutedRainbowMatter>(), Condition.Hardmode);
-				shop.InsertAfter<Mech_Figurine>(ModContent.ItemType<DilutedRainbowMatter>(), Condition.Hardmode);
+				shop.InsertAfter<High_Powered_Green_Laser>(ModContent.ItemType<DilutedRainbowMatter>(), ProgressFlags.DownedHA24);
+				shop.InsertAfter<Mech_Figurine>(ModContent.ItemType<DilutedRainbowMatter>(), ProgressFlags.DownedD2L2);
 			}
 		}
 	}

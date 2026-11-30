@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Origins.Core.Animation;
 using Origins.Graphics;
+using Origins.World;
 using Origins.World.BiomeData;
 using System;
 using System.Collections.Generic;
@@ -298,6 +299,7 @@ public class D2L2 : ModNPC, IAshenEnemy {
 		OriginExtensions.DrawDebugLineSprite(footPos + new Vector2(0, 18), footPos + new Vector2(70, 18), Color.Red, useScreenPos: true);
 		*/
 	}
+	public override void OnKill() => ProgressFlags.DownedD2L2.Set();
 	KeyframeAnimation.PlayingState animationControls;
 	static class Editor {
 		public static D2L2 D2L2;
