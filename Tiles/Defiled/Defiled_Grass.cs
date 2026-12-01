@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Origins.Core;
 using Origins.Dev;
+using Origins.Tiles.Ashen;
 using Origins.World.BiomeData;
 using System.Collections.Generic;
 using Terraria;
@@ -79,6 +80,7 @@ namespace Origins.Tiles.Defiled {
 			}
 			TileID.Sets.GrassSpecial[Type] = true;
 			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = TileID.Mud;
 			TileID.Sets.ChecksForMerge[Type] = true;
 			TileID.Sets.Conversion.JungleGrass[Type] = true;
 			TileID.Sets.CanBeClearedDuringGeneration[Type] = true;
@@ -147,19 +149,21 @@ namespace Origins.Tiles.Defiled {
 		}
 	}
 	[ReinitializeDuringResizeArrays]
-	public class Defiled_Grass_Seeds : ModItem, ICustomPlaceTileItem {
+	public class Defiled_Grass_Seeds : ModItem {
 		public static int[] TileAssociations = TileID.Sets.Factory.CreateIntSet(-1);
 		public override void SetStaticDefaults() {
 			ItemID.Sets.GrassSeeds[Type] = true;
+			ItemID.Sets.GrassSeedDirtTiles[Type] = [TileID.Dirt, TileID.Mud];
 			ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true;
 			Item.ResearchUnlockCount = 25;
 		}
 		public override void SetDefaults() {
 			Item.CloneDefaults(ItemID.CorruptSeeds);
-			Item.createTile = ModContent.TileType<Defiled_Grass>();
+			//Item.createTile = ModContent.TileType<Defiled_Grass>();
 		}
-		public void PlaceTile(On_Player.orig_PlaceThing_Tiles orig, bool inRange) {
-			if (inRange) CustomPlaceTileItem.PlantSeedsAtCursor(TileAssociations);
+		public override void OverridePlacementTile(int i, int j, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace) {
+			Tile tile = Main.tile[i, j];
+			if (tile.HasTile && TileAssociations[tile.TileType] != -1) tileToCreate = TileAssociations[tile.TileType];
 		}
 	}
 }

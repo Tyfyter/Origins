@@ -32,11 +32,6 @@ namespace Origins.Tiles.Ashen {
 			OriginsSets.Tiles.AshenBiomeTiles.Add(Type);
 		}
 		public override bool CanReplace(int i, int j, int tileTypeBeingPlaced) => tileTypeBeingPlaced != TileID.Dirt;
-		public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem) {
-			if (fail && !effectOnly) {
-				Framing.GetTileSafely(i, j).TileType = TileID.Dirt;
-			}
-		}
 		public override void RandomUpdate(int i, int j) {
 			Tile above = Framing.GetTileSafely(i, j - 1);
 			if (!above.HasTile && Main.tile[i, j].BlockType == BlockType.Solid) {
@@ -73,9 +68,6 @@ namespace Origins.Tiles.Ashen {
 			OriginsSets.Tiles.AshenBiomeTiles.Add(Type);
 		}
 		public override bool CanReplace(int i, int j, int tileTypeBeingPlaced) => tileTypeBeingPlaced != TileID.Mud;
-		public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem) {
-			if (fail && !effectOnly) Framing.GetTileSafely(i, j).TileType = TileID.Mud;
-		}
 		public override void RandomUpdate(int i, int j) {
 			Tile above = Framing.GetTileSafely(i, j - 1);
 			if (!above.HasTile && Main.tile[i, j].BlockType == BlockType.Solid) {
@@ -91,7 +83,6 @@ namespace Origins.Tiles.Ashen {
 			Murky_Sludge.TilesForSound[Type] = true;
 			Origins.PotType.Add(Type, ((ushort)ModContent.TileType<Ashen_Pot>(), 0, 0));
 			Origins.PileType.Add(Type, ((ushort)ModContent.TileType<Ashen_Foliage>(), 0, 6));
-			TileID.Sets.Grass[Type] = true;
 			TileID.Sets.NeedsGrassFraming[Type] = true;
 			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<Murky_Sludge>();
 			TileID.Sets.ChecksForMerge[Type] = true;
@@ -113,11 +104,6 @@ namespace Origins.Tiles.Ashen {
 			OriginsSets.Tiles.AshenBiomeTiles.Add(Type);
 		}
 		public override bool CanReplace(int i, int j, int tileTypeBeingPlaced) => tileTypeBeingPlaced != ModContent.TileType<Murky_Sludge>();
-		public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem) {
-			if (fail && !effectOnly) {
-				Framing.GetTileSafely(i, j).TileType = (ushort)ModContent.TileType<Murky_Sludge>();
-			}
-		}
 		public override void RandomUpdate(int i, int j) {
 			Tile above = Framing.GetTileSafely(i, j - 1);
 			if (!above.HasTile && Main.tile[i, j].BlockType == BlockType.Solid) {
@@ -140,74 +126,20 @@ namespace Origins.Tiles.Ashen {
 		}
 	}
 	[ReinitializeDuringResizeArrays]
-	public class Ashen_Grass_Seeds : ModItem, ICustomPlaceTileItem {
+	public class Ashen_Grass_Seeds : ModItem {
 		public static int[] TileAssociations = TileID.Sets.Factory.CreateIntSet(-1);
 		public override void SetStaticDefaults() {
 			ItemID.Sets.GrassSeeds[Type] = true;
+			ItemID.Sets.GrassSeedDirtTiles[Type] = [TileID.Dirt, TileID.Mud, ModContent.TileType<Murky_Sludge>()];
 			ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true;
 			Item.ResearchUnlockCount = 25;
 		}
 		public override void SetDefaults() {
 			Item.CloneDefaults(ItemID.CorruptSeeds);
 		}
-		public override void Load() {
-			On_SmartCursorHelper.Step_GrassSeeds += On_SmartCursorHelper_Step_GrassSeeds;
-		}
-		public override void Unload() {
-			On_SmartCursorHelper.Step_GrassSeeds -= On_SmartCursorHelper_Step_GrassSeeds;
-		}
-		private void On_SmartCursorHelper_Step_GrassSeeds(On_SmartCursorHelper.orig_Step_GrassSeeds orig, object providedInfo, ref int focusedX, ref int focusedY) {
-			Player player = Main.LocalPlayer;
-			if (player.HeldItem.type == ModContent.ItemType<Ashen_Grass_Seeds>()) {
-				List<Tuple<int, int>> _targets = [];
-				int tileRangeX = Player.tileRangeX;
-				int tileRangeY = Player.tileRangeY;
-				int tileBoost = player.HeldItem.tileBoost;
-				int reachableStartX = (int)(player.position.X / 16f) - tileRangeX - tileBoost + 1;
-				int reachableEndX = (int)((player.position.X + (float)player.width) / 16f) + tileRangeX + tileBoost - 1;
-				int reachableStartY = (int)(player.position.Y / 16f) - tileRangeY - tileBoost + 1;
-				int reachableEndY = (int)((player.position.Y + (float)player.height) / 16f) + tileRangeY + tileBoost - 2;
-				reachableStartX = Utils.Clamp(reachableStartX, 10, Main.maxTilesX - 10);
-				reachableEndX = Utils.Clamp(reachableEndX, 10, Main.maxTilesX - 10);
-				reachableStartY = Utils.Clamp(reachableStartY, 10, Main.maxTilesY - 10);
-				reachableEndY = Utils.Clamp(reachableEndY, 10, Main.maxTilesY - 10);
-
-				_targets.Clear();
-				for (int i = reachableStartX; i <= reachableEndX; i++) {
-					for (int j = reachableStartY; j <= reachableEndY; j++) {
-						Tile tile = Main.tile[i, j];
-						bool flag = !Main.tile[i - 1, j].HasTile || !Main.tile[i, j + 1].HasTile || !Main.tile[i + 1, j].HasTile || !Main.tile[i, j - 1].HasTile;
-						bool flag2 = !Main.tile[i - 1, j - 1].HasTile || !Main.tile[i - 1, j + 1].HasTile || !Main.tile[i + 1, j + 1].HasTile || !Main.tile[i + 1, j - 1].HasTile;
-						if (tile.HasTile && !tile.IsActuated && (flag || flag2)) {
-							if (tile.TileIsType(ModContent.TileType<Murky_Sludge>()) || tile.TileIsType(TileID.Dirt) || tile.TileIsType(TileID.Mud))
-								_targets.Add(new Tuple<int, int>(i, j));
-						}
-					}
-				}
-
-				if (_targets.Count > 0) {
-					float num = -1f;
-					Tuple<int, int> tuple = _targets[0];
-					for (int k = 0; k < _targets.Count; k++) {
-						float num2 = Vector2.Distance(new Vector2(_targets[k].Item1, _targets[k].Item2) * 16f + Vector2.One * 8f, Main.MouseWorld);
-						if (num == -1f || num2 < num) {
-							num = num2;
-							tuple = _targets[k];
-						}
-					}
-
-					if (Collision.InTileBounds(tuple.Item1, tuple.Item2, reachableStartX, reachableStartY, reachableEndX, reachableEndY)) {
-						focusedX = tuple.Item1;
-						focusedY = tuple.Item2;
-					}
-				}
-
-				_targets.Clear();
-			}
-			orig(providedInfo, ref focusedX, ref focusedY);
-		}
-		public void PlaceTile(On_Player.orig_PlaceThing_Tiles orig, bool inRange) {
-			if (inRange) CustomPlaceTileItem.PlantSeedsAtCursor(TileAssociations);
+		public override void OverridePlacementTile(int i, int j, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace) {
+			Tile tile = Main.tile[i, j];
+			if (tile.HasTile && TileAssociations[tile.TileType] != -1) tileToCreate = TileAssociations[tile.TileType];
 		}
 	}
 }

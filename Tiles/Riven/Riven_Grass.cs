@@ -61,6 +61,7 @@ namespace Origins.Tiles.Riven {
 			}
 			TileID.Sets.GrassSpecial[Type] = true;
 			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = TileID.Mud;
 			TileID.Sets.ChecksForMerge[Type] = true;
 			TileID.Sets.Conversion.JungleGrass[Type] = true;
 			TileID.Sets.CanBeClearedDuringGeneration[Type] = true;
@@ -108,19 +109,21 @@ namespace Origins.Tiles.Riven {
 		}
 	}
 	[ReinitializeDuringResizeArrays]
-	public class Riven_Grass_Seeds : ModItem, ICustomPlaceTileItem {
+	public class Riven_Grass_Seeds : ModItem {
 		public static int[] TileAssociations = TileID.Sets.Factory.CreateIntSet(-1);
 		public override void SetStaticDefaults() {
 			ItemID.Sets.GrassSeeds[Type] = true;
+			ItemID.Sets.GrassSeedDirtTiles[Type] = [TileID.Dirt, TileID.Mud];
 			ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true;
 			Item.ResearchUnlockCount = 25;
 		}
 		public override void SetDefaults() {
 			Item.CloneDefaults(ItemID.CrimsonSeeds);
-			Item.placeStyle = ModContent.TileType<Riven_Grass>();
+			//Item.placeStyle = ModContent.TileType<Riven_Grass>();
 		}
-		public void PlaceTile(On_Player.orig_PlaceThing_Tiles orig, bool inRange) {
-			if (inRange) CustomPlaceTileItem.PlantSeedsAtCursor(TileAssociations);
+		public override void OverridePlacementTile(int i, int j, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace) {
+			Tile tile = Main.tile[i, j];
+			if (tile.HasTile && TileAssociations[tile.TileType] != -1) tileToCreate = TileAssociations[tile.TileType];
 		}
 	}
 }
