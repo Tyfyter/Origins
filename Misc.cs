@@ -4075,37 +4075,28 @@ namespace Origins {
 		/// Checks if the player is within range of an <see cref="Terraria.NPC"/> that can hurt the player
 		/// </summary>
 		/// <param name="player">the <see cref="Terraria.Player"/> to check from</param>
-		/// <param name="range">the range to check for <see cref="Terraria.NPC"/>s, premultiplied by 16</param>
-		/// <param name="bossRange">the range to check for bosses, premultiplied by 16</param>
+		/// <param name="range">the range to check for <see cref="Terraria.NPC"/>s, in world coordinates</param>
+		/// <param name="bossRange">the range to check for bosses, in world coordinates</param>
 		/// <param name="includeProjectiles">Also check for <see cref="Terraria.Projectile"/>s that can hurt the player</param>
 		/// <param name="pvp">Also check for other <see cref="Terraria.Player"/>s that are on an opposing team, if <paramref name="includeProjectiles"/> is true that'll also look for <see cref="Terraria.Projectile"/>s that're from players in opposing teams</param>
 		/// <returns></returns>
-		public static bool IsInDanger(this Player player, int range, int bossRange, bool includeProjectiles = false, bool pvp = false) {
-			int Range = 16 * range;
-			int RangeSQ = Range * Range;
+		public static bool IsInDanger(this Player player, int range, int? bossRange = null, bool includeProjectileNPCs = false, bool includeProjectiles = false, bool pvp = true) {
 			if (player.nearbyActiveNPCs > 0) {
-				int BossRange = 16 * bossRange;
-				int BossRangeSQ = BossRange * BossRange;
-				for (int i = 0; i < Main.maxNPCs; i++) {
-					NPC npc = Main.npc[i];
+				int _bossRange = bossRange ?? range;
+				foreach (NPC npc in player.HostileNPCs()) {
 					bool isBoss = npc.boss || NPCID.Sets.ShouldBeCountedAsBoss[npc.type];
-					float checkRange = isBoss ? BossRangeSQ : RangeSQ;
-					if (npc.active && npc.damage > 0 && !npc.friendly && npc.npcSlots > 0 && player.DistanceSQ(npc.Center) <= checkRange) {
-						return true;
-					}
+					float checkRange = isBoss ? _bossRange : range;
+					if (npc.damage > 0 && (includeProjectileNPCs || !NPCID.Sets.ProjectileNPC[npc.type]) && player.IsWithin(npc, checkRange)) return true;
 				}
 			}
 			if (includeProjectiles) {
-				for (int i = 0; i < Main.maxProjectiles; i++) {
-					Projectile proj = Main.projectile[i];
-					if (proj.active && proj.damage > 0 && (proj.hostile || (Main.player[proj.owner].InOpposingTeam(player) && proj.owner != player.whoAmI && pvp)) && player.DistanceSQ(proj.Center) <= RangeSQ) {
-						return true;
-					}
+				foreach (Projectile proj in player.HostileProjectiles()) {
+					if (proj.damage > 0 && player.IsWithin(proj, range)) return true;
 				}
 			}
 			if (pvp) {
 				foreach (Player otherPlayer in player.HostilePlayers()) {
-					if (player.DistanceSQ(otherPlayer.MountedCenter) <= RangeSQ) return true;
+					if (player.IsWithin(otherPlayer, range)) return true;
 				}
 			}
 			return false;

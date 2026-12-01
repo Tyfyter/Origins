@@ -128,7 +128,7 @@ namespace Origins {
 			}
 			if (blizzardwalkerJacket) {
 				if (blizzardwalkerActiveTime < Blizzardwalkers_Jacket.max_active_time) {
-					if (Player.IsInDanger(15, 45, false, true)) {
+					if (Player.IsInDanger(15 * 16, 45 * 16)) {
 						const int decayRate = 6;
 						if (blizzardwalkerActiveTime > decayRate) {
 							blizzardwalkerActiveTime -= decayRate;
@@ -159,13 +159,13 @@ namespace Origins {
 					}
 				}
 			}
-			if (demoJacket && flakJacketItem is not null) {
+			if (demoJacket && demoJacketItem is not null) {
 				if (demoJacketActiveTime < Demolisher_Jacket.max_active_time) {
-					if (Player.IsInDanger(10, 20, false, true)) {
+					if (Player.IsInDanger(5 * 16, 5 * 16)) {
 						demoJacketActiveTime++;
 					} else demoJacketActiveTime.Cooldown();
 				} else {
-					Flak_Jacket.DoFlakExplosion(Player, Player.GetSource_Accessory(flakJacketItem), demoJacketItem);
+					Flak_Jacket.DoFlakExplosion(Player, Player.GetSource_Accessory(demoJacketItem), demoJacketItem);
 					demoJacketActiveTime = 0;
 				}
 			}

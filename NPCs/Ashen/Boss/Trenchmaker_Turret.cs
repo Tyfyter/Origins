@@ -76,8 +76,8 @@ namespace Origins.NPCs.Ashen.Boss {
 			NPC.width = 38;
 			NPC.height = 30;
 			NPC.lifeMax = 400;
-			NPC.damage = 27;;
-			NPC.npcSlots = 0;
+			NPC.damage = 27;
+			NPC.npcSlots = 1;
 			NPC.HitSound = SoundID.NPCHit4.WithPitchOffset(-2f);
 			NPC.DeathSound = SoundID.NPCDeath44;
 			NPC.knockBackResist = 0.5f;

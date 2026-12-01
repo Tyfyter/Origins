@@ -3,7 +3,6 @@ using ModLiquidLib.ID;
 using ModLiquidLib.ModLoader;
 using ModLiquidLib.Utils.Structs;
 using Origins.Buffs;
-using Origins.Core;
 using Origins.Dusts;
 using Origins.Liquids.Waterfalls;
 using Origins.Tiles.Ashen;
@@ -260,12 +259,12 @@ namespace Origins.Liquids {
 		}
 		public override void ModifyNearbyTiles(int i, int j, int liquidX, int liquidY) {
 			Tile tile = Framing.GetTileSafely(i, j);
-			if (TileID.Sets.Grass[tile.TileType] || TileID.Sets.GrassSpecial[tile.TileType]) {
-				using WorldGenOverride _ = new();
-				WorldGen.KillTile(i, j, true);
-
-				if (NetmodeActive.Server) NetMessage.SendTileSquare(-1, i, j, 1);
-			}
+			if (TileID.Sets.Grass[tile.TileType]) tile.TileType = TileID.Dirt;
+			else if (TileID.Sets.GrassSpecial[tile.TileType]) tile.TileType = TileID.Mud;
+			else if (TileID.Sets.NeedsGrassFraming[tile.TileType] && TileID.Sets.NeedsGrassFramingDirt[tile.TileType] != TileID.Ash) tile.TileType = (ushort)TileID.Sets.NeedsGrassFramingDirt[tile.TileType];
+			else return;
+			WorldGen.SquareTileFrame(i, j);
+			if (NetmodeActive.Server) NetMessage.SendTileSquare(-1, i, j, 1);
 		}
 		public override int ChooseWaterfallStyle(int i, int j) {
 			return ModContent.GetInstance<Burning_Oil_Fall>().Slot;
@@ -303,10 +302,11 @@ namespace Origins.Liquids {
 			if (Main.rand.NextBool(10000 / amount)) Dust.NewDustPerfect(new Vector2(i + Main.rand.NextFloat(), j + Main.rand.NextFloat() * (255 - amount)) * 16, DustID.Torch);
 		}
 		public override bool PreDraw(int i, int j, LiquidRenderer.LiquidDrawCache liquidDrawCache, Vector2 drawOffset, bool isBackgroundDraw) {
+			if (isBackgroundDraw) return true;
 			return base.PreDraw(i, j, liquidDrawCache, drawOffset, isBackgroundDraw);
 		}
 		public override void PostDraw(int i, int j, LiquidRenderer.LiquidDrawCache liquidDrawCache, Vector2 drawOffset, bool isBackgroundDraw) {
-			base.PostDraw(i, j, liquidDrawCache, drawOffset, isBackgroundDraw);
+			if (isBackgroundDraw) return;
 		}
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b) {
 			float strength = 0.55f + (270 - Main.mouseTextColor) / 900f;
