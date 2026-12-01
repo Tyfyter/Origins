@@ -2,6 +2,7 @@
 using Origins.Dev;
 using Origins.Graphics.Primitives;
 using Origins.Items.Materials;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using Origins.Tiles.Ashen;
 using PegasusLib;
@@ -87,6 +88,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 		(Vector2 position, Vector2 velocity)[] nodes;
 		public override void SetStaticDefaults() {
 			Origins.MagicTripwireRange[Type] = 0;
+			Defensive_Turret.OohShiny[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.RocketI);

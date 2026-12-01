@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Origins.Items.Materials;
 using Origins.Journal;
+using Origins.NPCs.Ashen;
 using PegasusLib;
 using System;
 using System.Collections.Generic;
@@ -179,6 +180,7 @@ namespace Origins.Items.Weapons.Magic {
 		public override void SetStaticDefaults() {
 			ProjectileID.Sets.TrailingMode[Type] = 3;
 			ProjectileID.Sets.TrailCacheLength[Type] = 30;
+			Defensive_Turret.OohShiny[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.RainbowRodBullet);

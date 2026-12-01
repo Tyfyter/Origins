@@ -1,4 +1,5 @@
 using Origins.Dev;
+using Origins.NPCs.Ashen;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -39,6 +40,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 		public override string Texture => "Origins/Items/Weapons/Demolitionist/Brainade";
 		public override void SetStaticDefaults() {
 			Origins.MagicTripwireRange[Type] = 32;
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Grenade);

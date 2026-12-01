@@ -1,6 +1,7 @@
 using Origins.Buffs;
 using Origins.Dev;
 using Origins.Journal;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles.Weapons;
 using Terraria;
 using Terraria.ID;
@@ -37,6 +38,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class Boomboom_P : ModProjectile {
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 8;
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.ThornChakram);

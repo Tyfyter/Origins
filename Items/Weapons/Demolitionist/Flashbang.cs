@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework.Graphics;
 using Origins.Buffs;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using System;
 using System.Collections.Generic;
@@ -42,6 +43,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 				player.StartChanneling(type);
 				Projectile.NewProjectileDirect(source, position, velocity * 0.6f, type, damage * 50, knockback, player.whoAmI);
 			};
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Grenade);
@@ -83,6 +85,9 @@ namespace Origins.Items.Weapons.Demolitionist {
 	}
 	public class Flash_P : ModProjectile {
 		public override string Texture => "Origins/Items/Weapons/Demolitionist/Flash";
+		public override void SetStaticDefaults() {
+			Defensive_Turret.OohShiny[Type] = true;
+		}
 		public override void SetDefaults() {
 			Projectile.timeLeft = 25;
 			Projectile.tileCollide = false;

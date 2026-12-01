@@ -247,7 +247,7 @@ ENEMY NPCS:
 (^) Crimbrain
 (X) Crying Creeper
 (X) Dark Elf
-(#2, ^2) Defensive Turret !!! (list of distractions provided, now it needs them)
+(☻) Defensive Turret !!!
 (^) Defiled Broadcaster
 (^) Defiled Cyclops
 (^) Defiled Digger

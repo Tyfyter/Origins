@@ -1,5 +1,6 @@
 ﻿using Origins.Items.Materials;
 using Origins.Journal;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using System;
 using System.Collections.Generic;
@@ -59,6 +60,7 @@ namespace Origins.Items.Weapons.Ranged {
 				proj.ai[2] = (proj.ai[2] + (i + 1) * 0.01f) % 1;
 				if (proj.ai[2] == 0) proj.ai[2] = float.Epsilon;
 			};
+			Defensive_Turret.OohShiny[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClass.Ranged;
@@ -161,6 +163,7 @@ namespace Origins.Items.Weapons.Ranged {
 		}
 		public override void SetStaticDefaults() {
 			//ProjectileID.Sets.NeedsUUID[Type] = true;
+			Defensive_Turret.OohShiny[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClass.Ranged;

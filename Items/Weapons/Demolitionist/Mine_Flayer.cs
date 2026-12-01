@@ -1,6 +1,7 @@
 ﻿#define ANIMATED
 using Origins.Items.Materials;
 using Origins.Items.Weapons.Ammo.Canisters;
+using Origins.NPCs.Ashen;
 using Origins.Tiles.Other;
 using Terraria;
 using Terraria.Audio;
@@ -91,6 +92,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 		public AutoLoadingTexture InnerTexture => innerTexture;
 		public override void SetStaticDefaults() {
 			Origins.MagicTripwireRange[Type] = 40;
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.ProximityMineI);

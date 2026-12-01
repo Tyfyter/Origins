@@ -30,6 +30,15 @@ public class D2L2 : ModNPC, IAshenEnemy {
 	}
 	public ref float AnimationTime => ref NPC.ai[0];
 	public ref float AnimationSpeed => ref NPC.ai[1];
+	public bool IsFreeAiming {
+		get;
+		set {
+			if (field.TrySet(value) && value) {
+				freeAimRot = Animation.gun.GetCurrentValue(AnimationTime).Rotation + (NPC.direction == -1).Mul(MathHelper.Pi);
+			}
+		}
+	}
+	float freeAimRot;
 	public override void Load() => this.AddBanner();
 	public override void SetStaticDefaults() {
 		NPCID.Sets.NPCBestiaryDrawOffset[Type] = NPCExtensions.BestiaryWalkLeft with {
@@ -117,6 +126,9 @@ public class D2L2 : ModNPC, IAshenEnemy {
 		}
 		this.frontLegPos = frontLegPos;
 		this.backLegPos = backLegPos;
+
+		IsFreeAiming = Main.LocalPlayer.selectedItem == 0;
+		if (IsFreeAiming) GeometryUtils.AngularSmoothing(ref freeAimRot, (Main.LocalPlayer.Center - NPC.Center).ToRotation(), 0.1f);
 	}
 	public override bool? CanFallThroughPlatforms() {
 		collideY++;
@@ -172,9 +184,13 @@ public class D2L2 : ModNPC, IAshenEnemy {
 	}
 	public override void SendExtraAI(BinaryWriter writer) {
 		writer.Write(NPC.aiAction);
+		writer.Write(IsFreeAiming);
+		if (IsFreeAiming) writer.Write(freeAimRot);
 	}
 	public override void ReceiveExtraAI(BinaryReader reader) {
 		NPC.aiAction = reader.ReadInt32();
+		IsFreeAiming = reader.ReadBoolean();
+		if (IsFreeAiming) freeAimRot = reader.ReadSingle();
 	}
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
 		drawColor = NPC.GetAlpha(NPC.GetNPCColorTintedByBuffs(drawColor));
@@ -184,10 +200,15 @@ public class D2L2 : ModNPC, IAshenEnemy {
 		Vector2 pos = NPC.Center - screenPos + (NPC.oldPosition - NPC.position) * 0.5f;
 		SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 		DrawLeg(spriteBatch, pos, true, drawColor.MultiplyRGBA(Color.Gray), glowColor.MultiplyRGBA(Color.Gray), effects);
+		Transform gunTransform = new Transform() { Mirror = NPC.direction == 1 } + D2L2Animation.gunOffset + animation.gun.GetCurrentValue(AnimationTime);
+		if (IsFreeAiming) {
+			gunTransform.Rotation = freeAimRot;
+			if (!gunTransform.Mirror) gunTransform.Rotation += MathHelper.Pi;
+		}
 		spriteBatch.DrawRiggedPart(
 			gunTex,
 			pos,
-			new Transform() { Mirror = NPC.direction == 1 } + D2L2Animation.gunOffset + animation.gun.GetCurrentValue(AnimationTime),
+			gunTransform,
 			null,
 			drawColor,
 			0,

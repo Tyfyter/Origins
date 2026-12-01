@@ -1,5 +1,6 @@
 using Origins.Dev;
 using Origins.Items.Materials;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles.Weapons;
 using Terraria;
 using Terraria.ID;
@@ -42,6 +43,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 					Projectile.NewProjectileDirect(source, position, velocity.RotatedByRandom(0.1 * i) * 0.6f, type, damage / 2, knockback, player.whoAmI).scale = 0.85f;
 				}
 			};
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Grenade);

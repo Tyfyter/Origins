@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Origins.Buffs;
 using Origins.Items.Materials;
+using Origins.NPCs.Ashen;
 using ReLogic.Content;
 using System;
 using System.IO;
@@ -61,6 +62,7 @@ namespace Origins.Items.Weapons.Summoner {
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 4;
 			ProjectileID.Sets.MinionTargettingFeature[Type] = true;
+			Defensive_Turret.OohShiny[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Grenade);

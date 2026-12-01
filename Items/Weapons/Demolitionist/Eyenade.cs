@@ -1,4 +1,5 @@
 using Origins.Dev;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using System;
 using Terraria;
@@ -32,6 +33,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 		public override string Texture => "Origins/Items/Weapons/Demolitionist/Eyenade";
 		public override void SetStaticDefaults() {
 			Origins.MagicTripwireRange[Type] = 32;
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Grenade);

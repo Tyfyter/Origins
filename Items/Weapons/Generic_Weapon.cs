@@ -2,6 +2,7 @@ using Avalon;
 using Microsoft.Xna.Framework;
 using Origins.Dev;
 using Origins.Items.Weapons.Magic;
+using Origins.NPCs.Ashen;
 using Origins.Tiles.Other;
 using System;
 using System.Collections.Generic;
@@ -38,6 +39,9 @@ namespace Origins.Items.Weapons {
 	}
 	public class Generic_Weapon_P : ModProjectile {
 		public override string Texture => typeof(Generic_Weapon).GetDefaultTMLName();
+		public override void SetStaticDefaults() {
+			Defensive_Turret.OohShiny[Type] = true;
+		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClass.Generic;
 			Projectile.friendly = true;

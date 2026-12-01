@@ -8,6 +8,7 @@ using Origins.Items.Weapons.Ranged;
 using Origins.Liquids;
 using Origins.Misc;
 using Origins.NPCs;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using Origins.Tiles.Brine;
 using PegasusLib;
@@ -865,6 +866,9 @@ namespace Origins.Items.Weapons.Ammo.Canisters {
 	}
 	public class Aether_Canister_P : ModProjectile, ICanisterChildProjectile {
 		public override string Texture => "Origins/Projectiles/Ammo/Aether_Star";
+		public override void SetStaticDefaults() {
+			Defensive_Turret.OohShiny[Type] = true;
+		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClasses.ExplosiveVersion[DamageClass.Ranged];
 			Projectile.friendly = true;

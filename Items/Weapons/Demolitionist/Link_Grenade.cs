@@ -1,3 +1,4 @@
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using Origins.Tiles.Ashen;
 using System;
@@ -37,6 +38,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 		public override void SetStaticDefaults() {
 			Origins.MagicTripwireRange[Type] = 0;
 			Hand_Grenade_Launcher.AltFireAction[Type] = LauncherAltFire;
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public static void LauncherAltFire(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 			Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<Link_Trigger_P>(), damage * 2, knockback, player.whoAmI);

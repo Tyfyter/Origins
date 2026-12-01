@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Origins.Items.Materials;
 using Origins.Items.Weapons.Ammo.Canisters;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using PegasusLib;
 using System;
@@ -208,6 +209,9 @@ namespace Origins.Items.Weapons.Melee {
 	}
 	public class Cool_Sword_P : ModProjectile, ICanisterChildProjectile {
 		public override string Texture => "Origins/Projectiles/Ammo/Aether_Star";
+		public override void SetStaticDefaults() {
+			Defensive_Turret.OohShiny[Type] = true;
+		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClass.Melee;
 			Projectile.friendly = true;

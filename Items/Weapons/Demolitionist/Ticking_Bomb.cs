@@ -1,4 +1,5 @@
 using Origins.Items.Accessories;
+using Origins.NPCs.Ashen;
 using Origins.UI;
 using System.Collections.Generic;
 using Terraria;
@@ -56,6 +57,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 		public override string Texture => typeof(Ticking_Bomb).GetDefaultTMLName();
 		public override void SetStaticDefaults() {
 			Origins.MagicTripwireRange[Type] = 0;
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Bomb);

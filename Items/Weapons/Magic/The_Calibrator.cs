@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Origins.Dev;
+using Origins.NPCs.Ashen;
 using ReLogic.Content;
 using System;
 using System.Linq;
@@ -82,6 +83,9 @@ namespace Origins.Items.Weapons.Magic {
 		}
 	}
 	public class The_Calibrator_P : ModProjectile {
+		public override void SetStaticDefaults() {
+			Defensive_Turret.OohShiny[Type] = true;
+		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Bullet);
 			Projectile.friendly = false;
@@ -156,6 +160,7 @@ namespace Origins.Items.Weapons.Magic {
 			ProjectileID.Sets.TrailCacheLength[Type] = max_length / tick_motion;
 			ProjectileID.Sets.DrawScreenCheckFluff[Type] = max_length + 16;
 			Origins.HomingEffectivenessMultiplier[Type] = 4;
+			Defensive_Turret.OohShiny[Type] = true;
 			ID = Type;
 		}
 		public override void SetDefaults() {

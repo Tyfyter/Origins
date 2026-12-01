@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Origins.Dev;
 using Origins.Dusts;
 using Origins.Items.Weapons.Ammo.Canisters;
+using Origins.NPCs.Ashen;
 using System;
 using System.Collections.Generic;
 using Terraria;
@@ -55,6 +56,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 		public override void SetStaticDefaults() {
 			Origins.MagicTripwireRange[Type] = 32;
 			ProjectileID.Sets.NeedsUUID[Type] = true;
+			Defensive_Turret.OohShiny[Type] = true;
 			ID = Type;
 		}
 		public override void SetDefaults() {

@@ -3,6 +3,7 @@ using Origins.Buffs;
 using Origins.CrossMod;
 using Origins.Dev;
 using Origins.Items.Materials;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using Origins.Tiles.Other;
 using Terraria;
@@ -57,6 +58,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 				knockback *= 3;
 				Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI);
 			};
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Grenade);

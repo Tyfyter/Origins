@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework.Graphics;
 using Origins.Dev;
+using Origins.NPCs.Ashen;
 using System;
 using Terraria;
 using Terraria.DataStructures;
@@ -86,6 +87,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 					Main.projectile[p].extraUpdates++;
 				}
 			};
+			Defensive_Turret.OohShiny[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Grenade);

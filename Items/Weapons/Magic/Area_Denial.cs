@@ -1,11 +1,12 @@
 using Microsoft.Xna.Framework;
+using Origins.Dev;
+using Origins.NPCs.Ashen;
 using Origins.Projectiles;
 using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Origins.Dev;
 
 namespace Origins.Items.Weapons.Magic {
     public class Area_Denial : ModItem, ICustomWikiStat {
@@ -48,6 +49,9 @@ namespace Origins.Items.Weapons.Magic {
 		}
 	}
 	public class Area_Denial_P : ModProjectile {
+		public override void SetStaticDefaults() {
+			Defensive_Turret.TargetProjectilesLow[Type] = true;
+		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClasses.ExplosiveVersion[DamageClass.Magic];
 			Projectile.width = 14;
