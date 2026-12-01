@@ -70,7 +70,7 @@ public class Landing_Animation : KeyframeAnimation {
 		new(33, 6.412785f, []),
 		new(45, 6.296839f, [])
 	};
-	public EventKeyframeSet<EventParams> exampleEventTimeline = [
+	public EventKeyframeSet<EventParams> events = [
 		new(1, LandingSound),
 		new(3, HidePlayer),
 		new(37, PleaseNameThisSound),

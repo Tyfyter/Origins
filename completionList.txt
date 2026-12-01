@@ -2229,7 +2229,7 @@ MOUNTS, PETS AND TRANSFORMATIONS:
 (␡) Ninja Ravel
 (␡) Ravel
 (␡) Spider Ravel
-(#2, ^2) Scrap Wagon (SS-22 'Star Soldier') !!! (offset sound and it's done)
+(☻) Scrap Wagon (SS-22 'Star Soldier') !!!
 (␡) Stealth Ravel
 (X) Sunflower Veil
 ---

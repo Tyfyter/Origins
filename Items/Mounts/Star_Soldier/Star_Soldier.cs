@@ -938,6 +938,7 @@ public class Star_Soldier_Wagon : ModMount, IModifyTriggers {
 		Star_Soldier_Weapon rightClickSelection;
 		float fallPosition;
 		public Star_Soldier.MountHandler fallingStarSoldier;
+		public bool startedSound;
 		public bool startedLanding;
 		public bool hidePlayer;
 		static KeyframeAnimation.PlayingState animationControls;
@@ -947,12 +948,15 @@ public class Star_Soldier_Wagon : ModMount, IModifyTriggers {
 			if (fallingStarSoldier is null) {
 				//SoundEngine.PlaySound(Origins.Sounds.PackhunterDeath.WithPitch(-1.5f), player.Center);
 				SoundEngine.PlaySound(Origins.Sounds.SonarPing.WithPitch(-0.2f), player.Center);
-				SoundEngine.PlaySound(Origins.Sounds.StarLaunch.WithPitch(-0.9f), player.Center);
 				fallingStarSoldier ??= new() {
 					chosenItem = new() { item = new(leftClickSelection.Type), Index = 0 },
 					altItem = new() { item = new(rightClickSelection.Type), Index = 1 },
 					fallAnimationTime = 0
 				};
+			}
+			if (player.Bottom.Y - fallPosition <= 4944 && startedSound.TrySet(true)) {
+				double time = (4944 - (player.Bottom.Y - fallPosition)) * 0.2;
+				SeekSound.PlaySound(Origins.Sounds.StarLaunch.WithPitch(-0.9f), TimeSpan.FromMilliseconds(time), player.Center);
 			}
 			fallPosition += 48;
 			int lastAnimationTime = fallingStarSoldier.fallAnimationTime;
@@ -960,7 +964,7 @@ public class Star_Soldier_Wagon : ModMount, IModifyTriggers {
 				startedLanding = true;
 				fallPosition = player.Bottom.Y - GroundOffset;
 				animationControls.Play(ref fallingStarSoldier.fallAnimationTime, Landing_Animation.instance);
-				Landing_Animation.instance.exampleEventTimeline.Update(new(player, this), lastAnimationTime, fallingStarSoldier.fallAnimationTime);
+				Landing_Animation.instance.events.Update(new(player, this), lastAnimationTime, fallingStarSoldier.fallAnimationTime);
 			}
 			if (hidePlayer) player.OriginPlayer().mountOnly = true;
 		}
@@ -1199,7 +1203,7 @@ public class Star_Soldier_Wagon_Buff : ModBuff {
 	}
 }
 public class Star_Soldier_Cooldown : ModBuff {
-	public static int IntactCooldown => 60 * 15;
+	public static int IntactCooldown => 0 * 15;
 	public static int DamagedCooldown => 60 * 140;
 	public static int ForceDismountCooldown => 60 * 60 * 3;
 	public override string Texture => "Origins/Buffs/Star_Soldier_Cooldown";
