@@ -396,6 +396,7 @@ namespace Origins {
 		public int exoWeaponMountLastWeapon = 0;
 		public bool exoWeaponMountCanCancel;
 		public bool gillsDidVisual = false;
+		public int gillsHoverTimer;
 		public bool exoLegs = false;
 		public Item bombRack = null;
 		public bool bombRackVisual = false;
@@ -1481,6 +1482,8 @@ namespace Origins {
 			bombRackTimer = 0;
 			bombRackCount++;
 			Min(ref bombRackCount, bombRack?.useLimitPerAnimation ?? 0);
+			gillsHoverTimer = 0;
+			gillsDidVisual = false;
 		}
 	}
 	public class Fake_Jump : ExtraJump {
