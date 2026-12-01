@@ -1,18 +1,110 @@
 ﻿using Origins.Core;
 using Origins.Items.Materials;
-using Origins.Items.Tools.Wiring;
 using Origins.Items.Weapons.Ammo;
+using Origins.Reflection;
 using Origins.World.BiomeData;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Linq;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace Origins.LootConditions; 
+namespace Origins.LootConditions;
+public class PotLootRule(int chanceDenominator = 1, int chanceNumerator = 1, int minRolls = 1, int maxRolls = 1, Dictionary<int, int> replacements = null, int style = 0) : IItemDropRule {
+	readonly Dictionary<int, int> replacements = replacements ?? [];
+	/// <summary>
+	/// not really pure, but it's important that this is always observed by a <see langword="using"/>, and this provides a warning if it's not observed at all
+	/// </summary>
+	[Pure]
+	public static ScopedOverride<Point?> OverridePosition(Point position) => new(ref PotLootRule.position, position);
+	public List<IItemDropRuleChainAttempt> ChainedRules { get; } = [];
+	static Point? position;
+	public bool CanDrop(DropAttemptInfo info) => true;
+	public void ReportDroprates(List<DropRateInfo> drops, DropRateInfoChainFeed ratesInfo) {
+		int denominator = chanceDenominator;
+		int numerator = chanceNumerator;
+		Chains.ReportDroprates(ChainedRules, numerator / (float)denominator, drops, ratesInfo);
+	}
+	readonly FungibleSet<int> drops = [];
+	public ItemDropAttemptResult TryDroppingItem(DropAttemptInfo info) {
+		int denominator = chanceDenominator;
+		int numerator = chanceNumerator;
+		ItemDropAttemptResult result = new() {
+			State = ItemDropAttemptResultState.FailedRandomRoll
+		};
+		if (info.player.RollLuck(denominator) < numerator) {
+			Point pos = position ?? info.npc?.Center.ToTileCoordinates() ?? info.player.Center.ToTileCoordinates();
+			using ScopedOverride<bool> des = WorldGen.destroyObject.ScopedOverride(false);
+			using ScopedOverride<On_NPC.orig_NewNPC> npc = new(ref NPCRedirector, spawnStar);
+			using ScopedOverride<On_Projectile.orig_NewProjectile_IEntitySource_float_float_float_float_int_int_float_int_float_float_float> projectile = new(ref ProjectileRedirector, dropProjectile);
+			using (new ScopedOverride<int[]>(ref Item.cachedItemSpawnsByType, HookLoader.dropCache)) {
+				Array.Clear(Item.cachedItemSpawnsByType);
+				for (int i = info.rng.Next(minRolls, maxRolls + 1) - 1; i >= 0; i--) {
+					WorldGenMethods.SpawnThingsFromPot(pos.X, pos.Y, pos.X, pos.Y, style);
+				}
+			}
+			drops.Clear();
+			for (int i = 0; i < HookLoader.dropCache.Length; i++) {
+				int count = HookLoader.dropCache[i];
+				if (count > 0) {
+					if (!replacements.TryGetValue(i, out int drop)) drop = i;
+					drops[drop] += count;
+					result.State = ItemDropAttemptResultState.Success;
+				}
+			}
+			foreach ((int type, int count) in drops.OrderBy(kvp => new Item(kvp.Key, kvp.Value), new ItemComparer())) {
+				CommonCode.DropItem(info, type, count);
+			}
+			return result;
+		}
+		return result;
+	}
+	static readonly On_NPC.orig_NewNPC spawnStar = static (_, X, Y, _, _, _, _, _, _, _) =>
+		Item.NewItem(WorldGen.GetItemSource_FromTileBreak(X / 16, Y / 16), X, Y, 0, 0, 75);
+	static On_NPC.orig_NewNPC NPCRedirector;
+	static readonly On_Projectile.orig_NewProjectile_IEntitySource_float_float_float_float_int_int_float_int_float_float_float dropProjectile = static (_, X, Y, Type, _, _, _, _, _, _, _, _) => {
+		switch (Type) {
+			case ProjectileID.Bomb:
+			Item.NewItem(WorldGen.GetItemSource_FromTileBreak((int)X / 16, (int)Y / 16), (int)X, (int)Y, 0, 0, ItemID.Bomb);
+			break;
+			case ProjectileID.CoinPortal:
+			Item.NewItem(WorldGen.GetItemSource_FromTileBreak((int)X / 16, (int)Y / 16), (int)X, (int)Y, 0, 0, ItemID.GoldCoin, 
+				Main.rand.Next(3) switch {
+					0 => 5,
+					1 => 10,
+					_ => 15
+				}
+			);
+			break;
+		}
+		return Main.maxProjectiles;
+	};
+	static On_Projectile.orig_NewProjectile_IEntitySource_float_float_float_float_int_int_float_int_float_float_float ProjectileRedirector;
+	[ReinitializeDuringResizeArrays]
+	class HookLoader : ISimpleLoader {
+		public static readonly int[] dropCache = ItemID.Sets.Factory.CreateIntSet(0);
+		static void ISimpleLoader.Load(Mod mod) {
+			On_NPC.NewNPC += On_NPC_NewNPC;
+			On_Projectile.NewProjectile_IEntitySource_float_float_float_float_int_int_float_int_float_float_float += On_Projectile_NewProjectile_IEntitySource_float_float_float_float_int_int_float_int_float_float_float;
+		}
+		private static int On_NPC_NewNPC(On_NPC.orig_NewNPC orig, IEntitySource source, int X, int Y, int Type, int Start, float ai0, float ai1, float ai2, float ai3, int Target) =>
+			(NPCRedirector ?? orig)(source, X, Y, Type, Start, ai0, ai1, ai2, ai3, Target);
+		private static int On_Projectile_NewProjectile_IEntitySource_float_float_float_float_int_int_float_int_float_float_float(On_Projectile.orig_NewProjectile_IEntitySource_float_float_float_float_int_int_float_int_float_float_float orig, IEntitySource spawnSource, float X, float Y, float SpeedX, float SpeedY, int Type, int Damage, float KnockBack, int Owner, float ai0, float ai1, float ai2) =>
+			(ProjectileRedirector ?? orig)(spawnSource, X, Y, SpeedX, SpeedY, Type, Damage, KnockBack, Owner, ai0, ai1, ai2);
+	}
+	readonly struct ItemComparer : IComparer<Item> {
+		int IComparer<Item>.Compare(Item x, Item y) {
+			int result = x.rare.CompareTo(y.rare);
+			if (result != 0) return result;
+			return (x.value * x.stack).CompareTo(y.value * y.stack);
+		}
+	}
+}
 public class VaryingRateLeadingRule(int chanceDenominator, int chanceNumerator, params (IItemDropRuleCondition condition, int chanceDenominator, int chanceNumerator)[] alternates) : IItemDropRule {
 	public List<IItemDropRuleChainAttempt> ChainedRules { get; } = [];
 	public bool CanDrop(DropAttemptInfo info) => true;

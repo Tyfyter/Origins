@@ -513,6 +513,13 @@ public class Ashen_Lab : LootPool {
 		}
 	}
 }
+public class Ashen_Pot_Crate : LootPool {
+	public override void SetStaticDefaults() {
+		AddRule(new PotLootRule(minRolls: 2, maxRolls: 3, replacements: new() {
+			[ItemID.Torch] = ModContent.ItemType<Ashen_Torch>()
+		}));
+	}
+}
 file static class LootPoolExensions {
 	public static IItemDropRule OncePerWorld(this IItemDropRule rule) => new SucceedOncePerWorldGenRule().WithOnSuccess(rule);
 }

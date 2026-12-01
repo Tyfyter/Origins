@@ -174,7 +174,6 @@ public class Chocolate_Bar : TestingItem {
 					}
 				}*/
 			}
-			break;
 			case 1: {
 				//0.65-1 rgb, 0.325-0.5 a
 				float hp = 0.65f;//Main.LocalPlayer.statLife / (float)Main.LocalPlayer.statLifeMax2;

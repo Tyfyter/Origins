@@ -75,7 +75,7 @@ namespace Origins.Items {
 		public override bool AppliesToEntity(Projectile projectile) => projectile.friendly && base.AppliesToEntity(projectile);
 	}
 	public class Defiled_Prefix_Spikes_Timer : PrefixProjectileEffectTimer<Defiled_Prefix> {
-		public override bool AppliesToEntity(Projectile projectile) => projectile.friendly && projectile.ModProjectile is not Defiled_Spike_Explosion or Defiled_Spike_Explosion_Spike && base.AppliesToEntity(projectile);
+		public override bool AppliesToEntity(Projectile projectile) => projectile.friendly && projectile.ModProjectile is not Defiled_Spike_Explosion and not Defiled_Spike_Explosion_Spike && base.AppliesToEntity(projectile);
 	}
 	public class Defiled_Prefix_Orb : ModProjectile {
 		public override string Texture => "Terraria/Images/NPC_0";

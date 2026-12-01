@@ -307,13 +307,8 @@ namespace Origins.Liquids {
 		}
 		public override bool PreDraw(int i, int j, LiquidRenderer.LiquidDrawCache liquidDrawCache, Vector2 drawOffset, bool isBackgroundDraw) {
 			if (isBackgroundDraw) return true;
-			return base.PreDraw(i, j, liquidDrawCache, drawOffset, isBackgroundDraw);
-		}
-		static readonly VertexColors white = new(Color.White);
-		public override void PostDraw(int i, int j, LiquidRenderer.LiquidDrawCache liquidDrawCache, Vector2 drawOffset, bool isBackgroundDraw) {
-			if (isBackgroundDraw) return;
-			if (liquidDrawCache.IsSurfaceLiquid) {
-				Vector4 area = new((i << 4), (j << 4), 16, 16);
+			if (liquidDrawCache.IsSurfaceLiquid && liquidDrawCache.SourceRectangle.Width == 16) {
+				Vector4 area = new((i << 4) + 8, (j << 4), 16, 16);
 				Unsafe.As<Vector4, Vector2>(ref area) += drawOffset + liquidDrawCache.LiquidOffset;
 				Main.tileBatch.Draw(
 					TextureAssets.Flame.Value,
@@ -322,9 +317,15 @@ namespace Origins.Liquids {
 					white,
 					TextureAssets.Flame.Value.Size() * 0.5f,
 					SpriteEffects.None,
-					i
+					MathF.Sin(i + (float)(Main.timeForVisualEffects * 0.1))
 				);
+				return true;
 			}
+			return base.PreDraw(i, j, liquidDrawCache, drawOffset, isBackgroundDraw);
+		}
+		static readonly VertexColors white = new(Color.White);
+		public override void PostDraw(int i, int j, LiquidRenderer.LiquidDrawCache liquidDrawCache, Vector2 drawOffset, bool isBackgroundDraw) {
+			if (isBackgroundDraw) return;
 		}
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b) {
 			float strength = 0.55f + (270 - Main.mouseTextColor) / 900f;
