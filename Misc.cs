@@ -4091,7 +4091,7 @@ namespace Origins {
 			}
 			if (includeProjectiles) {
 				foreach (Projectile proj in player.HostileProjectiles()) {
-					if (proj.damage > 0 && player.IsWithin(proj, range)) return true;
+					if (proj.damage > 0 && (proj.hostile || pvp) && player.IsWithin(proj, range)) return true;
 				}
 			}
 			if (pvp) {
