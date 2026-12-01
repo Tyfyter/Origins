@@ -11,7 +11,7 @@ namespace Origins.Items.Accessories {
 		];
 		public override void SetDefaults() {
 			Item.DefaultToAccessory(20, 26);
-			Item.value = Item.sellPrice(gold: 9, silver:50);
+			Item.value = Item.sellPrice(gold: 4);
 			Item.rare = ItemRarityID.Green;
 		}
 		public override void AddRecipes() {

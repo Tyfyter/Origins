@@ -11,12 +11,12 @@ namespace Origins.Items.Accessories {
 		];
         public override void SetDefaults() {
 			Item.DefaultToAccessory(26, 34);
-			Item.value = Item.sellPrice(gold: 2);
+			Item.value = Item.sellPrice(gold: 3);
 			Item.rare = ItemRarityID.Green;
 			Item.damage = 10;
 			Item.DamageType = DamageClasses.Explosive;
-			Item.useTime = 5;
-			Item.useAnimation = 5;
+			Item.useTime = 9;
+			Item.useAnimation = 9;
 			Item.shootSpeed = 2;
 			Item.useAmmo = ItemID.Grenade;
 			Item.UseSound = SoundID.Item10;

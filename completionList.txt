@@ -247,7 +247,7 @@ ENEMY NPCS:
 (^) Crimbrain
 (X) Crying Creeper
 (X) Dark Elf
-(☻) Defensive Turret !!!
+(^) Defensive Turret
 (^) Defiled Broadcaster
 (^) Defiled Cyclops
 (^) Defiled Digger
@@ -524,7 +524,7 @@ ACHIEVEMENTS:
 (X) Standby For Wagonfall
 (X) Stronger Than Gods
 (X) The Pet Project
-(☻) The Signal, it's Calling !!!
+(^) The Signal, it's Calling
 (^) There's Something in There!
 (@, ^3) They Look Like Good, Strong Hands, Don't They? !!!
 (^) 'Till Death Mildew Us Part
@@ -619,16 +619,16 @@ ACCESSORIES:
 (^) Automated Returns Handler
 (^) Bark Shield
 (^) Binding Book
-(☻) Blast Miner's Glove !!!
+(^) Blast Miner's Glove
 (^) Blast-Proof Core
 (^) Blast-Resistant Plate
-(☻) Blood Donor Bag !!! (missing ally boost effect)
+(^) Blood Donor Bag
 (^) Blood-Powered Robot
 (^) Bloody Knuckles
 (^) Bomb Charm
 (^) Bomb Charm of Regeneration
 (^) Bomb Handling Device
-(♦) Bomb-Throwing Bomb Throwing Glove !!!
+(^) Bomb-Throwing Bomb Throwing Glove
 (^) Boomerang Magnet
 (^) Breathing Unit
 (^) Brine-Leafed Clover
@@ -654,7 +654,7 @@ ACCESSORIES:
 (^) Danger Barrel
 (#, ^2) Danger Dan's Glove !!!
 (^) Decorative A.S.H.E.S.
-(#, ^2) Demolisher Jacket !!!
+(^) Demolisher Jacket
 (^) Destructive Claws
 (X) Dial-Up Modem
 (^) Dim Starlight
@@ -667,7 +667,7 @@ ACCESSORIES:
 (^) Eitrite Gun Magazine
 (^) Eitrite Watch
 (^) Evil Bar Gun Magazines
-(☻) Excavator's Glove !!!
+(^) Excavator's Glove
 (^) Exo-Arm
 (^) Exo-Legs
 (^) Exo-Suit
@@ -703,7 +703,7 @@ ACCESSORIES:
 (X) Helpful Cloak
 (^) Hive Jacket
 (^) I-WTPA Standard
-(☻) Industrial-Grade Arm !!!
+(^) Industrial-Grade Arm
 (^) Infusion Bag
 (^) Iron Lung
 (^) IV Bag
@@ -726,7 +726,7 @@ ACCESSORIES:
 (^) Magic Tripwire
 (^) Makeover Choker
 (^) Master Magician's Cloak
-(☻, ᗢ) Medical Mask !!!
+(ᗢ) Medical Mask
 (^) Messy Leech
 (^) Messy Magma Leech
 (^) Mildew Heart
@@ -2229,7 +2229,7 @@ MOUNTS, PETS AND TRANSFORMATIONS:
 (␡) Ninja Ravel
 (␡) Ravel
 (␡) Spider Ravel
-(☻) Scrap Wagon (SS-22 'Star Soldier') !!!
+(#2, ^2) Scrap Wagon (SS-22 'Star Soldier') !!! (just the droner neow)
 (␡) Stealth Ravel
 (X) Sunflower Veil
 ---
@@ -2352,9 +2352,9 @@ CROSS-MOD CONTENT:
 (^) Encrusted Storage Unit
 (^) Encrusted Storage Upgrade
 (X) Fargo's Unlimited ammo items
-(☻) High-powered Green Laser !!!
+(#2, ^2) High-powered Green Laser !!! (needs tooltip for guidance and to face the right way when used)
 (X) Laden Pressure Incantation
-(☻) Mech Figurine !!!
+(^) Mech Figurine
 (^) Keytar
 (^) Riven Chest
 (^) Riven Renewal

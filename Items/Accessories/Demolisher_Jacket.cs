@@ -1,7 +1,6 @@
 ﻿using Origins.Dev;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Origins.Items.Accessories {
@@ -16,12 +15,12 @@ namespace Origins.Items.Accessories {
 		}
 		public override void SetDefaults() {
 			Item.DefaultToAccessory(34, 30);
-			Item.damage = 81;
-			Item.knockBack = 4f;
+			Item.damage = 40;
+			Item.knockBack = 2f;
 			Item.defense = 3;
 			Item.shoot = ModContent.ProjectileType<Flak_Jacket_Explosion>();
-			Item.rare = ItemRarityID.Blue;
-			Item.value = Item.sellPrice(gold: 1);
+			Item.rare = ItemRarityID.Green;
+			Item.value = Item.sellPrice(gold: 3);
 			Item.ArmorPenetration += 3;
 		}
 		public override void UpdateAccessory(Player player, bool hideVisual) {

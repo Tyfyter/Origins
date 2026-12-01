@@ -114,7 +114,7 @@ Bomb_Handling_Device: {
 	// DisplayName: Bomb Handling Device
 	/* Tooltip:
 		'''
-		25% increased explosive throwing velocity
+		+25% explosive throwing velocity
 		Also commonly referred to as the 'Bomb Yeeter'
 		''' */
 }
@@ -233,7 +233,7 @@ Destructive_Claws: {
 	// DisplayName: Destructive Claws
 	/* Tooltip:
 		'''
-		25% increased explosive throwing velocity
+		+25% explosive throwing velocity
 		10% increased thrown explosive attack speed
 		Enables autouse for all explosive weapons
 		''' */
@@ -530,7 +530,7 @@ Missile_Armcannon: {
 	// DisplayName: Missile Armcannon
 	/* Tooltip:
 		'''
-		25% increased explosive throwing velocity
+		+25% explosive throwing velocity
 		20% increased explosive knockback
 		15% increased explosive blast radius
 		10% increased explosive attack speed
@@ -908,7 +908,7 @@ Pneumatic_Bomb_Thrower: {
 	// DisplayName: Pneumatic Bomb Thrower
 	/* Tooltip:
 		'''
-		+50% increased explosive throwing velocity
+		+50% explosive throwing velocity
 		Also commonly referred to as the 'True Bomb Yeeter'
 		''' */
 }
@@ -3972,7 +3972,7 @@ CORE_Generator: {
 	// DisplayName: CORE Generator
 	/* Tooltip:
 		'''
-		25% increased explosive throwing velocity
+		+25% explosive throwing velocity
 		20% increased explosive knockback
 		15% increased explosive blast radius
 		Increases damage, movement speed[ox:,] and length of invincibility after taking damage
@@ -8935,7 +8935,7 @@ Industrial_Grade_Arm: {
 	/* Tooltip:
 		'''
 		{$Blast_Miner_Glove.Tooltip}
-		+50% increased explosive throwing velocity
+		+50% explosive throwing velocity
 		{$Hazard_Charm.Tooltip}
 		''' */
 }

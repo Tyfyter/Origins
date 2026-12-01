@@ -7,8 +7,8 @@ namespace Origins.Items.Accessories {
 	public class Blast_Miner_Glove : ModItem {
 		public override void SetDefaults() {
 			Item.DefaultToAccessory(42, 26);
-			Item.rare = ItemRarityID.Pink;
-			Item.value = Item.sellPrice(gold: 9);
+			Item.rare = ItemRarityID.Blue;
+			Item.value = Item.sellPrice(gold: 1);
 		}
 		public override void UpdateAccessory(Player player, bool hideVisual) {
 			OriginPlayer oP = player.OriginPlayer();

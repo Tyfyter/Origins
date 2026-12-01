@@ -185,6 +185,7 @@ public class Ashen_Mineral : LootPool {
 	}*/
 	public override void SetStaticDefaults() {
 		//AddRule(new DropLootPoolRule<Rarer>());
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Blast_Miner_Glove>(), 10, 1, 4));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Oil_Bucket>(), 2, 15, 56));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Silicon_Ore_Item>(), 1, 40, 121));
 		AddRule(ItemDropRule.Common(ItemID.TinOre, 1, 21, 180));
@@ -201,6 +202,7 @@ public class Ashen_Supplies : LootPool {
 			AddRule(ItemDropRule.Common(ItemID.Wrench, 1, 1, 10));
 			AddRule(ItemDropRule.Common(ItemID.WireCutter, 1, 1, 10));
 			AddRule(ItemDropRule.Common(ItemID.GrapplingHook, 1, 1, 5));
+			AddRule(ItemDropRule.Common(ModContent.ItemType<Blast_Miner_Glove>(), 2, 1, 2));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<Gills>(), 2));
 		}
 	}
