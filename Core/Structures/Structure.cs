@@ -19,6 +19,7 @@ namespace Origins.Core.Structures {
 	public abstract class Structure {
 		public Mod Mod { get; private set; }
 		public abstract string Name { get; }
+		public virtual string DefaultLootPool => null;
 		protected readonly List<ARoom> rooms = [];
 		public IReadOnlyList<ARoom> Rooms => rooms;
 		List<Exception> exceptions = [];
@@ -51,6 +52,8 @@ namespace Origins.Core.Structures {
 		public virtual bool Break(StructureInstance instance) => instance.rooms.Length > 25;
 		public Rectangle[] Generate(int i, int j) {
 			if (exceptions.Count > 0) throw new AggregateException(exceptions);
+			PlaceChest.currentDefaultLootPool = null;
+			using ScopedOverride<string> _ = new(ref PlaceChest.currentDefaultLootPool, DefaultLootPool);
 			Dictionary<string, List<(ARoom room, char entrance)>[]> lookup = rooms.GenerateConnectionLookup();
 			WeightedRandom<ARoom> start = new(WorldGen.genRand);
 			for (int k = 0; k < rooms.Count; k++) {

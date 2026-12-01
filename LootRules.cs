@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
+using System.Text;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
@@ -44,8 +45,14 @@ public class PotLootRule(int chanceDenominator = 1, int chanceNumerator = 1, int
 			using ScopedOverride<On_Projectile.orig_NewProjectile_IEntitySource_float_float_float_float_int_int_float_int_float_float_float> projectile = new(ref ProjectileRedirector, dropProjectile);
 			using (new ScopedOverride<int[]>(ref Item.cachedItemSpawnsByType, HookLoader.dropCache)) {
 				Array.Clear(Item.cachedItemSpawnsByType);
-				for (int i = info.rng.Next(minRolls, maxRolls + 1) - 1; i >= 0; i--) {
-					WorldGenMethods.SpawnThingsFromPot(pos.X, pos.Y, pos.X, pos.Y, style);
+				bool gen = WorldGen.gen;
+				try {
+					for (int i = info.rng.Next(minRolls, maxRolls + 1) - 1; i >= 0; i--) {
+						WorldGen.gen = false;
+						WorldGenMethods.SpawnThingsFromPot(pos.X, pos.Y, pos.X, pos.Y, style);
+					}
+				} finally {
+					WorldGen.gen = gen;
 				}
 			}
 			drops.Clear();

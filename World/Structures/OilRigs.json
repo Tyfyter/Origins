@@ -118,5 +118,6 @@
 		".": "Void",
 		"h": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(SlopeDownLeft)"
 	},
-	"BreakCondition": "MaxRoomCount(1000)"
+	"BreakCondition": "MaxRoomCount(1000)",
+	"DefaultLootPool": "Origins/Ashen_Pot_Crate"
 }

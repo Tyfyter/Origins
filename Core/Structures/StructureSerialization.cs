@@ -260,6 +260,8 @@ public class DeserializedRoom : ARoom {
 public class DeserializedStructure(Mod mod, string fileName, string data) : Structure(mod) {
 	public override string Name => fileName;
 	public IReadOnlyDictionary<char, string> globalTileDescriptors;
+	public override string DefaultLootPool => defaultLootPool;
+	string defaultLootPool;
 	public static JsonSerializerSettings SerializerSettings { get; } = new() {
 		Formatting = Formatting.Indented,
 		DefaultValueHandling = DefaultValueHandling.IgnoreAndPopulate,
@@ -273,6 +275,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		if (!string.IsNullOrWhiteSpace(data)) JsonConvert.PopulateObject(data, descriptor, DeserializedStructure.SerializerSettings);
 		if (descriptor.BreakCondition is not null) breakCondition = BreakDescriptor.Create(Mod, descriptor.BreakCondition);
 		if (descriptor.ValidLayoutCheck is not null) isValidLayout = CheckDescriptor.Create(Mod, descriptor.ValidLayoutCheck);
+		if (!string.IsNullOrWhiteSpace(descriptor.DefaultLootPool)) defaultLootPool = descriptor.DefaultLootPool;
 		descriptor.TileDescriptors ??= [];
 		globalTileDescriptors = descriptor.TileDescriptors;
 		descriptor.Rooms ??= [];
@@ -335,6 +338,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		public Dictionary<char, string> TileDescriptors;
 		public string BreakCondition;
 		public string ValidLayoutCheck;
+		public string DefaultLootPool;
 	}
 	public class RoomDescriptor {
 		public string Identifier;

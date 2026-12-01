@@ -863,5 +863,6 @@
 		"3": "PlaceSpecialTile(Origins/Beacon_Light,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 		"4": "PlaceSpecialTile(Origins/Radio_Component)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode)"
 	},
-	"BreakCondition": "MaxRoomCount(1000)"
+	"BreakCondition": "MaxRoomCount(1000)",
+	"DefaultLootPool": "Origins/Ashen_Pot_Crate"
 }

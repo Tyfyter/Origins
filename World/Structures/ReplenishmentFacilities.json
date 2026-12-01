@@ -338,5 +338,6 @@
 		"1": "PaintTile(BlackPaint)+PlaceSpecialTile(Origins/Scrap_Railing,1)",
 		"*": "PlaceTile(Origins/Murky_Sludge)"
 	},
-	"BreakCondition": "MaxRoomCount(1000)"
+	"BreakCondition": "MaxRoomCount(1000)",
+	"DefaultLootPool": "Origins/Ashen_Pot_Crate"
 }

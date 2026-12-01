@@ -1327,5 +1327,6 @@
 		"#": "PaintTile(BlackPaint)+PlaceTile(Origins/Truss_Block)+SlopeTile(SlopeDownRight)",
 		"%": "PaintTile(BlackPaint)+PlaceTile(Origins/Truss_Block)+SlopeTile(SlopeUpLeft)"
 	},
-	"BreakCondition": "MaxRoomCount(1000)"
+	"BreakCondition": "MaxRoomCount(1000)",
+	"DefaultLootPool": "Origins/Ashen_Pot_Crate"
 }

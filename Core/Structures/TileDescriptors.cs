@@ -3,6 +3,7 @@ using Humanizer;
 using Microsoft.Xna.Framework.Graphics;
 using ModLiquidLib.ModLoader;
 using Origins.Items.Tools.Wiring;
+using Origins.LootConditions;
 using Origins.Tiles.Ashen;
 using Origins.Tiles.Dev;
 using PegasusLib;
@@ -313,6 +314,7 @@ namespace Origins.Core.Structures {
 		}
 	}
 	public class PlaceChest : PlaceSpecialTile {
+		public static string currentDefaultLootPool;
 		public override void Load() {
 			AddSerializer(tile => {
 				if (tile.HasTile && GetDescriptorType(tile) == typeof(PlaceChest)) {
@@ -333,8 +335,14 @@ namespace Origins.Core.Structures {
 		public override void PlaceTile(int i, int j, CachedTileType type, int style, int dir, string[] parameters) {
 			base.PlaceTile(i, j, type, style, dir, parameters);
 			TileUtils.GetMultiTileTopLeft(i, j, TileObjectData.GetTileData(Main.tile[i, j]), out int left, out int top);
-			if (parameters.Length <= 2) return;
-			if (Main.chest.GetIfInRange(Chest.FindChest(left, top)) is not Chest chest || !ModContent.TryFind(parameters[2], out LootPool pool)) return;
+			string lootPool = parameters.GetIfInRange(2, currentDefaultLootPool);
+			if (lootPool is null) return;
+			if (Main.chest.GetIfInRange(Chest.FindChest(left, top)) is not Chest chest) return;
+			if (!ModContent.TryFind(lootPool, out LootPool pool)) {
+				chest.name = $"Missing loot pool {lootPool}";
+				return;
+			}
+			using ScopedOverride<Point?> _ = PotLootRule.OverridePosition(new(i, j));
 			pool.Resolve(chest.item, new DropAttemptInfo() {
 				player = new() { luck = (float)Main.starGameMath() - 1 },
 				rng = WorldGen.genRand,
@@ -389,10 +397,15 @@ namespace Origins.Core.Structures {
 		public override void PlaceTile(int i, int j, CachedTileType type, int style, int dir, string[] parameters) {
 			base.PlaceTile(i, j, type, style, dir, parameters);
 			TileUtils.GetMultiTileTopLeft(i, j, TileObjectData.GetTileData(Main.tile[i, j]), out int left, out int top);
-			if (parameters.Length <= 2) return;
-			if (!ModContent.TryFind(parameters[2], out LootPool pool)) return;
+			string lootPool = parameters.GetIfInRange(2, PlaceChest.currentDefaultLootPool);
+			if (lootPool is null) return;
 			if (TileLoader.GetTile(type.Value) is ICustomTELocation customTELocation) customTELocation.ModifyTELocation(ref left, ref top, i, j);
 			if (SpecialChest.TryGetChest(left, top) is not ChestData chest) throw new Exception();
+			if (!ModContent.TryFind(lootPool, out LootPool pool)) {
+				if (chest is RenameButton.IRenamable renamable) renamable.RenamableName = $"Missing loot pool {lootPool}";
+				return;
+			}
+			using ScopedOverride<Point?> _ = PotLootRule.OverridePosition(new(i, j));
 			pool.Resolve(chest.Items(), new DropAttemptInfo() {
 				player = new() { luck = (float)Main.starGameMath() - 1 },
 				rng = WorldGen.genRand,
