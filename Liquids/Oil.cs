@@ -8,9 +8,12 @@ using Origins.Liquids.Waterfalls;
 using Origins.Tiles.Ashen;
 using Origins.Tiles.Other;
 using System;
+using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.Liquid;
+using Terraria.Graphics;
 using Terraria.Graphics.Light;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -247,10 +250,11 @@ namespace Origins.Liquids {
 		}
 		#endregion
 	}
-	public class Burning_Oil : Oil {
+	public class Burning_Oil : Oil, IBroken {
 		public new static int ID { get; private set; }
 		public static int DifficultyMult => Main.masterMode ? 3 : (Main.expertMode ? 2 : 1);
 		public override Color MapColor => FromHexRGB(0x1C120D);
+		static string IBroken.BrokenReason => "current fire effect is patently not cool";
 		public override void SetStaticDefaults() {
 			base.SetStaticDefaults();
 			LiquidID_TLmod.Sets.CountsAsLiquidSource[Type][Oil.ID] = true;
@@ -305,8 +309,22 @@ namespace Origins.Liquids {
 			if (isBackgroundDraw) return true;
 			return base.PreDraw(i, j, liquidDrawCache, drawOffset, isBackgroundDraw);
 		}
+		static readonly VertexColors white = new(Color.White);
 		public override void PostDraw(int i, int j, LiquidRenderer.LiquidDrawCache liquidDrawCache, Vector2 drawOffset, bool isBackgroundDraw) {
 			if (isBackgroundDraw) return;
+			if (liquidDrawCache.IsSurfaceLiquid) {
+				Vector4 area = new((i << 4), (j << 4), 16, 16);
+				Unsafe.As<Vector4, Vector2>(ref area) += drawOffset + liquidDrawCache.LiquidOffset;
+				Main.tileBatch.Draw(
+					TextureAssets.Flame.Value,
+					area,
+					null,
+					white,
+					TextureAssets.Flame.Value.Size() * 0.5f,
+					SpriteEffects.None,
+					i
+				);
+			}
 		}
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b) {
 			float strength = 0.55f + (270 - Main.mouseTextColor) / 900f;
