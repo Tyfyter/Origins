@@ -18,6 +18,7 @@ using Terraria.Utilities;
 namespace Origins.NPCs {
 	/// <typeparam name="TSelf">Should be the class which is extending this</typeparam>
 	public interface IStateBoss<TSelf> where TSelf : ModNPC, IStateBoss<TSelf> {
+		public static virtual bool ClearPreviousStatesOnFail => true;
 		public static abstract AIList<TSelf> AIStates { get; }
 		public abstract int[] PreviousStates { get; }
 		public static virtual AutomaticIdleState<TSelf> AutomaticIdleState { get; set; }
@@ -39,18 +40,27 @@ namespace Origins.NPCs {
 			npc.netUpdate = true;
 		}
 		public static void SelectAIState<TBoss>(this TBoss boss, params IEnumerable<AIState<TBoss>>[] from) where TBoss : ModNPC, IStateBoss<TBoss> {
+			bool clearAndRetry = TBoss.ClearPreviousStatesOnFail;
+			retry:
 			WeightedRandom<int> states = new(Main.rand);
 			bool canBeDisabled = Boss_Controller_Item<TBoss>.disabled is not null;
 			if (canBeDisabled) Boss_Controller_Item<TBoss>.activeInLastRoll.Clear();
-			states.Add(TBoss.AutomaticIdleState.Index, 0);
 			for (int i = 0; i < from.Length; i++) {
 				foreach (AIState<TBoss> state in from[i]) {
 					if (canBeDisabled) {
 						Boss_Controller_Item<TBoss>.activeInLastRoll.Add(state);
 						if (Boss_Controller_Item<TBoss>.disabled.Contains(state)) continue;
 					}
-					states.Add(state.Index, state.GetWeight(boss, boss.PreviousStates));
+					double weight = state.GetWeight(boss, boss.PreviousStates);
+					if (weight != 0) states.Add(state.Index, weight);
 				}
+			}
+			if (states.elements.Count <= 0) {
+				if (clearAndRetry.TrySet(false)) {
+					Array.Fill(boss.PreviousStates, -1);
+					goto retry;
+				}
+				states.Add(TBoss.AutomaticIdleState.Index, 0);
 			}
 			SetAIState(boss, states);
 		}
@@ -260,7 +270,7 @@ namespace Origins.NPCs {
 					}
 				}
 			}
-			public override IEnumerable<AIState<TBoss>> GetModes() => Main.SmartCursorWanted ? TBoss.AIStates : TBoss.AIStates.Except(AutomaticIdleState<TBoss>.aiStates.Select(v => v.state));
+			public override IEnumerable<AIState<TBoss>> GetModes() => Main.SmartCursorWanted ? TBoss.AIStates : TBoss.AIStates.Except(AutomaticIdleState<TBoss>.aiStates.Select(v => v.state)).Where(v => v is not AutomaticIdleState<TBoss>);
 		}
 	}
 	[Flags]
