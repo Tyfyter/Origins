@@ -27,10 +27,13 @@ using System.Linq;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Origins.Core;
 public abstract class LootPool : ModType, IItemObtainabilityProvider {
+	static Point? position;
+	public static Point? CurrentPosition => position;
 	protected string GetNestHierarchy() {
 		Type type = GetType();
 		string nests = "";
@@ -51,7 +54,9 @@ public abstract class LootPool : ModType, IItemObtainabilityProvider {
 		}
 	}
 	public int sequenceIndex = 0;
-	public void Resolve(Item[] chest, DropAttemptInfo info, bool selectRandomly = false) {
+	public void Resolve(Item[] chest, DropAttemptInfo info, bool selectRandomly = false, Point? position = null) {
+		using ScopedOverride<Point?> pos = PotLootRule.OverridePosition(position);
+		using ScopedOverride<Point?> _pos = new(ref LootPool.position, position);
 		using Origins.ItemDropHandler _ = new((info, item, stack, _) => {
 			for (int i = 0; i < chest.Length; i++) {
 				switch (chest[i]?.IsAir) {
@@ -99,11 +104,46 @@ public abstract class LootPool : ModType, IItemObtainabilityProvider {
 		if (OriginSystem.HasSetupAllContent) throw new InvalidOperationException($"{nameof(AddRule)} can only be called during content setup");
 		rules.Add(rule);
 	}
-
 	public IEnumerable<int> ProvideItemObtainability() {
 		List<DropRateInfo> list = [];
 		DebugConfig.SearchLootForObtainability(list, rules);
 		return list.Select(rate => rate.itemId);
+	}
+	static Point GetPosition(DropAttemptInfo info) => position ?? info.npc?.Center.ToTileCoordinates() ?? info.player.Center.ToTileCoordinates();
+	protected static readonly SurfaceCondition Surface;
+	protected static readonly UndergroundCondition Underground;
+	protected static readonly CavernsCondition Caverns;
+	protected static readonly UnderworldCondition Underworld;
+	protected readonly struct Not(IItemDropRuleCondition condition) : IItemDropRuleCondition {
+		bool IItemDropRuleCondition.CanDrop(DropAttemptInfo info) => !condition.CanDrop(info);
+		bool IItemDropRuleCondition.CanShowItemDropInUI() => true;
+		string IProvideItemConditionDescription.GetConditionDescription() => Language.GetTextValue("Mods.Origins.Conditions.Not", condition.GetConditionDescription().LowerFirstChar());
+	}
+	protected readonly struct SurfaceCondition() : IItemDropRuleCondition {
+		bool IItemDropRuleCondition.CanDrop(DropAttemptInfo info) => GetPosition(info).Y < Main.worldSurface;
+		bool IItemDropRuleCondition.CanShowItemDropInUI() => true;
+		string IProvideItemConditionDescription.GetConditionDescription() => Language.GetTextValue("Mods.Origins.Conditions.Surface");
+	}
+	protected readonly struct UndergroundCondition() : IItemDropRuleCondition {
+		bool IItemDropRuleCondition.CanDrop(DropAttemptInfo info) {
+			Point pos = GetPosition(info);
+			return pos.Y >= Main.worldSurface && pos.Y < Main.rockLayer;
+		}
+		bool IItemDropRuleCondition.CanShowItemDropInUI() => true;
+		string IProvideItemConditionDescription.GetConditionDescription() => Language.GetTextValue("Mods.Origins.Conditions.Underground");
+	}
+	protected readonly struct CavernsCondition() : IItemDropRuleCondition {
+		bool IItemDropRuleCondition.CanDrop(DropAttemptInfo info) {
+			Point pos = GetPosition(info);
+			return pos.Y >= Main.rockLayer && pos.Y < Main.UnderworldLayer;
+		}
+		bool IItemDropRuleCondition.CanShowItemDropInUI() => true;
+		string IProvideItemConditionDescription.GetConditionDescription() => Language.GetTextValue("Mods.Origins.Conditions.Caverns");
+	}
+	protected readonly struct UnderworldCondition() : IItemDropRuleCondition {
+		bool IItemDropRuleCondition.CanDrop(DropAttemptInfo info) => GetPosition(info).Y >= Main.UnderworldLayer;
+		bool IItemDropRuleCondition.CanShowItemDropInUI() => true;
+		string IProvideItemConditionDescription.GetConditionDescription() => Language.GetTextValue("Mods.Origins.Conditions.Underworld");
 	}
 }
 public class Example_Chest : LootPool {
@@ -178,9 +218,6 @@ public class Ashen_Mineral : LootPool {
 	/*public class Rarer : LootPool {
 		public override void SetStaticDefaults() {
 			Sequential = true;
-			AddRule(ItemDropRule.Common(ItemID.ThornWhip));
-			AddRule(ItemDropRule.Common(ItemID.TikiTorch));
-			AddRule(ItemDropRule.Common(ItemID.EyeOfCthulhuPetItem));
 		}
 	}*/
 	public override void SetStaticDefaults() {
@@ -242,9 +279,6 @@ public class Ashen_Medical : LootPool {
 	/*public class Rarer : LootPool {
 		public override void SetStaticDefaults() {
 			Sequential = true;
-			AddRule(ItemDropRule.Common(ItemID.ThornWhip));
-			AddRule(ItemDropRule.Common(ItemID.TikiTorch));
-			AddRule(ItemDropRule.Common(ItemID.EyeOfCthulhuPetItem));
 		}
 	}*/
 	public override void SetStaticDefaults() {
@@ -513,11 +547,16 @@ public class Ashen_Lab : LootPool {
 		}
 	}
 }
-public class Ashen_Pot_Crate : LootPool {
+public class Ashen_Pot : LootPool {
 	public override void SetStaticDefaults() {
-		AddRule(new PotLootRule(minRolls: 2, maxRolls: 3, replacements: new() {
-			[ItemID.Torch] = ModContent.ItemType<Ashen_Torch>()
-		}));
+		AddRule(new OneSuccessFromRulesRule(1, 1,
+			(ItemDropRule.ByCondition(Surface.Or(Underground), ItemID.Shuriken, 1, 10, 20), 0.5f),
+			(ItemDropRule.ByCondition(new Not(Surface.Or(Underground)), ItemID.MusketBall, 1, 10, 20), 0.5f),
+			(ItemDropRule.Common(ItemID.MusketBall, 1, 10, 20), 0.5f),
+			(new DropBasedOnExpertMode(ItemDropRule.Common(ItemID.Bomb, 1, 2, 4), ItemDropRule.Common(ItemID.Bomb, 1, 3, 7)), 1),
+			(ItemDropRule.Common(ItemID.Rope, 1, 20, 40), 1),
+			(new CoinsRangeRule(128, 576), 1)
+		));
 	}
 }
 file static class LootPoolExensions {

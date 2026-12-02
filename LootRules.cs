@@ -14,6 +14,8 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.Utilities;
+using static Origins.Core.RectangleIterator;
 
 namespace Origins.LootConditions;
 public class PotLootRule(int chanceDenominator = 1, int chanceNumerator = 1, int minRolls = 1, int maxRolls = 1, Dictionary<int, int> replacements = null, int style = 0) : IItemDropRule {
@@ -22,7 +24,7 @@ public class PotLootRule(int chanceDenominator = 1, int chanceNumerator = 1, int
 	/// not really pure, but it's important that this is always observed by a <see langword="using"/>, and this provides a warning if it's not observed at all
 	/// </summary>
 	[Pure]
-	public static ScopedOverride<Point?> OverridePosition(Point position) => new(ref PotLootRule.position, position);
+	public static ScopedOverride<Point?> OverridePosition(Point? position) => new(ref PotLootRule.position, position);
 	public List<IItemDropRuleChainAttempt> ChainedRules { get; } = [];
 	static Point? position;
 	public bool CanDrop(DropAttemptInfo info) => true;
@@ -343,6 +345,43 @@ public class DropLootPoolRule : IItemDropRule {
 		Chains.ReportDroprates(ChainedRules, num, drops, ratesInfo);
 	}
 }
+public class OneSuccessFromRulesRule(int chanceDenominator, int chanceNumerator, params (IItemDropRule rule, float weight)[] options) : IItemDropRule, INestedItemDropRule {
+	public List<IItemDropRuleChainAttempt> ChainedRules { get; } = [];
+	public OneSuccessFromRulesRule(int chanceDenominator, int chanceNumerator, params IItemDropRule[] options) : this(chanceDenominator, chanceNumerator, [..options.Select(o => (o, 1f))]) { }
+	public OneSuccessFromRulesRule(int chanceDenominator, params IItemDropRule[] options) : this(chanceDenominator, 1, options) { }
+	public OneSuccessFromRulesRule(params IItemDropRule[] options) : this(1, options) { }
+	public bool CanDrop(DropAttemptInfo info) {
+		for (int i = 0; i < options.Length; i++) {
+			if (options[i].rule.CanDrop(info)) return true;
+		}
+		return false;
+	}
+	public void ReportDroprates(List<DropRateInfo> drops, DropRateInfoChainFeed ratesInfo) {
+		DropRateInfoChainFeed originalRates = ratesInfo;
+		float num = chanceNumerator / (float)chanceDenominator;
+		ratesInfo.parentDroprateChance *= num;
+		ratesInfo.conditions = [new Variable_Rates_Tooltip(), ..(ratesInfo.conditions??[])];
+		float totalWeightFactor = 0;
+		for (int i = 0; i < options.Length; i++) totalWeightFactor += options[i].weight;
+		totalWeightFactor = 1f / totalWeightFactor;
+		for (int i = 0; i < options.Length; i++) options[i].rule.ReportDroprates(drops, ratesInfo.With(options[i].weight * totalWeightFactor));
+
+		Chains.ReportDroprates(ChainedRules, num, drops, originalRates);
+	}
+	public ItemDropAttemptResult TryDroppingItem(DropAttemptInfo info, ItemDropRuleResolveAction resolveAction) {
+		WeightedRandom<IItemDropRule> rand = new(info.rng);
+		for (int i = 0; i < options.Length; i++) {
+			if (options[i].rule.CanDrop(info)) rand.Add(options[i].rule, options[i].weight);
+		}
+		if (info.rng.Next(chanceDenominator) < chanceNumerator) {
+			resolveAction(rand.Get(), info);
+			return new() { State = ItemDropAttemptResultState.Success };
+		}
+
+		return new() { State = ItemDropAttemptResultState.FailedRandomRoll };
+	}
+	public ItemDropAttemptResult TryDroppingItem(DropAttemptInfo info) => new() { State = ItemDropAttemptResultState.DidNotRunCode };
+}
 public class Ashen_Key_Condition : IItemDropRuleCondition {
 	public bool CanDrop(DropAttemptInfo info) {
 		return info.npc.value > 0f && Main.hardMode && !info.IsInSimulation && info.player.InModBiome<Ashen_Biome>();
@@ -543,5 +582,49 @@ public class OnePossibleFromRulesRule(int chanceDenominator, int chanceNumerator
 			result.State = ItemDropAttemptResultState.FailedRandomRoll;
 		}
 		return result;
+	}
+}
+public readonly struct Variable_Rates_Tooltip : IItemDropRuleCondition, IIgnoreWhenHighlighting {
+	public bool CanDrop(DropAttemptInfo info) => true;
+	public bool CanShowItemDropInUI() => true;
+	public string GetConditionDescription() => Language.GetOrRegister("Mods.Origins.Conditions.VariableRates").Value;
+}
+public class CoinsRangeRule(long minimum, long maximum) : IItemDropRule {
+	readonly int maximumBonus = (int)(maximum - minimum);
+	public List<IItemDropRuleChainAttempt> ChainedRules { get; } = [];
+	public bool CanDrop(DropAttemptInfo info) => true;
+	public ItemDropAttemptResult TryDroppingItem(DropAttemptInfo info) {
+		long value = minimum + info.rng.Next(maximumBonus + 1);
+		foreach ((int itemId, int count) in ToCoins(value)) CommonCode.DropItem(info, itemId, count);
+		return new() { State = ItemDropAttemptResultState.Success };
+	}
+
+	public static IEnumerable<(int itemId, int count)> ToCoins(long money) {
+		int copper = (int)(money % 100);
+		money /= 100;
+		int silver = (int)(money % 100);
+		money /= 100;
+		int gold = (int)(money % 100);
+		money /= 100;
+		int plat = (int)money;
+		if (copper > 0) yield return (itemId: 71, count: copper);
+		if (silver > 0) yield return (itemId: 72, count: silver);
+		if (gold > 0) yield return (itemId: 73, count: gold);
+		if (plat > 0) yield return (itemId: 74, count: plat);
+	}
+
+	public void ReportDroprates(List<DropRateInfo> drops, DropRateInfoChainFeed ratesInfo) {
+		IEnumerator<(int itemId, int count)> max = ToCoins(minimum + maximumBonus).GetEnumerator();
+		bool did = false;
+		foreach ((int itemId, int count) in ToCoins(minimum)) {
+			if (did) drops[^1] = drops[^1] with { stackMin = 0, stackMax = 99 };
+			did = true;
+			max.MoveNext();
+			int minCount = count;
+			int maxCount = max.Current.count;
+			MinMax(ref minCount, ref maxCount);
+			drops.Add(new DropRateInfo(itemId, minCount, maxCount, ratesInfo.parentDroprateChance, ratesInfo.conditions));
+		}
+		Chains.ReportDroprates(ChainedRules, 1f, drops, ratesInfo);
 	}
 }

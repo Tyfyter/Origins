@@ -2760,6 +2760,11 @@ namespace Origins {
 			rule.OnSuccess(ruleToChain, hideLootReport);
 			return rule;
 		}
+		public static T WithOnFailure<T>(this T rule, IItemDropRule ruleToChain, bool hideLootReport = false) where T : IItemDropRule {
+			rule.OnFailedConditions(ruleToChain, hideLootReport);
+			rule.OnFailedRoll(ruleToChain, hideLootReport);
+			return rule;
+		}
 
 		struct MovedResolveRule : IMovedToPegFlag;
 		public static ItemDropAttemptResult ResolveRule(IItemDropRule rule, DropAttemptInfo info) {
@@ -4151,6 +4156,43 @@ namespace Origins {
 		[Pure]
 		public static Condition PlayerCarriesItem<T>() where T : ModItem {
 			return Condition.PlayerCarriesItem(ModContent.ItemType<T>());
+		}
+		[Pure]
+		public static OrDropCondition Or(this IItemDropRuleCondition a, IItemDropRuleCondition b) {
+			if (a is OrDropCondition _a) {
+				if (b is OrDropCondition _b) return new([.._a.Conditions, .._b.Conditions]);
+				return new([.._a.Conditions, b]);
+			} else if (b is OrDropCondition _b) return new([a, .._b.Conditions]);
+			return new(a, b);
+		}
+		public static string LowerFirstChar(this string value) {
+			if (value?.Length > 0) {
+				char[] letters = value.ToCharArray();
+				letters[0] = char.ToLowerInvariant(letters[0]);
+				return new string(letters);
+			}
+			return value;
+		}
+		public readonly struct OrDropCondition(params IItemDropRuleCondition[] conditions) : IItemDropRuleCondition {
+			public ReadOnlySpan<IItemDropRuleCondition> Conditions => conditions;
+			public bool CanDrop(DropAttemptInfo info) {
+				for (int i = 0; i < Conditions.Length; i++) {
+					if (Conditions[i].CanDrop(info)) return true;
+				}
+				return false;
+			}
+			public bool CanShowItemDropInUI() {
+				for (int i = 0; i < Conditions.Length; i++) {
+					if (Conditions[i].CanShowItemDropInUI()) return true;
+				}
+				return false;
+			}
+			public string GetConditionDescription() {
+				return TextUtils.Format("Mods.Origins.Conditions.CombineOr", [
+					conditions[0].GetConditionDescription(),
+					..(conditions.Skip(1).Select(c => c.GetConditionDescription().LowerFirstChar()))
+				]);
+			}
 		}
 	}
 	public static class CollisionExtensions {

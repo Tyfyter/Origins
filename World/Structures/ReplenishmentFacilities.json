@@ -339,5 +339,5 @@
 		"*": "PlaceTile(Origins/Murky_Sludge)"
 	},
 	"BreakCondition": "MaxRoomCount(1000)",
-	"DefaultLootPool": "Origins/Ashen_Pot_Crate"
+	"DefaultLootPool": "Origins/Ashen_Pot"
 }

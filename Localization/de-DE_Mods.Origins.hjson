@@ -43,6 +43,17 @@ Conditions: {
 	// DownedHA24: After defeating a {$NPCs.HA_24.DisplayName}
 	// DownedD2L2: After defeating a {$NPCs.D2L2.DisplayName}
 	// DownedCM17: After defeating a {$NPCs.CM_17.DisplayName}
+	// Surface: On the surface
+	// Underground: Underground
+	// Caverns: In the caverns
+	// Underworld: In the Underworld
+	// VariableRates: Drop rates vary based on met conditions
+
+	CombineOr: {
+		// 1: "{n}"
+		// 2: "{n} or {n}"
+		// Any: "[{n}, ]{n}[ox:,]or {n}"
+	}
 }
 
 ModMenu: {
