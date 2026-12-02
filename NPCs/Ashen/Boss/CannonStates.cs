@@ -143,7 +143,10 @@ public class Carpet_Bomb_State : AIState {
 	public override double GetWeight(Trenchmaker boss, int[] previousStates) {
 		double baseWeight = base.GetWeight(boss, previousStates);
 		if (baseWeight == 0) return 0;
-		if (false) return 0; //todo: check ceiling height
+		for (int i = 0; i < boss.legs.Length; i++) {
+			boss.GetLegPositions(boss.legs[i], out _, out _, out Vector2 footPos);
+			if (!CollisionExt.CanHitRay(footPos, footPos - new Vector2(0, 650))) return 0;
+		}
 		return baseWeight * baseWeight;
 	}
 }
