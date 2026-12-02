@@ -48,7 +48,7 @@ namespace Origins.Tiles.Ashen {
 				TileID.Sets.JungleBiome[Type] = 1;
 				TileID.Sets.RemixJungleBiome[Type] = 1;
 			}
-			Origins.PotType.Add(Type, ((ushort)ModContent.TileType<Ashen_Pot>(), 0, 0));
+			Origins.PotType.Add(Type, (0, -1, -1));
 			Origins.PileType.Add(Type, ((ushort)ModContent.TileType<Ashen_Foliage>(), 0, 6));
 			TileID.Sets.GrassSpecial[Type] = true;
 			TileID.Sets.NeedsGrassFraming[Type] = true;
@@ -81,7 +81,7 @@ namespace Origins.Tiles.Ashen {
 	public class Ashen_Murky_Sludge_Grass : OriginTile, IAshenTile {
 		public override void SetStaticDefaults() {
 			Murky_Sludge.TilesForSound[Type] = true;
-			Origins.PotType.Add(Type, ((ushort)ModContent.TileType<Ashen_Pot>(), 0, 0));
+			Origins.PotType.Add(Type, (0, -1, -1));
 			Origins.PileType.Add(Type, ((ushort)ModContent.TileType<Ashen_Foliage>(), 0, 6));
 			TileID.Sets.NeedsGrassFraming[Type] = true;
 			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<Murky_Sludge>();
