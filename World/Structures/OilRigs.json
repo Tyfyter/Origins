@@ -22,7 +22,7 @@
 			],
 			"StartPos": "S",
 			"Key": {
-				"d": "PlaceSpecialChest(Origins/Oil_Derrick,0,Oil Derrick)"
+				"d": "PlaceSpecialChest(Origins/Oil_Derrick,0,Origins/Oil_Derrick)"
 			},
 			"SocketKey": {},
 			"Tags": []
@@ -49,7 +49,7 @@
 			],
 			"StartPos": "S",
 			"Key": {
-				"s": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Oil)",
+				"s": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Oil)",
 				"d": "PlaceSpecialTile(Origins/Oil_Derrick,0,1)",
 				"j": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(HalfBlock)"
 			},
@@ -78,7 +78,7 @@
 			],
 			"StartPos": "S",
 			"Key": {
-				"h": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Oil)",
+				"h": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Oil)",
 				"*": "PlaceTile(Origins/Murky_Sludge)"
 			},
 			"SocketKey": {},
@@ -110,7 +110,7 @@
 		}
 	},
 	"TileDescriptors": {
-		"d": "PlaceSpecialChest(Origins/Oil_Derrick,1,Oil Derrick)",
+		"d": "PlaceSpecialChest(Origins/Oil_Derrick,1,Origins/Oil_Derrick)",
 		"s": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(HalfBlock)",
 		"f": "PlaceTile(Origins/Tainted_Stone)",
 		"S": "PlaceTile(Origins/Tainted_Stone)",

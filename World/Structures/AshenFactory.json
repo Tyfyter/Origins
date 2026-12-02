@@ -481,7 +481,7 @@
 				"6": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"7": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"8": "PlaceChest(Origins/Rusty_Locker,0)+PlaceLiquid(Origins/Oil)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"9": "PlaceLiquid(Origins/Oil)+PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"9": "PlaceLiquid(Origins/Oil)+PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -513,7 +513,7 @@
 				"+": "Empty+PlaceLiquid(Origins/Oil,204)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				",": "Empty+PlaceLiquid(Origins/Oil,204)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"-": "PlaceLiquid(Origins/Oil)+PlaceTile(Origins/Modular_Light_Fixture)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"/": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Supplies)+PlaceLiquid(Origins/Oil)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"/": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Supplies)+PlaceLiquid(Origins/Oil)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"3": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"6": "PlaceChest(Origins/Small_Storage_Container,2)+PlaceLiquid(Origins/Oil)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"7": "PlaceSpecialTile(Origins/Industrial_Door,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
@@ -604,7 +604,7 @@
 				"K": "PlaceFramedTile(Origins/Mechanical_Key_Node_Yellow,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"L": "PlaceSpecialTile(Origins/Background_Door)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"M": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"N": "PlaceChest(Origins/Rusty_Locker,0,Ashen_HeavyArmory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"N": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_HeavyArmory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"O": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"P": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Q": "PlaceSpecialTile(Origins/Industrial_Door,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -626,10 +626,10 @@
 				"d": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"e": "Empty+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(Origins/White_Wire_Mode)",
 				"f": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
-				"h": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"h": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"i": "Empty+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"j": "PlaceSpecialTile(Origins/Industrial_Door,0,1)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
-				"k": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"k": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"l": "PlaceTile(Origins/Fortified_Steel_Block3)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)"
 			},
 			"SocketKey": {
@@ -707,10 +707,10 @@
 				"N": "PlaceTile(Origins/Steel_Support_Beam)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"O": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"P": "PlaceSpecialTile(Origins/Power_Box_Wide,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"Q": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Q": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"R": "PlaceSpecialTile(Origins/Tool_Rack,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"S": "PlaceSpecialTile(Origins/Fire_Extinguisher_Holder,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"T": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"T": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"U": "PlaceSpecialTile(Origins/Industrial_Work_Bench)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"V": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"W": "PlaceChest(Origins/Rusty_Locker,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -762,7 +762,7 @@
 				"8": "PlaceSpecialTile(Origins/Deactivated_Repairboy,3,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"B": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/White_Wire_Mode)",
 				"C": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
-				"D": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"D": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"E": "PlaceChest(Origins/Rusty_Locker,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"F": "PlaceSpecialTile(Origins/Industrial_Work_Bench)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)"
 			},
@@ -799,7 +799,7 @@
 				"B": "PlaceSpecialTile(Origins/Deactivated_Repairboy,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"C": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"D": "PlaceSpecialTile(Origins/Industrial_Work_Bench)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"E": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"E": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -848,7 +848,7 @@
 				"K": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeUpRight)",
 				"L": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"N": "PlaceSpecialTile(Origins/Deactivated_Repairboy,3,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"O": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"O": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"P": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Q": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(PegasusLib/Red_Wire_Mode)",
 				"R": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
@@ -867,8 +867,8 @@
 				"b": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"c": "PlaceTile(Origins/Steel_Support_Beam)",
 				"d": "PlaceSpecialChest(Origins/Medium_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"e": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"f": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"e": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"f": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"g": "PlaceSpecialTile(Origins/Table_Saw)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"i": "PlaceSpecialTile(Origins/Industrial_Work_Bench)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"j": "PlaceSpecialTile(Origins/Industrial_Door,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
@@ -926,14 +926,14 @@
 				"Q": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(CopperPlating)+SlopeTile(SlopeDownRight)",
 				"R": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(CopperPlating)",
 				"S": "PlaceSpecialTile(Origins/Power_Box)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"T": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Lab)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"T": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Lab)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"U": "PlaceSpecialTile(Origins/Power_Box,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"V": "PlaceFramedTile(Origins/Mechanical_Key_Node_Green,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"W": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/White_Wire_Mode)",
 				"X": "PlaceSpecialTile(Origins/Gas_Generator)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Y": "PlaceSpecialTile(Origins/Wind_Turbine)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Z": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"^": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Lab)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"^": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Lab)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"`": "PlaceChest(Origins/Small_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
@@ -998,7 +998,7 @@
 				"F": "PaintTile(DeepOrangePaint)+PlaceTile(Glass)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeUpLeft)",
 				"G": "Empty+PlaceLiquid(Water,208)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"H": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"J": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Lab)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"J": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Lab)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"K": "PlaceSpecialTile(Origins/Background_Door,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"L": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"N": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -1021,8 +1021,8 @@
 				"c": "PlaceFramedTile(Origins/Mechanical_Key_Node_Green,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"d": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/White_Wire_Mode)",
 				"e": "PlaceFramedTile(Origins/Mechanical_Key_Node_Green,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
-				"h": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Lab)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"k": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"h": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Lab)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"k": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"l": "PlaceSpecialTile(Origins/Industrial_Door,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
@@ -1075,7 +1075,7 @@
 				"T": "PaintTile(DeepOrangePaint)+PlaceTile(Glass)+PlaceWall(TinPlating)+SlopeTile(SlopeUpRight)",
 				"U": "PaintTile(DeepOrangePaint)+PlaceTile(Glass)+PlaceWall(TinPlating)+SlopeTile(SlopeUpLeft)",
 				"V": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"W": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"W": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Y": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Z": "PlaceSpecialTile(Origins/Background_Door)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"^": "PlaceSpecialTile(Origins/Background_Door,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -1142,8 +1142,8 @@
 				"8": "PlaceSpecialTile(Origins/Air_Vent,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"C": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(HalfBlock)",
 				"D": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"E": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"F": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"E": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"F": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"H": "PlaceSpecialTile(Origins/Metal_Presser)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"J": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"K": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
@@ -1152,7 +1152,7 @@
 				"O": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"Q": "PlaceSpecialTile(Origins/Air_Vent,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"R": "PlaceSpecialTile(Origins/Power_Box_Wide,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode,Origins/Brown_Wire_Mode)",
-				"S": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"S": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"T": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"U": "PlaceSpecialTile(Origins/Suit_Locker,8)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"V": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
@@ -1163,7 +1163,7 @@
 				"a": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeDownRight)",
 				"b": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"d": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"e": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"e": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"f": "PlaceSpecialTile(Origins/Industrial_Work_Bench)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"h": "PlaceSpecialChest(Origins/Large_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
@@ -1215,8 +1215,8 @@
 				"K": "PlaceSpecialTile(Origins/Table_Saw)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"L": "PlaceSpecialTile(Origins/Industrial_Work_Bench)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"N": "PlaceSpecialTile(Origins/Lathe)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"O": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Q": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"O": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Q": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -1255,17 +1255,17 @@
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"w": "PlaceSpecialTile(Origins/Modular_Bunk,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"/": "PlaceSpecialTile(Origins/Modular_Bunk,2,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"3": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"3": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"8": "PlaceSpecialTile(Origins/Background_Door,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"C": "PlaceSpecialTile(Origins/Background_Door,4)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"D": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
+				"D": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"E": "PlaceSpecialTile(Origins/Modular_Bunk,0,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"F": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 				"L": "PlaceSpecialTile(Origins/Door_Stopper,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode)",
 				"N": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"O": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"T": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"U": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"U": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"V": "PlaceSpecialTile(Origins/Background_Door,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
@@ -1366,8 +1366,8 @@
 				"U": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(HalfBlock)",
 				"V": "PlaceSpecialTile(Origins/Door_Stopper,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"W": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
-				"Z": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"^": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Z": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"^": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"_": "PlaceSpecialTile(Sinks,14)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"`": "PlaceSpecialTile(CookingPots)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"a": "PaintTile(DeepOrangePaint)+PlaceSpecialTile(WorkBenches,29)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
@@ -1401,8 +1401,8 @@
 				"W": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"^": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"_": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"`": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"a": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"`": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"a": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"b": "PaintTile(DeepOrangePaint)+PlaceSpecialTile(WorkBenches,29)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"c": "PlaceSpecialTile(CookingPots)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"d": "PlaceSpecialTile(Sinks,14)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
@@ -1450,7 +1450,7 @@
 				"^": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeUpLeft)",
 				"`": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 				"b": "PlaceSpecialTile(Origins/Tool_Rack,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"c": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"c": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"d": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"f": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"h": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
@@ -1504,7 +1504,7 @@
 				"d": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"f": "PlaceSpecialTile(Origins/Power_Box)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"h": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeUpRight)",
-				"k": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"k": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"l": "PlaceSpecialTile(Origins/Lathe)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"m": "PlaceChest(Origins/Small_Storage_Container,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
@@ -1555,7 +1555,7 @@
 				"W": "PlaceTile(Chain)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"`": "PlaceSpecialTile(Origins/Background_Door,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"b": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"d": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"d": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"f": "PlaceSpecialTile(Origins/Tool_Rack,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"h": "PlaceTile(Chain)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"k": "PlaceSpecialTile(Origins/Industrial_Work_Bench)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -1625,7 +1625,7 @@
 				"V": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"W": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"`": "PlaceSpecialTile(Origins/Sheet_Metal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"d": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"d": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"f": "PlaceSpecialTile(Origins/Door_Stopper,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"h": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"l": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
@@ -1638,8 +1638,8 @@
 				"v": "PlaceSpecialTile(Origins/Sheet_Metal,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"y": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"z": "PlaceSpecialTile(Origins/Suit_Locker,8)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"|": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"~": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"|": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"~": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¡": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"¢": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
@@ -1696,7 +1696,7 @@
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"↓": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"V": "PlaceSpecialTile(Origins/Air_Vent,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"W": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"W": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"b": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"d": "PlaceSpecialTile(Origins/Background_Door,4)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"f": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
@@ -1709,7 +1709,7 @@
 				"s": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"u": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeDownRight)",
 				"v": "PlaceSpecialTile(Origins/Air_Vent,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"x": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"x": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"y": "PlaceSpecialTile(Origins/Door_Stopper,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"z": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"|": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
@@ -1784,7 +1784,7 @@
 				"o": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"p": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"s": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"u": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"u": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"x": "PlaceSpecialTile(Origins/Modular_Bunk,0,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"z": "PlaceSpecialTile(Origins/Modular_Bunk,2,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"|": "PlaceSpecialTile(Origins/Modular_Bunk,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -1893,7 +1893,7 @@
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"y": "PlaceSpecialTile(Origins/Scrap_Railing,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"V": "PlaceTile(Chain)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"W": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"W": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"d": "PlaceSpecialChest(Origins/Medium_Storage_Container,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"m": "PlaceSpecialTile(Origins/Power_Box_Wide)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"n": "PlaceSpecialTile(Origins/Power_Box_Wide,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -1902,7 +1902,7 @@
 				"s": "PlaceSpecialTile(Origins/Power_Box,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"u": "PlaceSpecialTile(Origins/Power_Box,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"v": "PlaceSpecialTile(Origins/Power_Box,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"z": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"z": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"|": "PlaceSpecialTile(Origins/Tool_Rack,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
@@ -1947,8 +1947,8 @@
 				"v": "PlaceSpecialTile(Origins/Power_Box)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"z": "PlaceSpecialTile(Origins/Power_Box,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"|": "PlaceSpecialTile(Origins/Power_Box,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"~": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¡": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"~": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¡": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -1978,7 +1978,7 @@
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"u": "PlaceSpecialTile(Origins/Power_Box,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"V": "PlaceSpecialTile(Origins/Power_Box)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"W": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"W": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"d": "PlaceChest(Origins/Small_Storage_Container,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
@@ -2076,7 +2076,7 @@
 				"~": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"¡": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"¢": "PlaceSpecialTile(Origins/Background_Door)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"£": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"£": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¤": "PlaceSpecialTile(Origins/Music_Box_AF)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¥": "PaintTile(BlackPaint)+PlaceSpecialTile(Beds,31,-1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¦": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
@@ -2158,7 +2158,7 @@
 				"p": "PaintTile(BlackPaint)+Empty+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"v": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"z": "PaintTile(BlackPaint)+PlaceSpecialTile(Beds,31,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"|": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"|": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"~": "PlaceSpecialTile(Origins/Background_Door)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¡": "PlaceSpecialTile(Origins/Music_Box_AF)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"£": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
@@ -2212,19 +2212,19 @@
 				"z": "PlaceSpecialTile(Switches,4)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode)",
 				"|": "PlaceSpecialTile(Origins/Door_Stopper,1,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"~": "PlaceFramedTile(Origins/Transistor,18,0)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"¡": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"¡": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¢": "PlaceSpecialTile(Origins/Fire_Extinguisher_Holder,6)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"£": "PlaceChest(Origins/Rusty_Locker,0)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¤": "PlaceFramedTile(Origins/Mechanical_Key_Node_Yellow,0,18)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"¥": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¦": "PlaceSpecialTile(Origins/Radio_Broadcaster,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"§": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"§": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"©": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 				"ª": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"«": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"¯": "PlaceSpecialTile(Origins/Radio_Broadcaster,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"°": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"±": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Admin)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
+				"±": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Admin)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"→": {
@@ -2260,9 +2260,9 @@
 				"~": "PlaceFramedTile(Origins/Transistor,18,72)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode)",
 				"¡": "PlaceFramedTile(Origins/Transistor,18,0)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"¢": "PlaceFramedTile(Origins/Mechanical_Key_Node_Yellow,0,18)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
-				"£": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"£": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¤": "PlaceSpecialTile(Origins/Fire_Extinguisher_Holder,6)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"¥": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Admin)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"¥": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Admin)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¦": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"§": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"©": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
@@ -2272,7 +2272,7 @@
 				"¯": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"°": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"±": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
-				"²": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"²": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"³": "PlaceSpecialTile(Origins/Radio_Broadcaster,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"´": "PlaceTile(Origins/Fortified_Steel_Block3)+PlaceWire(Origins/Black_Wire_Mode,Origins/Brown_Wire_Mode)"
 			},
@@ -2309,7 +2309,7 @@
 				"z": "PlaceFramedTile(Origins/Mechanical_Key_Node_Yellow,0,18)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"|": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"~": "PlaceSpecialTile(Origins/Radio_Broadcaster,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"¡": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Admin)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
+				"¡": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Admin)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"→": {
@@ -2342,7 +2342,7 @@
 				"v": "PlaceFramedTile(Origins/Mechanical_Key_Node_Yellow,0,18)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"z": "PlaceSpecialTile(Origins/Fire_Extinguisher_Holder,6)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"|": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"~": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Admin)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"~": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Admin)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¡": "PlaceSpecialTile(Origins/Radio_Broadcaster,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
 			},
 			"SocketKey": {
@@ -2377,9 +2377,9 @@
 				"|": "PlaceFramedTile(Origins/Mechanical_Key_Node_Green,0,18)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"~": "PlaceSpecialTile(Origins/Fire_Extinguisher_Holder,6)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¡": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"£": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"¤": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Closet)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"¥": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
+				"£": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"¤": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Closet)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"¥": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -2415,7 +2415,7 @@
 				"£": "PaintTile(GrayPaint)+Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¤": "PaintTile(GrayPaint)+PlaceSpecialTile(Beds,41,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¥": "PlaceSpecialTile(Origins/Modular_Bunk,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¦": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"¦": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"→": {
@@ -2448,7 +2448,7 @@
 				"v": "PlaceSpecialTile(Origins/Catwalk,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 				"£": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"¤": "PaintTile(OrangePaint)+Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¥": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¥": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"§": "PaintTile(GrayPaint)+Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"©": "PaintTile(GrayPaint)+PlaceSpecialTile(Beds,41,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"ª": "PaintTile(GrayPaint)+PlaceTile(Origins/Fortified_Steel_Block1)"
@@ -2480,7 +2480,7 @@
 			"Key": {
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"m": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
-				"v": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"v": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"~": "PlaceSpecialTile(Origins/Suit_Locker,8)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¡": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
@@ -2511,7 +2511,7 @@
 			"Key": {
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"m": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"~": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"~": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¡": "PlaceSpecialTile(Origins/Suit_Locker,8)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"£": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)"
 			},
@@ -2545,18 +2545,18 @@
 				"m": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"~": "PlaceSpecialTile(Origins/Air_Vent,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¡": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"£": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"£": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¥": "PlaceSpecialTile(Origins/Tool_Rack)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"§": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"§": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"©": "PlaceChest(Origins/Rusty_Locker,0)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"ª": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"«": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 				"¯": "PlaceSpecialTile(Origins/Tool_Rack,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"°": "PlaceSpecialTile(Origins/Suit_Locker,8)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"±": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"±": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"²": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"³": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"´": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_HeavyArmory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
+				"³": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"´": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_HeavyArmory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -2600,11 +2600,11 @@
 				"¥": "PlaceFramedTile(Origins/Mechanical_Key_Node_Yellow,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"§": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"©": "PlaceSpecialTile(Origins/Suit_Locker,8)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"ª": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"ª": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"«": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¯": "Empty+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"°": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
-				"±": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"±": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"²": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"³": "PlaceTile(Origins/Fortified_Steel_Block3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"´": "PlaceTile(Origins/Fortified_Steel_Block3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/White_Wire_Mode)",
@@ -2614,12 +2614,12 @@
 				"¸": "PlaceSpecialTile(Origins/Cargo_Elevator_Door,7)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¹": "PlaceSpecialTile(Origins/Tool_Rack,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"º": "PlaceSpecialTile(Origins/Tool_Rack,2)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"»": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"»": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¼": "PlaceChest(Origins/Rusty_Locker,0)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"½": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"½": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¾": "PlaceChest(Origins/Small_Storage_Container,2)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"¿": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"À": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_HeavyArmory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"¿": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"À": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_HeavyArmory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"Á": "PlaceSpecialChest(Origins/Medium_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
 			},
 			"SocketKey": {
@@ -2660,8 +2660,8 @@
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"[": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"m": "PlaceSpecialTile(Origins/Door_Stopper,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"¥": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"§": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¥": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"§": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"©": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"ª": "PlaceSpecialTile(Origins/Suit_Locker,8)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"«": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Origins/White_Wire_Mode)",
@@ -2671,12 +2671,12 @@
 				"²": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"³": "PlaceSpecialTile(Origins/Tool_Rack,2)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"´": "PlaceSpecialTile(Origins/Tool_Rack,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"µ": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"¶": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"·": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_HeavyArmory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"µ": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"¶": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
+				"·": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_HeavyArmory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¸": "PlaceChest(Origins/Small_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"¹": "PlaceChest(Origins/Rusty_Locker,0)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
-				"º": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
+				"º": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Armory)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"→": {
@@ -2706,7 +2706,7 @@
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"[": "PlaceSpecialTile(Origins/Sheet_Metal,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"m": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"m": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -3004,7 +3004,7 @@
 				"¥": "PlaceSpecialTile(Origins/Background_Door,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"ª": "PlaceSpecialTile(Origins/Air_Vent,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"«": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¯": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"¯": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"→": {
@@ -3062,9 +3062,9 @@
 				"ª": "PlaceSpecialTile(Origins/Broken_Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"«": "PlaceSpecialTile(Origins/Broken_Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 				"¯": "PlaceSpecialTile(Origins/Background_Door,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"°": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"°": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"±": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"²": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"²": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"→": {
@@ -3298,7 +3298,7 @@
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"↣": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"\\": "PlaceTile(Chain)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"«": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"«": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¯": "PlaceSpecialTile(Origins/Background_Door)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"°": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
@@ -3338,7 +3338,7 @@
 				"↑": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"\\": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"\\": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"↑": {
@@ -3412,9 +3412,9 @@
 				"»": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"¼": "PlaceChest(Origins/Small_Storage_Container,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"½": "PlaceSpecialChest(Origins/Medium_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¾": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¿": "PlaceChest(Origins/Rusty_Locker,0,Ashen_MedicalLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"À": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"¾": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¿": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_MedicalLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"À": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -3470,15 +3470,15 @@
 				"°": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"±": "PaintTile(OrangePaint)+Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"²": "PlaceSpecialTile(Origins/Medicine_Fabricator)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"³": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"µ": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
+				"³": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"µ": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"¶": "PaintTile(GrayPaint)+Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"·": "PaintTile(GrayPaint)+PlaceSpecialTile(Beds,41,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¹": "PlaceSpecialTile(Origins/Door_Stopper,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"º": "PlaceChest(Origins/Small_Storage_Container,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"»": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"»": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¼": "PlaceChest(Origins/Small_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"½": "PlaceChest(Origins/Rusty_Locker,0,Ashen_MedicalLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"½": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_MedicalLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -3510,8 +3510,8 @@
 			],
 			"Key": {
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"\\": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¯": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"\\": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¯": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -3539,8 +3539,8 @@
 			],
 			"Key": {
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"\\": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¯": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"\\": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¯": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -3568,7 +3568,7 @@
 			],
 			"Key": {
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¯": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"¯": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"→": {
@@ -3596,8 +3596,8 @@
 			],
 			"Key": {
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¯": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"±": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"¯": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"±": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"→": {
@@ -3676,8 +3676,8 @@
 				"µ": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"¶": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+SlopeTile(SlopeUpLeft)",
 				"·": "Empty+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
-				"¸": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¹": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¸": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¹": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"º": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"»": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"¼": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
@@ -3708,7 +3708,7 @@
 				"×": "Empty+PlaceLiquid(Lava,140)+PlaceWall(Origins/Molten_Steel_Wall_Placed_Unsafe)",
 				"Ø": "PlaceSpecialTile(Origins/Background_Door,4)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ù": "Empty+PlaceLiquid(Lava)+PlaceWall(Origins/Molten_Steel_Wall_Placed_Unsafe)",
-				"Ú": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Ú": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Û": "PlaceSpecialChest(Origins/Medium_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ü": "Empty+PlaceLiquid(Lava)+PlaceWall(Origins/Molten_Steel_Wall_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)"
 			},
@@ -3777,8 +3777,8 @@
 				"¸": "PlaceSpecialTile(Origins/Large_Conveyor_Scooper,3,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¹": "PlaceSpecialTile(Origins/Large_Auto_Assembler,3,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"º": "PlaceSpecialTile(Origins/Background_Door,4)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"»": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"¼": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"»": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
+				"¼": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"½": "PlaceSpecialTile(Origins/Metal_Presser)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¿": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeUpLeft)",
 				"À": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeUpRight)",
@@ -3850,7 +3850,7 @@
 				"¯": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"°": "PlaceSpecialTile(Origins/Conveyor_Scooper,3,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"±": "PlaceSpecialTile(Origins/Auto_Assembler,3,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"³": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"³": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"µ": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¶": "PlaceSpecialTile(Origins/Background_Door,4)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"·": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeDownRight)",
@@ -3868,7 +3868,7 @@
 				"Å": "PlaceSpecialTile(Origins/Large_Conveyor_Scooper,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Æ": "PlaceSpecialTile(Origins/Large_Conveyor_Scooper,3,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ç": "PlaceSpecialTile(Origins/Large_Auto_Assembler,3,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"È": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"È": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"É": "Empty+PlaceLiquid(Lava,205)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ê": "PlaceLiquid(Lava,205)+PlaceTile(Origins/Steel_Support_Beam)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ë": "Empty+PlaceLiquid(Lava,238)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -3966,7 +3966,7 @@
 				"¿": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"À": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 				"Á": "PlaceSpecialTile(Origins/Incinerator_Pit)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Â": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"Â": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"↑": {
@@ -4015,10 +4015,10 @@
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"'": "PlaceTile(Origins/Truss_Block)+SlopeTile(SlopeDownRight)",
 				"¯": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
-				"°": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"³": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"°": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"³": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"µ": "PlaceSpecialTile(Origins/Metal_Presser)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¶": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¶": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"·": "PlaceSpecialChest(Origins/Large_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
@@ -4096,12 +4096,12 @@
 				"↣": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"'": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"¯": "PlaceSpecialTile(Origins/Background_Door,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"°": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"°": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"³": "PlaceSpecialTile(Origins/Cargo_Elevator_Door_Open,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"µ": "PlaceTile(Chain)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¶": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¹": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"º": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¶": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¹": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"º": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"»": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¼": "PlaceSpecialTile(Origins/Suit_Locker,8)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"½": "PlaceSpecialTile(Origins/Deactivated_Repairboy,3,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -4507,19 +4507,19 @@
 			"Key": {
 				"↑": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"↓": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"°": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"°": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"³": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"µ": "PlaceSpecialTile(Origins/Background_Door,4)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¶": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"·": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¶": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"·": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¹": "PlaceFramedTile(Origins/Mechanical_Key_Node_Purple,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode,Origins/White_Wire_Mode)",
 				"º": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"»": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¼": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¿": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"À": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Á": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Â": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"»": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¼": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¿": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"À": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Á": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Â": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ã": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/White_Wire_Mode)"
 			},
 			"SocketKey": {
@@ -4588,20 +4588,20 @@
 				"↓": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"°": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeUpRight)",
 				"³": "PlaceSpecialTile(Origins/Background_Door,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"µ": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"µ": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¹": "PlaceSpecialChest(Origins/Medium_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"º": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"»": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"º": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"»": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Origins/Ashen_Rations)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¼": "Empty+PlaceWire(Origins/Brown_Wire_Mode)",
 				"À": "PlaceSpecialTile(Origins/Sheet_Metal,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"Á": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"Â": "PlaceSpecialTile(Origins/Background_Door,4)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Ã": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Ã": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ä": "PlaceFramedTile(Origins/Mechanical_Key_Node_Purple,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/White_Wire_Mode)",
 				"Å": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"Æ": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Ç": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"È": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Æ": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Ç": "PlaceSpecialChest(Origins/Large_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"È": "PlaceSpecialChest(Origins/Large_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"É": "PlaceSpecialTile(Origins/Medium_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ê": "PlaceSpecialChest(Origins/Medium_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ë": "PlaceChest(Origins/Small_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -4642,7 +4642,7 @@
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"}": "PlaceSpecialChest(Origins/Medium_Storage_Container,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"°": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"°": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"↑": {
@@ -4749,7 +4749,7 @@
 				"↤": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"↦": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"↓": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"³": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"³": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"µ": "PlaceSpecialTile(Origins/Cargo_Elevator_Door_Open,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)"
 			},
 			"SocketKey": {
@@ -4844,7 +4844,7 @@
 				"³": "PlaceSpecialTile(Origins/Metal_Presser)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"µ": "PlaceSpecialChest(Origins/Large_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¹": "PlaceSpecialTile(Origins/Cargo_Elevator_Door_Open,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"º": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"º": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"↑": {
@@ -5179,7 +5179,7 @@
 				"Ç": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"È": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"Ê": "PlaceFramedTile(Origins/Mechanical_Key_Node_Purple,0,18)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
-				"Ì": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
+				"Ì": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"Í": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"Ï": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"Ð": "PlaceSpecialChest(Origins/Large_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)"
@@ -5229,7 +5229,7 @@
 				"Æ": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"Ç": "Empty+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode)",
 				"È": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+SlopeTile(HalfBlock)",
-				"Ê": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
+				"Ê": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"Ì": "PlaceFramedTile(Origins/Mechanical_Key_Node_Purple,0,18)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"Í": "PlaceChest(Origins/Rusty_Locker,0)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"Ï": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
@@ -5275,15 +5275,15 @@
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"→": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"↓": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"¿": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"¿": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"À": "PlaceSpecialTile(Origins/Background_Door,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Á": "PlaceSpecialChest(Origins/Medium_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Â": "PlaceTile(Origins/Fortified_Steel_Block1)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"Ä": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(HalfBlock)",
-				"Å": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Æ": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Å": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Æ": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ç": "PlaceSpecialTile(Origins/Background_Door,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"È": "PlaceChest(Origins/Rusty_Locker,0,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)"
+				"È": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)"
 			},
 			"SocketKey": {
 				"↑": {
@@ -5373,11 +5373,11 @@
 				"⊟": "PlaceSpecialTile(Origins/Background_Door,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"¿": "PlaceSpecialTile(Origins/Tool_Rack,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"À": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(HalfBlock)",
-				"Á": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"Â": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Ä": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Á": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
+				"Â": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Ä": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Å": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
-				"Æ": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"Æ": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"↑": {
@@ -5479,10 +5479,10 @@
 				"Á": "PaintTile(GrayPaint)+PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 				"Â": "PaintTile(GrayPaint)+PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeUpRight)",
 				"Ä": "PaintTile(GrayPaint)+PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeUpLeft)",
-				"Å": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Å": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Medical)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Æ": "PlaceSpecialTile(Origins/Radio_Broadcaster,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Ç": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"È": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Oil)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Ç": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"È": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Oil)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ê": "PlaceSpecialTile(Origins/Conveyor_Scooper,2,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ì": "PlaceSpecialTile(Origins/Auto_Assembler,2,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"Í": "PlaceSpecialTile(Origins/Auto_Assembler,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
@@ -5545,7 +5545,7 @@
 				"→": "PlaceFramedTile(MinecartTrack,3,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"⊖": "PlaceTile(Origins/Rusty_Piping)",
 				"À": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"Â": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Â": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ä": "PlaceSpecialTile(Origins/Fungarust,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Å": "PlaceTile(Origins/Tainted_Stone)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(HalfBlock)",
 				"Æ": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -5602,7 +5602,7 @@
 				"∿": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"À": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeUpLeft)",
 				"Á": "PlaceSpecialTile(Origins/Background_Door,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Â": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Â": "PlaceSpecialChest(Origins/Medium_Storage_Container,0,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ä": "PlaceFramedTile(MinecartTrack,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Å": "PlaceFramedTile(MinecartTrack,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"Æ": "PlaceTile(Origins/Tainted_Stone)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
@@ -5663,7 +5663,7 @@
 				"Å": "PlaceSpecialTile(Origins/Suit_Locker,6)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Æ": "PlaceSpecialTile(Origins/Fungarust,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"È": "PlaceSpecialTile(Origins/Fungarust,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Ê": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Ê": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ï": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)+PlaceWire(Origins/Brown_Wire_Mode)"
 			},
 			"SocketKey": {
@@ -5791,7 +5791,7 @@
 				"Ä": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeUpLeft)",
 				"Å": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeUpRight)",
 				"Æ": "PlaceSpecialTile(Origins/Background_Door,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"È": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"È": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ê": "PlaceFramedTile(MinecartTrack,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"Ï": "PlaceFramedTile(MinecartTrack,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ð": "PlaceFramedTile(MinecartTrack,5,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -5813,13 +5813,13 @@
 				"á": "PlaceTile(Origins/Tainted_Stone)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)+SlopeTile(SlopeDownRight)",
 				"â": "PlaceTile(Origins/Tainted_Stone)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)+SlopeTile(HalfBlock)",
 				"ã": "PlaceSpecialTile(Origins/Fungarust,1)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
-				"ä": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_Oil)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
+				"ä": "PlaceChest(Origins/Small_Storage_Container,0,Origins/Ashen_Oil)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"å": "PlaceSpecialTile(Origins/Floodlight,1)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"æ": "Empty+PlaceWall(Origins/Tainted_Stone_Wall_Safe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"ç": "PlaceSpecialTile(Origins/Fungarust)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"è": "PlaceSpecialTile(Origins/Fungarust,1)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"é": "PlaceSpecialTile(Origins/Gas_Generator)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
-				"ê": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Mineral)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
+				"ê": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Mineral)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"ë": "PlaceFramedTile(MinecartTrack,7,-1)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"ì": "PlaceFramedTile(MinecartTrack,1,-1)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"í": "PlaceFramedTile(MinecartTrack,3,-1)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
@@ -5947,8 +5947,8 @@
 				"⊕": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 				"Â": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeUpLeft)",
 				"Ä": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeUpRight)",
-				"Å": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Oil)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"È": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Å": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Oil)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"È": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ï": "PlaceSpecialChest(Origins/Medium_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"Ð": "PaintTile(GrayPaint)+PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"Ñ": "PaintTile(GrayPaint)+PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -5973,8 +5973,8 @@
 				"å": "PlaceSpecialTile(Origins/Fungarust,2)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"æ": "PlaceSpecialTile(Origins/Fungarust)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"ç": "PlaceSpecialTile(Origins/Fungarust,1)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
-				"è": "PlaceChest(Origins/Small_Storage_Container,2,Ashen_Mineral)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
-				"é": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Oil)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
+				"è": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Mineral)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
+				"é": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Oil)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"ê": "PlaceSpecialTile(Origins/Floodlight,1)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"ë": "PlaceSpecialTile(Origins/Gas_Generator)+PlaceWall(Origins/Tainted_Stone_Wall_Safe)",
 				"ì": "PlaceTile(Origins/Tainted_Stone)+PlaceWire(Origins/Brown_Wire_Mode)",
@@ -6040,7 +6040,7 @@
 				"ä": "PlaceSpecialTile(WeightedPressurePlate)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(Yellow_Wire_Mode)",
 				"å": "PlaceSpecialTile(Origins/Industrial_Door,0,1)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"æ": "PlaceSpecialTile(Origins/Air_Vent,1)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"ç": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"ç": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"è": "PlaceSpecialTile(WeightedPressurePlate)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Blue_Wire_Mode)",
 				"é": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Yellow_Wire_Mode,Origins/Brown_Wire_Mode)",
 				"ê": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Yellow_Wire_Mode)",
@@ -6107,7 +6107,7 @@
 				"å": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"æ": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",
 				"ç": "PlaceSpecialTile(WeightedPressurePlate)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Blue_Wire_Mode)",
-				"è": "PlaceChest(Origins/Rusty_Locker,0,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"è": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"é": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)",
 				"ê": "PlaceSpecialTile(WeightedPressurePlate)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+PlaceWire(Yellow_Wire_Mode)",
 				"ì": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Yellow_Wire_Mode)",
@@ -6146,8 +6146,8 @@
 			],
 			"Key": {
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"Â": "PlaceChest(Origins/Rusty_Locker,0,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Ä": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"Â": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Ä": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -6179,7 +6179,7 @@
 				"²": "PlaceFramedTile(Origins/Transistor,18,36)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Black_Wire_Mode)",
 				"¾": "PlaceSpecialTile(Switches,4)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Red_Wire_Mode)",
 				"Ä": "PlaceFramedTile(Origins/Transistor,18,72)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Red_Wire_Mode)",
-				"Ï": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"Ï": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Mineral)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -6238,8 +6238,8 @@
 			],
 			"Key": {
 				"←": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-				"Ä": "PlaceChest(Origins/Rusty_Locker,0,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"Ï": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+				"Ä": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"Ï": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
 			},
 			"SocketKey": {
 				"←": {
@@ -6291,7 +6291,7 @@
 		"J": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 		"K": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode)",
 		"L": "PlaceSpecialTile(Origins/Background_Door,2)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-		"N": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+		"N": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Personal)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"O": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 		"Q": "PlaceFramedTile(Origins/Mechanical_Key_Node_Blue,0,18)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(PegasusLib/Red_Wire_Mode,Origins/Brown_Wire_Mode)",
 		".": "Void",
@@ -6310,7 +6310,7 @@
 		"Y": "PlaceSpecialTile(Origins/Table_Saw)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"Z": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+SlopeTile(HalfBlock)",
 		"^": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-		"_": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+		"_": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Supplies)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"`": "PlaceSpecialTile(Origins/Suit_Locker,7)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 		"a": "PlaceTile(Origins/Steel_Support_Beam)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 		"b": "PlaceSpecialTile(Origins/Air_Vent,3)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
@@ -6322,7 +6322,7 @@
 		"i": "PlaceSpecialTile(Origins/Background_Door)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"j": "PlaceChest(Origins/Small_Storage_Container,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"k": "PlaceTile(Chain)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-		"l": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+		"l": "PlaceSpecialChest(Origins/Medium_Storage_Container,2,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"g": "PlaceChest(Origins/Rusty_Locker,0)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"w": "PlaceSpecialTile(FoodPlatter,1,-1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"t": "PlaceSpecialTile(Origins/Air_Vent)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
@@ -6359,8 +6359,8 @@
 		"¨": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+SlopeTile(SlopeUpLeft)",
 		"¬": "PlaceTile(Origins/Steel_Support_Beam)+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
 		"[": "PlaceSpecialTile(Origins/Industrial_Work_Bench)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)",
-		"¶": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-		"·": "PlaceChest(Origins/Small_Storage_Container,1,Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+		"¶": "PlaceSpecialChest(Origins/Medium_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+		"·": "PlaceChest(Origins/Small_Storage_Container,1,Origins/Ashen_Generic)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"¸": "PlaceSpecialTile(Origins/Catwalk)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)+SlopeTile(SlopeDownLeft)",
 		"¹": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+SlopeTile(SlopeDownRight)",
 		"º": "PlaceTile(Origins/Truss_Block)+PlaceWall(Origins/Fortified_Steel_Wall2_Placed_Unsafe)+SlopeTile(SlopeDownLeft)",

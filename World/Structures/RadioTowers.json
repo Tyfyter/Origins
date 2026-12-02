@@ -163,7 +163,7 @@
 				"'": "PaintTile(BlackPaint)+Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"z": "PaintTile(BlackPaint)+PlaceSpecialTile(Origins/Power_Box)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"x": "PlaceSpecialTile(Origins/Industrial_Door,1,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
-				"v": "PlaceChest(Origins/Rusty_Locker,0,Ashen_Replenish)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"v": "PlaceChest(Origins/Rusty_Locker,0,Origins/Ashen_Replenish)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"b": "PlaceSpecialTile(Origins/Artifiber_Chair,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"n": "PlaceSpecialTile(Origins/Administrator_Panel)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 				"m": "PlaceTile(Origins/Murky_Sludge)",
