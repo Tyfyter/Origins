@@ -1691,7 +1691,7 @@ namespace Origins {
 			player.OriginPlayer().activeShadows[ModContent.GetInstance<TShadow>().Type] = true;
 		}
 		struct HasItemPegFlag : IMovedToPegFlag { }
-		[Obsolete("Moved to PegasusLib for extensibility purposes")]
+		/*[Obsolete("Moved to PegasusLib for extensibility purposes")]
 		public static bool HasItemInAnyInventory(this Player player, Predicate<Item> item) {
 			if (HasItem(player.inventory, item)) return true;
 			if (HasItem(player.armor, item)) return true;
@@ -1728,7 +1728,7 @@ namespace Origins {
 				}
 				return false;
 			}
-		}
+		}*/
 		[Pure]
 		public static int CountItem(this Player player, int type, Item[] inventory, int stopCountingAt = 0) {
 			int num = 0;
@@ -5044,7 +5044,7 @@ namespace Origins {
 		public static void ForceEnableCrit(this Item item) => CritType.ForceEnableCrit(item);
 		[Pure]
 		public static bool IsType<TItem>(this Item item) where TItem : ModItem => item.type == ModContent.ItemType<TItem>();
-		public static void MakeExplosive(this Item item, DamageClass? defaultOverride = null) {
+		public static void MakeExplosive(this Item item, DamageClass defaultOverride = null) {
 			if (item.DamageType == DamageClass.Default) item.DamageType = defaultOverride ?? DamageClasses.Explosive;
 			else if (!item.DamageType.CountsAsClass(DamageClasses.Explosive)) item.DamageType = DamageClasses.ExplosiveVersion[item.DamageType];
 		}
@@ -6551,7 +6551,7 @@ namespace Origins {
 			SetExplosiveData(ModContent.ProjectileType<TExplosive>(), tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
 		public static void SetExplosiveData(this GlobalProjectile self, int type, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) {
-			FieldInfo? projectileTypes = self.GetType().GetField("projectileTypes", BindingFlags.Static | BindingFlags.Public | BindingFlags.DeclaredOnly);
+			FieldInfo projectileTypes = self.GetType().GetField("projectileTypes", BindingFlags.Static | BindingFlags.Public | BindingFlags.DeclaredOnly);
 			if (projectileTypes is FieldInfo id) {
 				if (id.FieldType == typeof(HashSet<int>)) (id.GetValue(null) as HashSet<int>).Add(type);
 				if (id.FieldType == typeof(Dictionary<int, DamageClass>)) (id.GetValue(null) as Dictionary<int, DamageClass>).Add(type, null);
@@ -6559,7 +6559,7 @@ namespace Origins {
 			SetExplosiveData(type, tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
 		}
 		public static void SetExplosiveData(this GlobalProjectile self, int type, DamageClass damageClass, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) {
-			FieldInfo? projectileTypes = self.GetType().GetField("projectileTypes", BindingFlags.Static | BindingFlags.Public | BindingFlags.DeclaredOnly);
+			FieldInfo projectileTypes = self.GetType().GetField("projectileTypes", BindingFlags.Static | BindingFlags.Public | BindingFlags.DeclaredOnly);
 			if (projectileTypes is FieldInfo id) {
 				if (id.FieldType == typeof(Dictionary<int, DamageClass>)) (id.GetValue(null) as Dictionary<int, DamageClass>).Add(type, damageClass);
 			}

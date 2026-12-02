@@ -440,7 +440,7 @@ namespace Origins.World.BiomeData {
 						if (dist > 20 * sizeMult) {
 							continue;
 						}
-						if ((!Main.tileCut[tile.TileType] && tile.TileType is not TileID.Trees or TileID.SmallPiles) && (Main.tileFrameImportant[tile.TileType] || Main.tileSolidTop[tile.TileType] || !Main.tileSolid[tile.TileType])) {
+						if ((!Main.tileCut[tile.TileType] && tile.TileType is not TileID.Trees and not TileID.SmallPiles) && (Main.tileFrameImportant[tile.TileType] || Main.tileSolidTop[tile.TileType] || !Main.tileSolid[tile.TileType])) {
 							tile.WallType = stoneWallID;
 							switch (tile.TileType) {
 								case TileID.SmallPiles or TileID.LargePiles or TileID.LargePiles2:

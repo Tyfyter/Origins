@@ -59,7 +59,7 @@ namespace Origins.NPCs.Brine.Boss {
 		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
 			Projectile.penetrate--;
 		}
-		public string? SpawnContext;
+		public string SpawnContext;
 		public override void OnSpawn(IEntitySource source) => SpawnContext = source.Context;
 		public override void OnKill(int timeLeft) {
 			SoundEngine.PlaySound(SoundID.NPCDeath1, Projectile.Center);

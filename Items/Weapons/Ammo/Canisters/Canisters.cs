@@ -950,15 +950,14 @@ namespace Origins.Items.Weapons.Ammo.Canisters {
 			for (int i = 0; i < 8; i++) {
 				byte liquidAmount = Main.tile[x, y - i].LiquidAmount;
 				if (liquidAmount >= 255) continue;
-				break;
-				projectile.SpawnProjectile(
+				/*projectile.SpawnProjectile(
 					projectile.GetSource_Death(),
 					new Vector2(projectile.Center.X, (y - i) * 16 + (256 - liquidAmount) / 16f - 16),
 					Main.rand.NextVector2Circular(2, 2) - Vector2.UnitY * 4,
 					ModContent.ProjectileType<Oil_Canister_Spark>(),
 					projectile.damage / 5,
 					projectile.knockBack / 5
-				);
+				);*/
 				break;
 			}
 		}

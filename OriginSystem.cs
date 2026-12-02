@@ -274,7 +274,6 @@ namespace Origins {
 				while (subMatch.Success) {
 					string key = subMatch.Groups[1].Value;
 					string originalKey = key;
-					if (text.Key.Contains("HA_24_Flying.DisplayName")) ;
 					if (!Language.Exists(key)) {
 						int count = 0;
 						string[] parts = text.Key.Split('.');

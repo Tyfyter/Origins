@@ -1,5 +1,6 @@
 ﻿using Origins.Items.Tools.Liquids;
 using Origins.World.BiomeData;
+using PegasusLib.Content;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -35,7 +36,7 @@ public class Fast_Conveyor_Belt : ModTile {
 	}
 	public static Condition HasFastConveyorBelt { get; private set; } = new Condition(
 		Language.GetOrRegister("Mods.Origins.Items.Fast_Conveyor_Belt_Item.ConditionDescription"),
-		() => Main.LocalPlayer.HasItemInAnyInventory((Item item) => item.type == TileItem.ItemType<Fast_Conveyor_Belt>() || item.type == TileItem.ItemType<Fast_Conveyor_Belt_CC>())
+		() => Main.LocalPlayer.HasItemInAnyInventory(item => item.type == TileItem.ItemType<Fast_Conveyor_Belt>() || item.type == TileItem.ItemType<Fast_Conveyor_Belt_CC>())
 	);
 	public sealed override void Load() {
 		new TileItem(this)

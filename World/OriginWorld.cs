@@ -189,7 +189,6 @@ namespace Origins {
 						tile.LiquidType = generateType;
 						tile.LiquidAmount = 255;
 					}
-					if (tile.TileIsType<Incomplete_Standing_Refinery>()) ;
 					if (tile.TileIsInterface(out IReparableTile reparable) && reparable.ShouldAlwaysHaveRepairboys) {
 						Point pos = new(i, j);
 						if (TileObjectData.GetTileData(tile) is TileObjectData data) {

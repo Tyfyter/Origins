@@ -773,7 +773,7 @@ namespace Origins.NPCs.Brine.Boss {
 			if (NPC.life <= 0) {
 			}
 		}
-		public string? SpawnContext;
+		public string SpawnContext;
 		public override void OnSpawn(IEntitySource source) => SpawnContext = source.Context;
 		public override void OnKill() {
 			NPC transformation = NPC.NewNPCDirect(NPC.GetSource_Death(SpawnContext), NPC.Center, ModContent.NPCType<Lost_Diver_Transformation>(), ai1: NPC.direction);

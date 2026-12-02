@@ -682,6 +682,7 @@ namespace Origins {
 		record class Response_Action(byte Index, byte[] Data) : AutoSyncedAction {
 			public Response_Action() : this(default, default) { }
 			protected override void Perform() {
+				using ScopedOverride<bool> _ = isProcessingResponse.ScopedOverride(true);
 				if (trigger[Index].Action is not Action<BinaryReader> action) throw new InvalidOperationException("NetResponseKey never created or already consumed");
 				action(new BinaryReader(Data.ToMemoryStream()));
 				trigger[Index] = default;

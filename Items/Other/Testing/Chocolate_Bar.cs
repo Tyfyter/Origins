@@ -176,7 +176,7 @@ public class Chocolate_Bar : TestingItem {
 			}
 			case 1: {
 				//0.65-1 rgb, 0.325-0.5 a
-				float hp = 0.65f;//Main.LocalPlayer.statLife / (float)Main.LocalPlayer.statLifeMax2;
+				//float hp = Main.LocalPlayer.statLife / (float)Main.LocalPlayer.statLifeMax2;
 				//drawInfo.DrawDataCache.Add(new DrawData(Mod.Assets.Request<Texture2D>("NPCs/ICARUS/ICARUS_Shield").Value, Main.MouseScreen, null, new Color(hp, hp, hp, hp / 2), 0, new Vector2(0, 0), 1f, SpriteEffects.None, 0));
 			}
 			break;

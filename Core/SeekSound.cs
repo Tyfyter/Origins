@@ -114,6 +114,7 @@ public static class SeekSound {
 		public void Unload() { }
 	}
 	class Reflection : ReflectionLoader {
+		#pragma warning disable CS0649
 		[ReflectionParentType(typeof(SoundStyle))]
 		public static _WithSelectedVariant WithSelectedVariant;
 		public delegate SoundStyle _WithSelectedVariant(in SoundStyle style, int? random = null);
@@ -125,6 +126,7 @@ public static class SeekSound {
 			WithSelectedVariant = typeof(SoundStyle).GetMethod(nameof(WithSelectedVariant), BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance).CreateDelegate<_WithSelectedVariant>();
 			get_UsesMusicPitch = typeof(SoundStyle).GetProperty("UsesMusicPitch", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance).GetMethod.CreateDelegate<_UsesMusicPitch>();
 		}
+		#pragma warning restore CS0649
 	}
 	static readonly HandleGetter getHandle = PegasusLib.PegasusLib.Compile<HandleGetter>(nameof(getHandle),
 		(OpCodes.Ldarg_0, null),

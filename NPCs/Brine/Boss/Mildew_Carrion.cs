@@ -434,7 +434,7 @@ namespace Origins.NPCs.Brine.Boss {
 				);
 			}
 		}
-		public string? SpawnContext;
+		public string SpawnContext;
 		public override void OnSpawn(IEntitySource source) => SpawnContext = source.Context;
 		public override void OnKill() {
 			ProgressFlags.DownedLostDiver.Set();

@@ -20,6 +20,7 @@ using Origins.Tiles.BossDrops;
 using Origins.UI;
 using Origins.World;
 using Origins.World.BiomeData;
+using PegasusLib.Content;
 using PegasusLib.Graphics;
 using PegasusLib.Networking;
 using ReLogic.Content;

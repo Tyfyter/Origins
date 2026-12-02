@@ -1,4 +1,5 @@
-﻿using MonoMod.Cil;
+﻿#pragma warning disable CS0649
+using MonoMod.Cil;
 using System.Reflection;
 using Terraria;
 using Terraria.ID;
