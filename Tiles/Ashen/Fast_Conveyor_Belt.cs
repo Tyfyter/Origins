@@ -46,7 +46,7 @@ public class Fast_Conveyor_Belt : ModTile {
 		.RegisterItem();
 	}
 	public override void SetStaticDefaults() {
-		Origins.PotType.Add(Type, ((ushort)TileType<Ashen_Pot>(), 0, 0));
+		Origins.PotType.Add(Type, (0, -1, -1));
 		Main.tileSolid[Type] = true;
 		Main.tileMerge[Type][TileID.ConveyorBeltLeft] = true;
 		Main.tileMerge[TileID.ConveyorBeltLeft][Type] = true;
@@ -81,7 +81,7 @@ public class Fast_Conveyor_Belt_CC : ModTile {
 		.RegisterItem();
 	}
 	public override void SetStaticDefaults() {
-		Origins.PotType.Add(Type, ((ushort)TileType<Ashen_Pot>(), 0, 0));
+		Origins.PotType.Add(Type, (0, -1, -1));
 		Main.tileSolid[Type] = true;
 		Main.tileMerge[Type][TileID.ConveyorBeltRight] = true;
 		Main.tileMerge[TileID.ConveyorBeltRight][Type] = true;

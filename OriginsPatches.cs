@@ -1938,6 +1938,7 @@ namespace Origins {
 		private bool WorldGen_PlacePot(On_WorldGen.orig_PlacePot orig, int x, int y, ushort type, int style) {
 			Tile placedOn = Framing.GetTileSafely(x, y + 1);
 			if (PotType.TryGetValue(placedOn.TileType, out (ushort potType, int minStyle, int maxStyle) potData)) {
+				if (potData.minStyle == -1 && potData.maxStyle == -1) return false;
 				return orig(x, y, potData.potType, WorldGen.genRand.Next(potData.minStyle, potData.maxStyle));
 			}
 			return orig(x, y, type, style);

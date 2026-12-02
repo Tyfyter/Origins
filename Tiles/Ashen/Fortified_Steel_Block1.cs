@@ -18,7 +18,7 @@ namespace Origins.Tiles.Ashen {
 		public virtual Color MapColor => FromHexRGB(0x5e3f2c);
 		public override void SetStaticDefaults() {
 			BlockTileInteractions.TilesBlockInteraction[Type] = true;
-			Origins.PotType.Add(Type, ((ushort)TileType<Ashen_Pot>(), 0, 0));
+			Origins.PotType.Add(Type, (0, -1, -1));
 			Origins.PileType.Add(Type, ((ushort)TileType<Ashen_Foliage>(), 0, 6));
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;

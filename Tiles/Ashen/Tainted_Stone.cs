@@ -25,7 +25,7 @@ namespace Origins.Tiles.Ashen {
 			Chambersite_Ore.Create(this, Item, () => Ashen_Biome.DefaultTileDust, mergeOverlays: MergeOverlays);
 		}
 		public override void SetStaticDefaults() {
-			Origins.PotType.Add(Type, ((ushort)TileType<Ashen_Pot>(), 0, 0));
+			Origins.PotType.Add(Type, (0, -1, -1));
 			Origins.PileType.Add(Type, ((ushort)TileType<Ashen_Foliage>(), 0, 6));
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
