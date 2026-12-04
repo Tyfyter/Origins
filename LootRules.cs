@@ -479,6 +479,7 @@ public class DownedPlantera : IItemDropRuleCondition {
 		return Language.GetTextValue("Mods.Origins.ItemDropConditions.DownedPlantBoss");
 	}
 }
+[Obsolete("Integrated into AltLibrary", true)]
 public class SoulOfNight : IItemDropRuleCondition, IProvideItemConditionDescription {
 	public bool CanDrop(DropAttemptInfo info) {
 		if (Conditions.SoulOfWhateverConditionCanDrop(info)) {

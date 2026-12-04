@@ -356,9 +356,6 @@ namespace Origins.NPCs {
 			}
 		}
 		public override void ModifyGlobalLoot(GlobalLoot globalLoot) {
-			foreach (ItemDropWithConditionRule rule in globalLoot.Get().FindDropRules<ItemDropWithConditionRule>(rule => rule.condition is Conditions.SoulOfNight)) {
-				rule.condition = new LootConditions.SoulOfNight();
-			}
 			globalLoot.Add(new ItemDropWithConditionRule(ModContent.ItemType<Ashen_Key>(), 2500, 1, 1, new LootConditions.Ashen_Key_Condition()));
 			globalLoot.Add(new ItemDropWithConditionRule(ModContent.ItemType<Defiled_Key>(), 2500, 1, 1, new LootConditions.Defiled_Key_Condition()));
 			//globalLoot.Add(new ItemDropWithConditionRule(ModContent.ItemType<Hell_Key>(), 2500, 1, 1, new LootConditions.Hell_Key_Condition()));
