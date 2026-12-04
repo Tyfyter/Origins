@@ -4,6 +4,7 @@ using Origins.Core.Structures;
 using Origins.Items.Accessories;
 using Origins.Items.Tools;
 using Origins.Items.Weapons.Melee;
+using Origins.Liquids;
 using Origins.NPCs.Ashen;
 using Origins.NPCs.Brine;
 using Origins.NPCs.MiscB.Shimmer_Construct;
@@ -454,6 +455,7 @@ namespace Origins {
 			Hanging_Scrap_Overlay.ForceActive();
 			Gas_Mask_Overlay.ForceActive();
 			Flashbang_Overlay.ForceActive();
+			Burning_Oil_Overlay.ForceActive();
 		}
 	}
 	public class TempleBiome : ModBiome {

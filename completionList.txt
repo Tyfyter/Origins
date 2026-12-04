@@ -1875,7 +1875,7 @@ LIQUIDS:
 |---
 (^) Amebic Gel
 (^) Brine
-(#2, ^2) Burning Oil !!! (needs cool fire effects)
+(☻) Burning Oil !!! (how's that for "cool fire effects"?)
 (X) Nexalune
 (^) Oil
 ---
