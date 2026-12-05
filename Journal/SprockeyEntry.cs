@@ -1,9 +1,11 @@
-﻿using Origins.Items.Mounts.Star_Soldier;
+﻿using Origins.Core;
+using Origins.Items.Mounts.Star_Soldier;
 using Origins.UI;
 using Origins.UI.Snippets;
 using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Terraria;
@@ -33,12 +35,15 @@ public abstract class SprockeyEntry : JournalEntry {
 		readonly SprockeyState state = new();
 		readonly Queue<ISprockeyLine> lines = new();
 		int cooldown;
+		SprockeyConfiguration config = SprockeyConfiguration.Default;
 		public void PushLines(string entry) {
 			string[] lines = entry.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 			foreach (string line in lines) {
 				foreach (Match match in Format.Matches(line)) {
 					if (match.Groups[1].Success) {
 						this.lines.Enqueue(new ControlSprockeyLine((Journal_Control_Handler.Journal_Control_Snippet)ChatManager.ParseMessage(match.Value, Color.White)[0]));
+					} else if (match.Groups[2].Success) {
+						this.lines.Enqueue(new ConfigurationSprockeyLine(match.Groups[2].Value));
 					} else {
 						this.lines.Enqueue(new TextSprockeyLine(match.Value));
 					}
@@ -53,17 +58,14 @@ public abstract class SprockeyEntry : JournalEntry {
 			if (cooldown <= 0) {
 				if (lines.TryPeek(out ISprockeyLine result)) {
 					if (result.CanContinue) {
-						if (result.Text is not null) {
-							state.toastHandler.Push(result.Text);
-							SoundEngine.PlaySound(SoundID.Chat);
-						}
+						result.Process(this);
 						lines.Dequeue();
-						cooldown = 60;
+						cooldown = config.Rate;
 					} else cooldown = 2;
 				} else if (userInterface.CurrentState is not null) {
 					state.toastHandler.keepLines.Cooldown();
 					if (!state.toastHandler.Children.Any()) userInterface.SetState(null);
-					cooldown = 60;
+					cooldown = config.Rate;
 				}
 			} else cooldown--;
 			userInterface.Update(gameTime);
@@ -95,14 +97,24 @@ public abstract class SprockeyEntry : JournalEntry {
 				});
 			}
 		}
-		static readonly Regex Format = new("(?:((?<!\\\\)\\[jctrl(?:\\/[^:]+)?:.+?(?<!\\\\)\\])|(?:.+?(?:$|(?=\\[jctrl))))", RegexOptions.Compiled);
+		static string RegOpt([StringSyntax("Regex")] params string[] pattern) {
+			return $"(?:{string.Join('|', pattern)})";
+		}
+		static readonly Regex Format = new(RegOpt(
+			"((?<!\\\\)\\[jctrl(?:\\/[^:]+)?:.+?(?<!\\\\)\\])",
+			"(?:(?<!\\\\)\\[sprokctrl:(.+?)(?<!\\\\)\\])",
+			"(?:.+?(?:$|(?=\\[(?:jctrl|sprokctrl))))"
+		), RegexOptions.Compiled);
 		interface ISprockeyLine {
-			public string Text { get; }
+			public string Text => null;
 			public bool CanContinue => true;
+			public void Process(SprockeyHUD hud) {
+				hud.state.toastHandler.Push(Text);
+				SoundEngine.PlaySound(SoundID.Chat);
+			}
 		}
 		readonly record struct TextSprockeyLine(string Text) : ISprockeyLine;
 		readonly record struct ControlSprockeyLine(Journal_Control_Handler.Journal_Control_Snippet Snippet) : ISprockeyLine {
-			string ISprockeyLine.Text { get; }
 			public bool CanContinue {
 				get {
 					bool shouldBreak = false;
@@ -111,6 +123,28 @@ public abstract class SprockeyEntry : JournalEntry {
 					Snippet.Process(new(null, null, ref i, ref telemetryLength, int.MaxValue, -1, ref shouldBreak));
 					return !shouldBreak;
 				}
+			}
+			void ISprockeyLine.Process(SprockeyHUD hud) { }
+		}
+		readonly record struct ConfigurationSprockeyLine(string Options) : ISprockeyLine {
+			void ISprockeyLine.Process(SprockeyHUD hud) => SprockeyConfiguration.Modify(Options, ref hud.config);
+		}
+
+		public record struct SprockeyConfiguration(int Rate) {
+			public static readonly SprockeyConfiguration Default = new(60);
+			static SprockeyConfiguration config;
+			public static void Modify(string options, ref SprockeyConfiguration config) {
+				SprockeyConfiguration.config = config;
+				SnippetHelper.ParseOptions(options, SprockeyConfiguration.options);
+				config = SprockeyConfiguration.config;
+			}
+			readonly static SnippetOption[] options = [
+				SnippetOption.CreateFlagOption("reset", () => config = Default),
+				SnippetOption.CreateIntOption("rate", value => config.Rate = value)
+			];
+			class Handler : ITagHandler, ISimpleLoader {
+				static void ISimpleLoader.Load(Mod mod) => ChatManager.Register<Handler>("sprokctrl");
+				TextSnippet ITagHandler.Parse(string text, Color baseColor, string options) => new();
 			}
 		}
 	}
