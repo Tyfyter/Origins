@@ -246,10 +246,11 @@ public class Structure_Helper_UI : UIState {
 		Append(roomListSortButtons = ViewState.CreateSortButtons(this));
 
 		Append(toastHandler = new() {
-			Left = new(0, 0.25f * 0.5f),
+			Left = new(0, 0),
 			Top = new(0, 0.1f),
-			Width = new(0, 0.75f),
+			Width = new(0, 0.5625f),
 			Height = new(0, 0.8f),
+			HAlign = 0.5f
 		});
 		if (!string.IsNullOrWhiteSpace(reopenPath)) SelectStructure(reopenPath);
 		void WarnAutoGlobal() {

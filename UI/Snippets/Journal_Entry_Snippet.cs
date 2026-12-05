@@ -18,12 +18,12 @@ namespace Origins.UI.Snippets {
 					List<TextSnippet> _snippets = ChatManager.ParseMessage(Text, color);
 					float lineSpace = FontAssets.MouseText.Value.LineSpacing;
 					for (int j = 0; j < _snippets.Count; j++) if (j + 1 < _snippets.Count && _snippets[j].UniqueDraw(true, out Vector2 size, null)) {
+						size.Y -= lineSpace;
+						if (_snippets[j].GetType() != _snippets[j + 1].GetType()) while (size.Y > 0) {
 							size.Y -= lineSpace;
-							if (_snippets[j].GetType() != _snippets[j + 1].GetType()) while (size.Y > 0) {
-									size.Y -= lineSpace;
-									_snippets.Insert(++j, new("\n "));
-								}
+							_snippets.Insert(++j, new("\n "));
 						}
+					}
 					snippets = _snippets.ToArray();
 				} else {
 					Text = key;

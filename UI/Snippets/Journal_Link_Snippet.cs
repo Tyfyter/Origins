@@ -37,6 +37,10 @@ namespace Origins.UI.Snippets {
 			}
 			public override void OnClick() {
 				if (ItemSlot.ControlInUse && OriginClientConfig.Instance.DebugMenuButton.DebugMode) {
+					if (ItemSlot.ShiftInUse) {
+						OriginPlayer.LocalOriginPlayer.untriggeredJournalEntries.Push(key);
+						return;
+					}
 					flags ^= Flags.L;
 					if (flags.HasFlag(Flags.L)) OriginPlayer.LocalOriginPlayer.unlockedJournalEntries.Remove(key);
 					else OriginPlayer.LocalOriginPlayer.UnlockJournalEntry(key);
