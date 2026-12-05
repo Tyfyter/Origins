@@ -1,4 +1,5 @@
-﻿using Origins.Core;
+﻿using Microsoft.Xna.Framework.Graphics;
+using Origins.Core;
 using Origins.Items.Mounts.Star_Soldier;
 using Origins.UI;
 using Origins.UI.Snippets;
@@ -10,7 +11,6 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Terraria;
 using Terraria.Audio;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 using Terraria.UI.Chat;
@@ -59,8 +59,14 @@ public abstract class SprockeyEntry : JournalEntry {
 				if (lines.TryPeek(out ISprockeyLine result)) {
 					if (result.CanContinue) {
 						result.Process(this);
+						if (config.RemoveLast) {
+							config.RemoveLast = false;
+							state.toastHandler.RemoveLast();
+						}
 						lines.Dequeue();
-						cooldown = config.Rate;
+						if (result.HasDelay) cooldown = config.Rate;
+						cooldown += config.SingleDelay;
+						config.SingleDelay = 0;
 					} else cooldown = 2;
 				} else if (userInterface.CurrentState is not null) {
 					state.toastHandler.keepLines.Cooldown();
@@ -85,6 +91,8 @@ public abstract class SprockeyEntry : JournalEntry {
 		}
 		class SprockeyState : UIState {
 			public ToastHandler toastHandler;
+			AutoLoadingTexture texture = "Origins/UI/Sprockey";
+			int frame;
 			public SprockeyState() {
 				Append(toastHandler = new() {
 					Left = new(0, 0),
@@ -99,6 +107,23 @@ public abstract class SprockeyEntry : JournalEntry {
 			public override void OnInitialize() {
 				toastHandler.font = Star_Soldier.Font;
 			}
+			protected override void DrawSelf(SpriteBatch spriteBatch) {
+				const int frame_speed = 20;
+				this.frame.CycleUp(frame_speed * 2);
+				Vector2 pos = new(toastHandler.GetOuterDimensions().ToRectangle().Right, Main.screenHeight * 0.8f);
+				Rectangle frame = texture.Frame(verticalFrames: 27, frameY: this.frame / frame_speed);
+				frame.Height -= 1;
+				spriteBatch.Draw(
+					texture,
+					pos,
+					frame,
+					Color.White,
+					0,
+					Vector2.Zero,
+					(Main.screenWidth - pos.X) / frame.Width,
+					SpriteEffects.None,
+				0);
+			}
 		}
 		static string RegOpt([StringSyntax("Regex")] params string[] pattern) {
 			return $"(?:{string.Join('|', pattern)})";
@@ -111,6 +136,7 @@ public abstract class SprockeyEntry : JournalEntry {
 		interface ISprockeyLine {
 			public string Text => null;
 			public bool CanContinue => true;
+			public bool HasDelay => true;
 			public void Process(SprockeyHUD hud) {
 				hud.state.toastHandler.Push(Text);
 				SoundEngine.PlaySound(Origins.Sounds.SprockeyBlurb);
@@ -118,6 +144,7 @@ public abstract class SprockeyEntry : JournalEntry {
 		}
 		readonly record struct TextSprockeyLine(string Text) : ISprockeyLine;
 		readonly record struct ControlSprockeyLine(Journal_Control_Handler.Journal_Control_Snippet Snippet) : ISprockeyLine {
+			bool ISprockeyLine.HasDelay => false;
 			public bool CanContinue {
 				get {
 					bool shouldBreak = false;
@@ -130,11 +157,16 @@ public abstract class SprockeyEntry : JournalEntry {
 			void ISprockeyLine.Process(SprockeyHUD hud) { }
 		}
 		readonly record struct ConfigurationSprockeyLine(string Options) : ISprockeyLine {
+			bool ISprockeyLine.HasDelay => false;
 			void ISprockeyLine.Process(SprockeyHUD hud) => SprockeyConfiguration.Modify(Options, ref hud.config);
 		}
 
-		public record struct SprockeyConfiguration(int Rate) {
-			public static readonly SprockeyConfiguration Default = new(60);
+		public record struct SprockeyConfiguration(
+			int Rate = 60,
+			bool RemoveLast = false,
+			int SingleDelay = 0
+		) {
+			public static readonly SprockeyConfiguration Default = new(RemoveLast: false);
 			static SprockeyConfiguration config;
 			public static void Modify(string options, ref SprockeyConfiguration config) {
 				SprockeyConfiguration.config = config;
@@ -143,6 +175,8 @@ public abstract class SprockeyEntry : JournalEntry {
 			}
 			readonly static SnippetOption[] options = [
 				SnippetOption.CreateFlagOption("reset", () => config = Default),
+				SnippetOption.CreateFlagOption("removeLast", () => config.RemoveLast = true),
+				SnippetOption.CreateIntOption("doDelay", value => config.SingleDelay = value),
 				SnippetOption.CreateIntOption("rate", value => config.Rate = value)
 			];
 			class Handler : ITagHandler, ISimpleLoader {

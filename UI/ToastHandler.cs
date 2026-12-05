@@ -38,10 +38,11 @@ public class ToastHandler : UIElement {
 		for (int i = 0; i < Elements.Count; i++) if (Elements[i].ContainsPoint(point)) return true;
 		return false;
 	}
+	public void RemoveLast() => ((ToastElement)Elements[^1]).time = toastDuration + 1;
 	class ToastElement(string text, ToastHandler handler) : UITextPanel<string>(text) {
 		public int index;
 		public bool remove;
-		int time = 0;
+		public int time = 0;
 		float textScale = 1f;
 		public override void OnInitialize() {
 			Width.Set(0, 1f);
