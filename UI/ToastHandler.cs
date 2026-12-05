@@ -14,7 +14,9 @@ public class ToastHandler : UIElement {
 	public int keepLines = 0;
 	public float toastHAlign = 0.5f;
 	public bool drawPanels = true;
+	public DynamicSpriteFont font = FontAssets.MouseText.Value;
 	public override void OnInitialize() {
+		font ??= FontAssets.MouseText.Value;
 		OverflowHidden = true;
 	}
 	public override void Update(GameTime gameTime) {
@@ -40,6 +42,7 @@ public class ToastHandler : UIElement {
 		public int index;
 		public bool remove;
 		int time = 0;
+		float textScale = 1f;
 		public override void OnInitialize() {
 			Width.Set(0, 1f);
 			Height.Set(handler.toastHeight, 0);
@@ -50,6 +53,8 @@ public class ToastHandler : UIElement {
 			VAlign = 1;
 			PaddingTop = 6;
 			PaddingBottom = 6;
+			PaddingLeft = 6;
+			PaddingRight = 6;
 		}
 		public override void Update(GameTime gameTime) {
 			base.Update(gameTime);
@@ -70,13 +75,30 @@ public class ToastHandler : UIElement {
 		}
 
 		private string _asterisks;
+		public override void SetText(string text, float textScale, bool large) {
+			base.SetText(text, textScale, large);
+			this.textScale = textScale;
+			Vector2 textSize = ChatManager.GetStringSize(handler.font, text.ToString(), new Vector2(textScale));
+			if (Parent is not null) {
+				float maxWidth = Parent.GetInnerDimensions().Width - PaddingLeft - PaddingRight;
+				if (textSize.X > maxWidth) {
+					float factor = maxWidth / textSize.X;
+					textSize *= factor;
+					textScale *= factor;
+				}
+			}
+			textSize.Y = handler.font.LineSpacing * textScale;
+
+			_textScale = textScale;
+			_textSize = textSize;
+			_isLarge = false;
+			MinWidth.Set(textSize.X + PaddingLeft + PaddingRight, 0f);
+			MinHeight.Set(textSize.Y + PaddingTop + PaddingBottom, 0f);
+		}
 		protected new void DrawText(SpriteBatch spriteBatch) {
 			CalculatedStyle innerDimensions = GetInnerDimensions();
 			Vector2 pos = innerDimensions.Position();
-			if (_isLarge)
-				pos.Y -= 10f * _textScale * _textScale;
-			else
-				pos.Y -= 2f * _textScale;
+			pos.Y -= 2f * textScale;
 
 			pos.X += (innerDimensions.Width - _textSize.X) * TextHAlign;
 			string text = Text;
@@ -87,17 +109,13 @@ public class ToastHandler : UIElement {
 				text = _asterisks;
 			}
 
-			if (_isLarge)
-				Utils.DrawBorderStringBig(spriteBatch, text, pos, _color, _textScale);
-			else
-				DrawBorderString(spriteBatch, text, pos, _color, _textScale);
+			DrawBorderString(spriteBatch, handler.font, text, pos, _color, textScale);
 		}
-		static Vector2 DrawBorderString(SpriteBatch sb, string text, Vector2 pos, Color color, float scale = 1f, float anchorx = 0f, float anchory = 0f) {
+		static Vector2 DrawBorderString(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 pos, Color color, float scale = 1f, float anchorx = 0f, float anchory = 0f) {
 			TextSnippet[] snippets = ChatManager.ParseMessage(text, color).ToArray();
 			ChatManager.ConvertNormalSnippets(snippets);
-			DynamicSpriteFont value = FontAssets.MouseText.Value;
-			Vector2 vector = value.MeasureString(text);
-			ChatManager.DrawColorCodedStringWithShadow(sb, value, snippets, pos, 0, color, new Vector2(anchorx, anchory) * vector, new Vector2(scale), out int hoveredSnippet, -1f, 1.5f);
+			Vector2 vector = font.MeasureString(text);
+			ChatManager.DrawColorCodedStringWithShadow(sb, font, snippets, pos, 0, color, new Vector2(anchorx, anchory) * vector, new Vector2(scale), out int hoveredSnippet, -1f, 1.5f);
 			if (hoveredSnippet != -1) {
 				Main.LocalPlayer.mouseInterface = true;
 				snippets[hoveredSnippet].OnHover();
