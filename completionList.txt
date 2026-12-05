@@ -526,7 +526,7 @@ ACHIEVEMENTS:
 (X) The Pet Project
 (^) The Signal, it's Calling
 (^) There's Something in There!
-(@, ^3) They Look Like Good, Strong Hands, Don't They? !!!
+(^) They Look Like Good, Strong Hands, Don't They?
 (^) 'Till Death Mildew Us Part
 (X) Wait, This Isn't Jumpy Italian 2
 (^) Whismical!
@@ -1875,7 +1875,7 @@ LIQUIDS:
 |---
 (^) Amebic Gel
 (^) Brine
-(☻) Burning Oil !!! (how's that for "cool fire effects"?)
+(^) Burning Oil
 (X) Nexalune
 (^) Oil
 ---

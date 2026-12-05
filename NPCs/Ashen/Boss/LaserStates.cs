@@ -487,7 +487,7 @@ public class Laser_Heatsinks_State : AIState {
 	public static int Damage => (int)(18 * DifficultyMult);
 	public static int Duration => (int)(360 - 60 * DifficultyMult);
 	public static int InactiveDuration => (int)(150 - 30 * DifficultyMult);
-	public static int Count => 6;
+	public static int Count => (int)(5 + DifficultyMult);
 	public override GunKind? ForGunType => GunKind.Laser;
 	public override void Load() {
 		PhaseOneIdleState.aiStates.Add(this);
@@ -497,6 +497,7 @@ public class Laser_Heatsinks_State : AIState {
 		NPC npc = boss.NPC;
 		if (npc.ai[0] == 0 && boss.DistToTarget > WalkDist) return;
 		if (npc.IsLocallyOwned() && npc.ai[0] == 0) {
+			//SoundEngine.PlaySound(Origins.Sounds.ArabelFwoom.WithPitch(0.5f), npc.Center);
 			int type = ModContent.ProjectileType<Trenchmaker_Laser_Heatsinks_P>();
 			int c = Count / 2;
 			for (int i = c; i > 0; i--) {
@@ -510,6 +511,8 @@ public class Laser_Heatsinks_State : AIState {
 				);
 			}
 			for (int i = Count - c; i > 0; i--) {
+				//SoundEngine.PlaySound(Origins.Sounds.EnergyRipple.WithPitch(-0.1f), npc.Center);
+				SoundEngine.PlaySound(Origins.Sounds.SawStart.WithPitch(-1.1f), npc.Center);
 				npc.SpawnProjectile(null,
 					npc.Center,
 					default,
@@ -542,13 +545,17 @@ public class Laser_Heatsinks_State : AIState {
 		public override bool ShouldUpdatePosition() => false;
 		public override void OnSpawn(IEntitySource source) {
 			Projectile.ai[2] = -1;
-			if (source is EntitySource_Parent { Entity: NPC owner }) Projectile.ai[2] = owner.whoAmI;
+			if (source is EntitySource_Parent { Entity: NPC owner }) {
+				Projectile.ai[2] = owner.whoAmI;
+			}
 			Projectile.velocity = Main.rand.NextVector2CircularEdge(1, 1);
 		}
 		NPC owner;
 		public override void AI() {
 			if (Main.npc.GetIfInRange((int)Projectile.ai[2]) is not NPC { active: true } owner || owner.ModNPC is not Trenchmaker trenchmaker || trenchmaker.GetState() is not Laser_Heatsinks_State) {
 				Projectile.Kill();
+				SoundEngine.PlaySound(Origins.Sounds.Krunch.WithPitch(1.8f));
+				SoundEngine.PlaySound(Origins.Sounds.MetalBoxOpen.WithPitch(-0.5f));
 				return;
 			}
 			this.owner = owner;
@@ -582,6 +589,7 @@ public class Laser_Heatsinks_State : AIState {
 				Projectile.velocity.Y * 8
 			).noGravity = true;
 			if (owner.ai[0] >= InactiveDuration) {
+				SoundEngine.PlaySound(Origins.Sounds.Lightning.WithPitch(1.8f).WithVolume(Projectile.localAI[0] / 15));
 				float v = owner.ai[0] - InactiveDuration;
 				float boomFactor = float.Lerp(0, 1 - Math.Clamp(v / 90f, 0, 1), float.Min(v / 5, 1));
 				boomFactor *= 1 + boomFactor;

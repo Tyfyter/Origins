@@ -19,7 +19,7 @@ public class Fire_Guns_State : AIState {
 	#region stats
 	public static float ShotRate => 7 - DifficultyMult;
 	public static int ShotDamage => (int)(18 * DifficultyMult);
-	public static float ShotVelocity => 12;
+	public static float ShotVelocity => (int)(14 + DifficultyMult);
 	public static int Duration => 60;
 	#endregion stats
 	public override bool Ranged => true;
@@ -51,7 +51,7 @@ public class Fire_Guns_State : AIState {
 		npc.ai[3] = ShotRate;
 	}
 	public class Trenchmaker_Bullet_P : ModProjectile {
-		public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.BulletDeadeye}";
+		public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.Bullet}";
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.BulletDeadeye);
 			AIType = ProjectileID.BulletDeadeye;
