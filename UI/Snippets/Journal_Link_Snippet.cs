@@ -39,6 +39,10 @@ namespace Origins.UI.Snippets {
 				if (ItemSlot.ControlInUse && OriginClientConfig.Instance.DebugMenuButton.DebugMode) {
 					if (ItemSlot.ShiftInUse) {
 						OriginPlayer.LocalOriginPlayer.untriggeredJournalEntries.Push(key);
+						if (Main.InGameUI.CurrentState is Journal_UI_Open) {
+							Main.inFancyUI = false;
+							Main.InGameUI.SetState(null);
+						}
 						return;
 					}
 					flags ^= Flags.L;
