@@ -113,7 +113,7 @@ public abstract class SprockeyEntry : JournalEntry {
 			public bool CanContinue => true;
 			public void Process(SprockeyHUD hud) {
 				hud.state.toastHandler.Push(Text);
-				SoundEngine.PlaySound(SoundID.Chat);
+				SoundEngine.PlaySound(Origins.Sounds.SprockeyBlurb);
 			}
 		}
 		readonly record struct TextSprockeyLine(string Text) : ISprockeyLine;
