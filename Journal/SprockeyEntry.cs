@@ -20,7 +20,6 @@ public abstract class SprockeyEntry : JournalEntry {
 	public override DynamicSpriteFont FontOverride => Star_Soldier.Font;
 	public override JournalSortIndex SortIndex => new("Wire_Tutorial", 100);
 	public override void OnUnlock() {
-		Main.LocalPlayer.OriginPlayer().sprockeyHelpRate = Sprockey_Help_Rate_Handler.Options.NotSelectedYet;
 		switch (Main.LocalPlayer.OriginPlayer().sprockeyHelpRate) {
 			case Sprockey_Help_Rate_Handler.Options.Never:
 			return;
