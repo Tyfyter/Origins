@@ -338,13 +338,13 @@ namespace Origins.NPCs.Ashen.Boss {
 			velocity = Collision.TileCollision(position, velocity, width, height, fallThrough, fallThrough);
 		}
 		private static readonly VertexRectangle VertexRectangle = new();
-		public void GetLegPositions(Leg leg, out Vector2 thighPos, out Vector2 calfPos, out Vector2 footPos) {
+		public void GetLegPositions(in Leg leg, out Vector2 thighPos, out Vector2 calfPos, out Vector2 footPos) {
 			SpriteEffects effects = SpriteEffects;
 			thighPos = NPC.Center + (new Vector2(-1, 29) + new Vector2(6, 19)).Apply(effects, default);
 			calfPos = thighPos + new Vector2(-27, 31).Apply(effects, default).RotatedBy(leg.ThighRot * NPC.direction);
 			footPos = calfPos + new Vector2(27, 31).Apply(effects, default).RotatedBy(leg.CalfRot * NPC.direction);
 		}
-		public void DrawLeg(SpriteBatch spriteBatch, Vector2 screenPos, Color tintColor, Leg leg) {
+		public void DrawLeg(SpriteBatch spriteBatch, Vector2 screenPos, Color tintColor, in Leg leg) {
 			//if (leg.CurrentAnimation is Walk_Animation_1) tintColor = tintColor.MultiplyRGB(Color.Red);
 			SpriteBatchState state = spriteBatch.GetState();
 			try {

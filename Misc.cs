@@ -2124,6 +2124,25 @@ namespace Origins {
 			return pos;
 		}
 		[Pure]
+		public static Vector2 SnapToLine(this Vector2 value, Vector2 a, Vector2 b, out float progress, bool clamp = true, float radius = 0) {
+			Vector2 diff = (b - a).Normalized(out float dist);
+			progress = Vector2.Dot(diff, value - a);
+			if (clamp) progress = float.Clamp(progress, 0, dist);
+			Vector2 pos = a + diff * progress;
+			if (radius > 0) pos += (value - pos).WithMaxLength(radius);
+			progress /= dist;
+			return pos;
+		}
+		[Pure]
+		public static Vector2 QuickSnapToLine(this Vector2 value, Vector2 a, Vector2 diff, float dist, out float progress, bool clamp = true, float radius = 0) {
+			progress = Vector2.Dot(diff, value - a);
+			if (clamp) progress = float.Clamp(progress, 0, dist);
+			Vector2 pos = a + diff * progress;
+			if (radius > 0) pos += (value - pos).WithMaxLength(radius);
+			progress /= dist;
+			return pos;
+		}
+		[Pure]
 		public static Vector2 Transform(this Vector2 value, Matrix matrix) => Vector2.Transform(value, matrix);
 		[Pure]
 		public static Vector2 Apply(this Vector2 value, SpriteEffects spriteEffects) => value.Apply(spriteEffects, default);

@@ -2389,6 +2389,7 @@ Projectiles: {
 	HA_24_Grenade.DisplayName: H A_24 Grenade
 	HA_24_Missile.DisplayName: H A_24 Missile
 	Hive_Jacket_Explosion.DisplayName: Hive Jacket Explosion
+	Trenchmaker_Laser_Heatsinks_P.DisplayName: Trenchmaker Laser Heatsinks P
 }
 
 Prefixes: {

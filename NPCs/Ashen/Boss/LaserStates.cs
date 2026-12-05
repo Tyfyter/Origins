@@ -3,9 +3,12 @@ using Origins.Core;
 using Origins.Core.Shaders;
 using Origins.Graphics;
 using Origins.Items.Accessories;
+using Origins.Items.Weapons.Demolitionist;
 using Origins.Items.Weapons.Magic;
 using Origins.Projectiles;
 using PegasusLib.Graphics;
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -13,6 +16,8 @@ using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
+using ThoriumMod.Empowerments;
+using static Origins.NPCs.Ashen.Boss.Assult_Armor_State;
 using static Origins.NPCs.Ashen.Boss.Trenchmaker;
 
 namespace Origins.NPCs.Ashen.Boss; 
@@ -475,6 +480,169 @@ public class Laser_Target_Locator_State : AIState {
 				SpriteEffects.None
 			);
 			return false;
+		}
+	}
+}
+public class Laser_Heatsinks_State : AIState {
+	public static int Damage => (int)(18 * DifficultyMult);
+	public static int Duration => (int)(360 - 60 * DifficultyMult);
+	public static int InactiveDuration => (int)(150 - 30 * DifficultyMult);
+	public static int Count => 6;
+	public override GunKind? ForGunType => GunKind.Laser;
+	public override void Load() {
+		PhaseOneIdleState.aiStates.Add(this);
+		//iconTexture = typeof(Trenchmaker_Carpet_Bomb).GetDefaultTMLName();
+	}
+	public override void DoAIState(Trenchmaker boss) {
+		NPC npc = boss.NPC;
+		if (npc.ai[0] == 0 && boss.DistToTarget > WalkDist) return;
+		if (npc.IsLocallyOwned() && npc.ai[0] == 0) {
+			int type = ModContent.ProjectileType<Trenchmaker_Laser_Heatsinks_P>();
+			int c = Count / 2;
+			for (int i = c; i > 0; i--) {
+				npc.SpawnProjectile(null,
+					npc.Center,
+					default,
+					type,
+					Damage,
+					1,
+					0
+				);
+			}
+			for (int i = Count - c; i > 0; i--) {
+				npc.SpawnProjectile(null,
+					npc.Center,
+					default,
+					type,
+					Damage,
+					1,
+					(1 + Main.rand.Next(2)) * (1 + Main.rand.Next(3))
+				);
+			}
+		}
+		npc.ai[0]++;
+		if (npc.ai[0] >= Duration) boss.StartIdle();
+	}
+	public override LegAnimation ForceAnimation(Trenchmaker npc, Leg leg, Leg otherLeg) => npc.NPC.ai[0] > 0 ? ModContent.GetInstance<Standing_Animation>() : null;
+	public class Trenchmaker_Laser_Heatsinks_P : ModProjectile {
+		public override string Texture => typeof(Flare_Launcher_P).GetDefaultTMLName();
+		int Attachment {
+			get => (int)Projectile.ai[0];
+			set => Projectile.ai[0] = value;
+		}
+		public override void SetDefaults() {
+			Projectile.DamageType = DamageClasses.ExplosiveVersion[DamageClass.Magic];
+			Projectile.width = 0;
+			Projectile.height = 0;
+			Projectile.hostile = true;
+			Projectile.tileCollide = false;
+			Projectile.usesLocalNPCImmunity = true;
+			Projectile.localNPCHitCooldown = 5;
+		}
+		public override bool ShouldUpdatePosition() => false;
+		public override void OnSpawn(IEntitySource source) {
+			Projectile.ai[2] = -1;
+			if (source is EntitySource_Parent { Entity: NPC owner }) Projectile.ai[2] = owner.whoAmI;
+			Projectile.velocity = Main.rand.NextVector2CircularEdge(1, 1);
+		}
+		NPC owner;
+		public override void AI() {
+			if (Main.npc.GetIfInRange((int)Projectile.ai[2]) is not NPC { active: true } owner || owner.ModNPC is not Trenchmaker trenchmaker || trenchmaker.GetState() is not Laser_Heatsinks_State) {
+				Projectile.Kill();
+				return;
+			}
+			this.owner = owner;
+			switch (Attachment) {
+				case 0: {
+					Projectile.position = CollisionExtensions.GetCenterProjectedPoint(owner.Hitbox.Inflated(new(-12)), owner.Center + Projectile.velocity * owner.width);
+					break;
+				}
+				default: {
+					trenchmaker.GetLegPositions(trenchmaker.legs[Attachment % 2], out Vector2 thighPos, out Vector2 calfPos, out Vector2 footPos);
+					switch ((Attachment - 1) / 3) {
+						case 0:
+						Projectile.position = thighPos;
+						break;
+						case 1:
+						Projectile.position = calfPos;
+						break;
+						case 2:
+						Projectile.position = footPos;
+						break;
+					}
+					break;
+				}
+			}
+			if (owner.ai[0] <= InactiveDuration) Dust.NewDustDirect(
+				Projectile.position - new Vector2(2.5f),
+				5,
+				5,
+				DustID.AmberBolt,
+				Projectile.velocity.X * 8,
+				Projectile.velocity.Y * 8
+			).noGravity = true;
+			if (owner.ai[0] >= InactiveDuration) {
+				float v = owner.ai[0] - InactiveDuration;
+				float boomFactor = float.Lerp(0, 1 - Math.Clamp(v / 90f, 0, 1), float.Min(v / 5, 1));
+				boomFactor *= 1 + boomFactor;
+				float sqrt = 2;
+				Projectile.localAI[0] = MathF.Pow(1 / sqrt, 0.5f / 1) * boomFactor;
+				Projectile.localAI[1] = Utils.GetLerpValue(0.65f, 1, boomFactor);
+			}
+			Projectile.rotation = Projectile.velocity.ToRotation();
+		}
+		public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
+			if (owner is null) return false;
+			if (owner.ai[0] >= InactiveDuration) {
+				Vector2 checkPos = targetHitbox.Center().QuickSnapToLine(
+					Projectile.position,
+					Projectile.velocity,
+					45 * 3 * Projectile.localAI[0],
+					out float progress
+				);
+				return targetHitbox.IsWithin(checkPos, 45 * 0.25f * float.Lerp(1, 0.5f, progress));
+			}
+			return false;
+		}
+		public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers) {
+			if (!target.immune) modifiers = modifiers with { CooldownCounter = -2 };
+			modifiers.Knockback *= 1.5f;
+		}
+		public override void OnHitPlayer(Player target, Player.HurtInfo info) {
+			if (info.CooldownCounter == -2) {
+				target.immune = true;
+				target.immuneTime = target.longInvince ? 16 : 8;
+			}
+		}
+		public override bool PreDraw(ref Color lightColor) {
+			if (owner is null) return false;
+			if (owner.ai[0] < InactiveDuration) return false;
+			float colorFactor = MathF.Pow(Projectile.localAI[0], 0.5f);
+			Color color = Color.OrangeRed with { A = 0 } * colorFactor;
+			float longScale = 5 * Projectile.localAI[0];
+			float scale = Math.Min(0.5f, longScale);
+			DrawData data = new(TextureAssets.Projectile[Type].Value,
+				Projectile.position - Main.screenPosition,
+				new Rectangle(0, 0, 45, 90),
+				color,
+				Projectile.rotation,
+				new Vector2(45, 45),
+				new Vector2(scale),
+				SpriteEffects.None
+			);
+			Draw(data, Projectile.localAI[1]);
+			data.rotation += MathHelper.Pi;
+			data.scale.X = longScale;
+			Draw(data, Projectile.localAI[1]);
+			return false;
+			static void Draw(DrawData data, float boom) {
+				for (int i = 0; i < 3; i++) Main.EntitySpriteDraw(data);
+				if (boom > 0) {
+					data.color = Color.White with { A = 0 } * boom;
+					data.scale.Y *= boom;
+					Main.EntitySpriteDraw(data);
+				}
+			}
 		}
 	}
 }
