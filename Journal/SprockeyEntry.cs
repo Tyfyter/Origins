@@ -22,7 +22,7 @@ public abstract class SprockeyEntry : JournalEntry {
 	public override void OnUnlock() {
 		Main.LocalPlayer.OriginPlayer().sprockeyHelpRate = Sprockey_Help_Rate_Handler.Options.NotSelectedYet;
 		switch (Main.LocalPlayer.OriginPlayer().sprockeyHelpRate) {
-			case UI.Snippets.Sprockey_Help_Rate_Handler.Options.Never:
+			case Sprockey_Help_Rate_Handler.Options.Never:
 			return;
 		}
 		ModContent.GetInstance<SprockeyHUD>().PushLines(FullText.Value);
@@ -95,6 +95,9 @@ public abstract class SprockeyEntry : JournalEntry {
 					toastHAlign = 1,
 					drawPanels = false
 				});
+			}
+			public override void OnInitialize() {
+				toastHandler.font = Star_Soldier.Font;
 			}
 		}
 		static string RegOpt([StringSyntax("Regex")] params string[] pattern) {
