@@ -153,7 +153,7 @@ public abstract class SprockeyEntry : JournalEntry {
 			"((?<!\\\\)\\[jctrl(?:\\/[^:]+)?:.+?(?<!\\\\)\\])",
 			"(?:(?<!\\\\)\\[sprokctrl:(.+?)(?<!\\\\)\\])",
 			"(?:(?<!\\\\)\\[sprokflow:(.+?)(?<!\\\\)\\])",
-			"(?:.+?(?:$|(?=\\[(?:jctrl|sprokctrl))))"
+			"(?:.+?(?:$|(?=\\[(?:jctrl|sprokctrl|sprokflow))))"
 		), RegexOptions.Compiled);
 		interface ISprockeyLine {
 			public string Text => null;
