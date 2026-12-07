@@ -1087,7 +1087,7 @@ Wire_Tutorial: {
 			'''
 			“Aughhhhh. Bzzt. Zapple-do-bang. Bibbity-bop-boop. Alright, I’m done with the onomatopoeia. Hi, my name is Sprockey, Sprockey the Sprocket (not a gear).”
 
-			“I am the helpful virtual assistant installed into your registered SMART Screwdriver. I am here to help any craftsmen and up on how to do their jobs more effectively.”
+			[sprokctrl:animation5,8,4]“I am the helpful virtual assistant installed into your registered SMART Screwdriver. I am here to help any craftsmen and up on how to do their jobs more effectively.”
 
 			“I offer tutorials on all of the advancements in mechaneering made by the Mechanicus in the past century just in case someone needed a little refresher or if they didn’t pay attention in school.”
 
@@ -1096,7 +1096,7 @@ Wire_Tutorial: {
 			[sprockeyhr:Frequently] [sprockeyhr:Rarely] [sprockeyhr:Never]
 			[jctrl/break_if_sprockey_unselected:_][sprokctrl:removeLastdoDelay14]Selected: [sprockeyhr:Selected]
 
-			“Excellent. Just remember, however, if you didn’t select [NEVER] you will always be prompted my helpful tips the first time you encounter something new. Whether you like it or not.”
+			[sprokctrl:animation1,2,60]“Excellent. Just remember, however, if you didn’t select [NEVER] you will always be prompted my helpful tips the first time you encounter something new. Whether you like it or not.”
 
 			“I am (not) excited to be working with you on all of your engineering projects. Just don’t be annoying and waste my time and we’ll be great friends!”
 			'''

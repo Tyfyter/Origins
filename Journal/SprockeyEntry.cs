@@ -3,6 +3,7 @@ using Origins.Core;
 using Origins.Items.Mounts.Star_Soldier;
 using Origins.UI;
 using Origins.UI.Snippets;
+using PegasusLib;
 using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
@@ -89,9 +90,11 @@ public abstract class SprockeyEntry : JournalEntry {
 			}
 		}
 		class SprockeyState : UIState {
+			SprockeyHUD hud;
 			public ToastHandler toastHandler;
 			AutoLoadingTexture texture = "Origins/UI/Sprockey";
 			int frame;
+			int frameCounter;
 			public SprockeyState() {
 				Append(toastHandler = new() {
 					Left = new(0, 0),
@@ -105,12 +108,19 @@ public abstract class SprockeyEntry : JournalEntry {
 			}
 			public override void OnInitialize() {
 				toastHandler.font = Star_Soldier.Font;
+				hud = ModContent.GetInstance<SprockeyHUD>();
 			}
 			protected override void DrawSelf(SpriteBatch spriteBatch) {
-				const int frame_speed = 20;
-				this.frame.CycleUp(frame_speed * 2);
+				if (frameCounter.CycleDown(hud.config.AnimationTicks)) this.frame++;
+				if (this.frame < hud.config.AnimationStart) {
+					this.frame = hud.config.AnimationStart + hud.config.AnimationFrames - 1;
+					frameCounter = hud.config.AnimationTicks;
+				} else if (this.frame >= hud.config.AnimationStart + hud.config.AnimationFrames) {
+					this.frame = hud.config.AnimationStart;
+					frameCounter = hud.config.AnimationTicks;
+				}
 				Vector2 pos = new(toastHandler.GetOuterDimensions().ToRectangle().Right, Main.screenHeight * 0.8f);
-				Rectangle frame = texture.Frame(verticalFrames: 27, frameY: this.frame / frame_speed);
+				Rectangle frame = texture.Frame(verticalFrames: 27, frameY: this.frame);
 				frame.Height -= 1;
 				spriteBatch.Draw(
 					texture,
@@ -163,7 +173,10 @@ public abstract class SprockeyEntry : JournalEntry {
 		public record struct SprockeyConfiguration(
 			int Rate = 60,
 			bool RemoveLast = false,
-			int SingleDelay = 0
+			int SingleDelay = 0,
+			int AnimationStart = 0,
+			int AnimationFrames = 2,
+			int AnimationTicks = 20
 		) {
 			public static readonly SprockeyConfiguration Default = new(RemoveLast: false);
 			static SprockeyConfiguration config;
@@ -176,7 +189,12 @@ public abstract class SprockeyEntry : JournalEntry {
 				SnippetOption.CreateFlagOption("reset", () => config = Default),
 				SnippetOption.CreateFlagOption("removeLast", () => config.RemoveLast = true),
 				SnippetOption.CreateIntOption("doDelay", value => config.SingleDelay = value),
-				SnippetOption.CreateIntOption("rate", value => config.Rate = value)
+				SnippetOption.CreateIntOption("rate", value => config.Rate = value),
+				SnippetOption.CreateIntsOption("animation", 2..3, value => {
+					config.AnimationStart = value[0];
+					config.AnimationFrames = value[1];
+					if (value.Length > 2) config.AnimationTicks = value[2];
+				}),
 			];
 			class Handler : ITagHandler, ISimpleLoader {
 				static void ISimpleLoader.Load(Mod mod) => ChatManager.Register<Handler>("sprokctrl");
