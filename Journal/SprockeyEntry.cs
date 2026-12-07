@@ -69,13 +69,14 @@ public abstract class SprockeyEntry : JournalEntry {
 			if (cooldown <= 0) {
 				if (lines.TryPeek(out ISprockeyLine result)) {
 					if (result.CanContinue) {
+						cooldown = 0;
 						result.Process(this);
 						if (config.RemoveLast) {
 							config.RemoveLast = false;
 							state.toastHandler.RemoveLast();
 						}
 						lines.Dequeue();
-						if (result.HasDelay) cooldown = config.Rate;
+						if (result.HasDelay) cooldown += config.Rate;
 						cooldown += config.SingleDelay;
 						config.SingleDelay = 0;
 					} else cooldown = 2;

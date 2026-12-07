@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
 using System;
+using System.Text.Unicode;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -28,22 +29,35 @@ public class ToastHandler : UIElement {
 	}
 	public void Push(string text, Color color = default) {
 		if (color == default) color = Color.White;
-		ToastElement newToast = new(text, this) {
+		Push(new(text, this) {
 			TextColor = color
-		};
-		Append(newToast);
-		newToast.Activate();
+		});
+	}
+	private int PushTyping(string text, int charDelay, Color color = default) {
+		if (color == default) color = Color.White;
+		Push(new TypingToastElement(text, charDelay, this) {
+			TextColor = color
+		});
+		int count = 0;
+		for (int i = 0; i < text.Length; i++) {
+			if (!TypingToastElement.SkipsDelay(text[i])) count++;
+		}
+		return (1 + charDelay) + count;
+	}
+	public void Push(ToastElement text) {
+		Append(text);
+		text.Activate();
 	}
 	public override bool ContainsPoint(Vector2 point) {
 		for (int i = 0; i < Elements.Count; i++) if (Elements[i].ContainsPoint(point)) return true;
 		return false;
 	}
 	public void RemoveLast() => ((ToastElement)Elements[^1]).time = toastDuration + 1;
-	class ToastElement(string text, ToastHandler handler) : UITextPanel<string>(text) {
+	public class ToastElement(string text, ToastHandler handler) : UITextPanel<string>(text) {
 		public int index;
 		public bool remove;
 		public int time = 0;
-		float textScale = 1f;
+		protected float textScale = 1f;
 		public override void OnInitialize() {
 			Width.Set(0, 1f);
 			Height.Set(handler.toastHeight, 0);
@@ -75,7 +89,7 @@ public class ToastHandler : UIElement {
 			DrawText(spriteBatch);
 		}
 
-		private string _asterisks;
+		protected string _asterisks;
 		public override void SetText(string text, float textScale, bool large) {
 			base.SetText(text, textScale, large);
 			this.textScale = textScale;
@@ -112,7 +126,7 @@ public class ToastHandler : UIElement {
 
 			DrawBorderString(spriteBatch, handler.font, text, pos, _color, textScale);
 		}
-		static Vector2 DrawBorderString(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 pos, Color color, float scale = 1f, float anchorx = 0f, float anchory = 0f) {
+		protected static Vector2 DrawBorderString(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 pos, Color color, float scale = 1f, float anchorx = 0f, float anchory = 0f) {
 			TextSnippet[] snippets = ChatManager.ParseMessage(text, color).ToArray();
 			ChatManager.ConvertNormalSnippets(snippets);
 			Vector2 vector = font.MeasureString(text);
@@ -123,6 +137,26 @@ public class ToastHandler : UIElement {
 				if (Main.mouseLeft && Main.mouseLeftRelease) snippets[hoveredSnippet].OnClick();
 			}
 			return vector * scale;
+		}
+	}
+	private class TypingToastElement(string text, int charDelay, ToastHandler handler) : ToastElement("", handler) {
+		public static bool SkipsDelay(char c) => char.GetUnicodeCategory(c) is
+			System.Globalization.UnicodeCategory.SpaceSeparator or
+			System.Globalization.UnicodeCategory.LineSeparator or
+			System.Globalization.UnicodeCategory.ParagraphSeparator or
+			System.Globalization.UnicodeCategory.Control or
+			System.Globalization.UnicodeCategory.Format;
+		int delayCounter;
+		public override void Update(GameTime gameTime) {
+			base.Update(gameTime);
+			if (_text.Length < text.Length) {
+				if (delayCounter.CycleDownWithZero(charDelay)) {
+					char c = text[_text.Length];
+					if (SkipsDelay(c)) delayCounter = 0;
+					SetText(_text + c);
+				}
+				time = 0;
+			}
 		}
 	}
 }
