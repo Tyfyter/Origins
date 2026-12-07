@@ -827,7 +827,7 @@ Mechanicus_Sovereignty: {
 		/* Text:
 			'''
 			[header:{$Name} (3/{$SeriesLength})]
-			[jimage/sc3d:Origins/Items/Weapons/Demolitionist/Tank_Rifle]
+			[jimage/sc3dfr0,0,156,36:Origins/Items/Weapons/Demolitionist/Tank_Rifle]
 
 
 
