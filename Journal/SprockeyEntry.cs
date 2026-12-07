@@ -44,12 +44,23 @@ public abstract class SprockeyEntry : JournalEntry {
 						this.lines.Enqueue(new ControlSprockeyLine((Journal_Control_Handler.Journal_Control_Snippet)ChatManager.ParseMessage(match.Value, Color.White)[0]));
 					} else if (match.Groups[2].Success) {
 						this.lines.Enqueue(new ConfigurationSprockeyLine(match.Groups[2].Value));
+					} else if (match.Groups[3].Success) {
+						this.lines.Enqueue(new FlowSprockeyLine(Enum.Parse<FlowSprockeyLine.SprockeyFlow>(match.Groups[3].Value, true)));
 					} else {
-						this.lines.Enqueue(new TextSprockeyLine(match.Value));
+						if (ChatManager.GetStringSize(Star_Soldier.Font, match.Value, Vector2.One).X >= state.toastHandler.GetInnerDimensions().Width) {
+							string[] cutLines = Star_Soldier.Font.CreateWrappedText(match.Value, state.toastHandler.GetInnerDimensions().Width).Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+							for (int i = 0; i < cutLines.Length - 1; i++) {
+								this.lines.Enqueue(new CutTextSprockeyLine(cutLines[i]));
+							}
+							this.lines.Enqueue(new TextSprockeyLine(cutLines[^1]));
+						} else {
+							this.lines.Enqueue(new TextSprockeyLine(match.Value));
+						}
 					}
 				}
 			}
-			state.toastHandler.keepLines = 4;
+			config = SprockeyConfiguration.Default;
+			state.toastHandler.keepLines = config.KeepLines;
 		}
 		public override void UpdateUI(GameTime gameTime) {
 			if (userInterface.CurrentState is null) {
@@ -68,6 +79,7 @@ public abstract class SprockeyEntry : JournalEntry {
 						cooldown += config.SingleDelay;
 						config.SingleDelay = 0;
 					} else cooldown = 2;
+					state.toastHandler.keepLines = config.KeepLines;
 				} else if (userInterface.CurrentState is not null) {
 					state.toastHandler.keepLines.Cooldown();
 					if (!state.toastHandler.Children.Any()) userInterface.SetState(null);
@@ -140,6 +152,7 @@ public abstract class SprockeyEntry : JournalEntry {
 		static readonly Regex Format = new(RegOpt(
 			"((?<!\\\\)\\[jctrl(?:\\/[^:]+)?:.+?(?<!\\\\)\\])",
 			"(?:(?<!\\\\)\\[sprokctrl:(.+?)(?<!\\\\)\\])",
+			"(?:(?<!\\\\)\\[sprokflow:(.+?)(?<!\\\\)\\])",
 			"(?:.+?(?:$|(?=\\[(?:jctrl|sprokctrl))))"
 		), RegexOptions.Compiled);
 		interface ISprockeyLine {
@@ -152,6 +165,9 @@ public abstract class SprockeyEntry : JournalEntry {
 			}
 		}
 		readonly record struct TextSprockeyLine(string Text) : ISprockeyLine;
+		readonly record struct CutTextSprockeyLine(string Text) : ISprockeyLine {
+			bool ISprockeyLine.HasDelay => false;
+		}
 		readonly record struct ControlSprockeyLine(Journal_Control_Handler.Journal_Control_Snippet Snippet) : ISprockeyLine {
 			bool ISprockeyLine.HasDelay => false;
 			public bool CanContinue {
@@ -176,7 +192,8 @@ public abstract class SprockeyEntry : JournalEntry {
 			int SingleDelay = 0,
 			int AnimationStart = 0,
 			int AnimationFrames = 2,
-			int AnimationTicks = 20
+			int AnimationTicks = 20,
+			int KeepLines = 4
 		) {
 			public static readonly SprockeyConfiguration Default = new(RemoveLast: false);
 			static SprockeyConfiguration config;
@@ -190,6 +207,7 @@ public abstract class SprockeyEntry : JournalEntry {
 				SnippetOption.CreateFlagOption("removeLast", () => config.RemoveLast = true),
 				SnippetOption.CreateIntOption("doDelay", value => config.SingleDelay = value),
 				SnippetOption.CreateIntOption("rate", value => config.Rate = value),
+				SnippetOption.CreateIntOption("keepLines", value => config.KeepLines = value),
 				SnippetOption.CreateIntsOption("animation", 2..3, value => {
 					config.AnimationStart = value[0];
 					config.AnimationFrames = value[1];
@@ -199,6 +217,21 @@ public abstract class SprockeyEntry : JournalEntry {
 			class Handler : ITagHandler, ISimpleLoader {
 				static void ISimpleLoader.Load(Mod mod) => ChatManager.Register<Handler>("sprokctrl");
 				TextSnippet ITagHandler.Parse(string text, Color baseColor, string options) => new();
+			}
+		}
+		readonly record struct FlowSprockeyLine(FlowSprockeyLine.SprockeyFlow Flow) : ISprockeyLine {
+			bool ISprockeyLine.HasDelay => false;
+			void ISprockeyLine.Process(SprockeyHUD hud) { }
+			bool ISprockeyLine.CanContinue => Flow switch {
+				SprockeyFlow.AwaitFrequencySelection => Main.LocalPlayer.OriginPlayer().sprockeyHelpRate != Sprockey_Help_Rate_Handler.Options.NotSelectedYet,
+				_ => throw new NotImplementedException(),
+			};
+			class Handler : ITagHandler, ISimpleLoader {
+				static void ISimpleLoader.Load(Mod mod) => ChatManager.Register<Handler>("sprokflow");// I cant stop drinking oil
+				TextSnippet ITagHandler.Parse(string text, Color baseColor, string options) => new();
+			}
+			public enum SprockeyFlow {
+				AwaitFrequencySelection
 			}
 		}
 	}
