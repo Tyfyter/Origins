@@ -956,7 +956,13 @@ public class Star_Soldier_Wagon : ModMount, IModifyTriggers {
 			}
 			if (player.Bottom.Y - fallPosition <= 4944 && startedSound.TrySet(true)) {
 				double time = (4944 - (player.Bottom.Y - fallPosition)) * 0.2;
-				SeekSound.PlaySound(Origins.Sounds.StarLaunch.WithPitch(-0.9f), TimeSpan.FromMilliseconds(time), player.Center);
+				float volume = 0;
+				SeekSound.PlaySound(Origins.Sounds.StarLaunch.WithPitch(-0.9f), TimeSpan.FromMilliseconds(time), player.Center, sound => {
+					sound.Position = player.Center;
+					MathUtils.LinearSmoothing(ref volume, 1, 1f / 30);
+					sound.Volume = volume;
+					return true;
+				});
 			}
 			fallPosition += 48;
 			int lastAnimationTime = fallingStarSoldier.fallAnimationTime;
