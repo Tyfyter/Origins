@@ -7,6 +7,7 @@ using static Terraria.ModLoader.ModContent;
 
 namespace Origins.Tiles.Other {
 	public class Super_Sludge : ComplexFrameTile, IAshenTile {
+		const string sludge_merge = merge + "Sludge_Overlay";
 		public override void SetStaticDefaults() {
 			Murky_Sludge.TilesForSound[Type] = true;
 			Main.tileSolid[Type] = true;
@@ -17,8 +18,8 @@ namespace Origins.Tiles.Other {
 			DustType = DustID.Mud;
 			HitSound = SoundID.NPCHit18;
 			LateSetupActions.Add(() => {
-				TileMergeOverlay mergeOverlay = new(merge + "Sludge_Overlay", Type);
 				for (int i = 0; i < TileLoader.TileCount; i++) {
+					//TileMergeOverlay mergeOverlay = new(merge + "Sludge_Overlay", Type);
 					switch (i) {
 						case TileID.Dirt:
 						case TileID.Mud:
@@ -31,7 +32,8 @@ namespace Origins.Tiles.Other {
 						if (Main.tileMerge[i][Type]) break;
 						continue;
 					}
-					VanillaTileOverlays.AddOverlay(i, mergeOverlay);
+					VanillaTileOverlays.AddMergeOverlay(i, 270, (Type, sludge_merge));
+					//VanillaTileOverlays.AddOverlay(i, mergeOverlay);
 				}
 			});
 		}
