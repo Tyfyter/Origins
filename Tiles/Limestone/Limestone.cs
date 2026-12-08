@@ -45,13 +45,15 @@ namespace Origins.Tiles.Limestone {
 			OriginsSets.Tiles.LimestoneBiomeTiles.Add(Type);
 		}
 		protected override IEnumerable<TileOverlay> GetOverlays() {
-			yield return new TileMergeOverlay(merge + "Sand_Overlay", TileID.Sand);
-			yield return new TileMergeOverlay(merge + "Ebonsand_Overlay", TileID.Ebonsand);
-			yield return new TileMergeOverlay(merge + "Crimsand_Overlay", TileID.Crimsand);
-			yield return new TileMergeOverlay(merge + "Pearlsand_Overlay", TileID.Pearlsand);
-			yield return new TileMergeOverlay(merge + "Defiled_Sand_Overlay", TileType<Defiled_Sand>());
-			yield return new TileMergeOverlay(merge + "Silica_Overlay", TileType<Silica>());
-			yield return new TileMergeOverlay(merge + "Sootsand_Overlay", TileType<Sootsand>());
+			yield return new MultiTileMergeOverlay(
+				(TileID.Sand, merge + "Sand_Overlay"),
+				(TileID.Ebonsand, merge + "Ebonsand_Overlay"),
+				(TileID.Crimsand, merge + "Crimsand_Overlay"),
+				(TileID.Pearlsand, merge + "Pearlsand_Overlay"),
+				(TileType<Defiled_Sand>(), merge + "Defiled_Sand_Overlay"),
+				(TileType<Silica>(), merge + "Silica_Overlay"),
+				(TileType<Sootsand>(), merge + "Sootsand_Overlay")
+			);
 		}
 	}
 	public class Limestone_Item : ModItem {
