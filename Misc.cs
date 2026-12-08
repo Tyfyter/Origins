@@ -2976,6 +2976,11 @@ namespace Origins {
 		public static Vector2 NextVector2Unit(ref this FastRandom r, float startRotation = 0f, float rotationRange = MathHelper.TwoPi) => (startRotation + rotationRange * r.NextFloat()).ToRotationVector2();
 		public static Vector2 NextVector2Circular(ref this FastRandom r, float circleHalfWidth, float circleHalfHeight) => r.NextVector2Unit() * new Vector2(circleHalfWidth, circleHalfHeight) * r.NextFloat();
 		public static Vector2 NextVector2CircularEdge(ref this FastRandom r, float circleHalfWidth, float circleHalfHeight) => r.NextVector2Unit() * new Vector2(circleHalfWidth, circleHalfHeight);
+		public static int Pop(this RangeRandom r) {
+			int result = r.Get();
+			r.Multiply(result, result + 1, 0);
+			return result;
+		}
 
 		#region tiles
 		public static void SetActive(this Tile tile, bool active) {

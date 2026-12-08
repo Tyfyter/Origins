@@ -32,3 +32,12 @@ public class RoomParameter : DescriptorParameter {
 		}
 	}
 }
+public class TagParameter : DescriptorParameter {
+	public override ParameterElement CreateElement(Structure structure, string value) => new TagElement(structure, value);
+	public class TagElement(Structure structure, string tag) : ParameterElement {
+		public override string GetParameterValue() => '#' + tag;
+		public override void Draw(SpriteBatch spriteBatch, Rectangle dimensions) {
+			throw new System.NotImplementedException();
+		}
+	}
+}

@@ -169,19 +169,25 @@ public abstract class DescriptorParameter : ILoadable {
 }
 public abstract class SerializableDescriptor<TSelf, T> : ModType where TSelf : SerializableDescriptor<TSelf, T> where T : IAdditionOperators<T, T, T> {
 	protected abstract T Create(string[] parameters, string originalText);
-	static readonly Regex parse = new("(?:(\\w+)/)?(\\w+)(?:\\((.*)\\))?", RegexOptions.Compiled);
 	public static bool TryParse(Mod mod, string data, out string modName, out string name, out string[] parameters) {
-		Match match = parse.Match(data);
-		if (!match.Success) {
-			modName = default;
-			name = default;
-			parameters = default;
-			return false;
+		modName = mod.Name;
+		int nameStart = 0;
+		int nameEnd = data.Length;
+		for (int i = 0; i < data.Length; i++) {
+			switch (data[i]) {
+				case '/':
+				modName = data[..i];
+				nameStart = i + 1;
+				break;
+				case '(':
+				parameters = data[(i + 1)..^1].Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+				nameEnd = i;
+				goto foundAll;
+			}
 		}
-		modName = match.Groups[1].Value;
-		if (string.IsNullOrWhiteSpace(modName)) modName = mod.Name;
-		name = match.Groups[2].Value;
-		parameters = match.Groups[3].Value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+		parameters = [];
+		foundAll:
+		name = data[nameStart..nameEnd];
 		return true;
 	}
 	public static TSelf Get(string modName, string name) {
@@ -213,7 +219,6 @@ public abstract class SerializableDescriptor<TSelf, T> : ModType where TSelf : S
 public class DeserializedRoom : ARoom {
 	public readonly PostGenerateDescriptor postGenerate;
 	public readonly WeightDescriptor weight;
-	public readonly HashSet<string> tags;
 	public DeserializedRoom(Mod mod, RoomDescriptor descriptor) {
 		Identifier = descriptor.Identifier;
 		Map = string.Join('\n', descriptor.Map);
@@ -235,10 +240,10 @@ public class DeserializedRoom : ARoom {
 		StartPos = descriptor.StartPos;
 		postGenerate = PostGenerateDescriptor.Create(mod, descriptor.PostGenerate);
 		weight = WeightDescriptor.Create(mod, descriptor.Weight);
-		tags = (descriptor.Tags ?? []).ToHashSet();
+		Tags = (descriptor.Tags ?? []).ToHashSet();
 	}
 	public override RoomDescriptor Serialize(StructorDescriptor forStructure) => new() {
-		Map = Map.Split('\n', StringSplitOptions.RemoveEmptyEntries),
+		Map = SplitMap,
 		Key = new Dictionary<char, string>(Key.Where(kvp => Map.Contains(kvp.Key)).TrySelect((KeyValuePair<char, TileDescriptor> element, out KeyValuePair<char, string> pattern) => {
 			pattern = new(element.Key, element.Value.ToString());
 			if (forStructure?.TileDescriptors is null) return true;
@@ -249,7 +254,7 @@ public class DeserializedRoom : ARoom {
 		StartPos = StartPos,
 		PostGenerate = ExportPostGenerate(),
 		Weight = ExportWeight(),
-		Tags = (tags ?? []).ToArray(),
+		Tags = (Tags ?? []).ToArray(),
 	};
 	public override void PostGenerate(PostGenerateParameters parameters) => postGenerate?.Invoke(parameters);
 	public override float GetWeight(WeightParameters parameters) => weight.Accumulate(parameters, 1);

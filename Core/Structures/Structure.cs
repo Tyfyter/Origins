@@ -68,7 +68,7 @@ namespace Origins.Core.Structures {
 					if (!instance.TryAdd(new(startRoom, new Point(i, j) - startRoom.GetOrigin(startRoom.StartPos)), out instance)) break;
 					instance = instance.Sprawl(lookup);
 				} while (!(canGenerate = instance.CanGenerate()) && --tries > 0);
-				if (canGenerate) {
+				if (canGenerate && instance.rooms.Length > 1) {
 					instance.Generate();
 					return instance.GetBoundingBoxes();
 				}
@@ -98,11 +98,22 @@ namespace Origins.Core.Structures {
 	}
 	public abstract class ARoom : ModType {
 		public string Identifier { get; protected set; }
-		public string Map { get; protected set; }
+		public string Map {
+			get;
+			protected set {
+				field = value;
+				SplitMap = null;
+			}
+		}
+		public string[] SplitMap {
+			get => field ??= Map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+			private set;
+		}
 		public Dictionary<char, TileDescriptor> Key { get; protected set; }
 		public Dictionary<char, RoomSocket> SocketKey { get; protected set; }
 		public Range RepetitionRange { get; protected set; }
 		public char StartPos { get; protected set; }
+		public HashSet<string> Tags { get; protected set; }
 		protected sealed override void Register() {
 			ModTypeLookup<ARoom>.Register(this);
 		}
@@ -118,7 +129,7 @@ namespace Origins.Core.Structures {
 	public static class RoomExtensions {
 		public static void Validate(this ARoom room) {
 			string map = room.Map;
-			string[] layers = map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+			string[] layers = room.SplitMap;
 			for (int i = 1; i < layers.Length - 1; i++) {
 				if (layers[i].Length != layers[0].Length) throw new Exception($"Invalid layout map {map}, all layers must have the same length");
 			}
@@ -130,7 +141,7 @@ namespace Origins.Core.Structures {
 			}
 		}
 		public static Point GetOrigin(this ARoom room, char entrance) {
-			string[] map = room.Map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+			string[] map = room.SplitMap;
 			for (int y = 0; y < map.Length; y++) {
 				for (int x = 0; x < map[y].Length; x++) {
 					if (map[y][x] == entrance) return new(x, y);
@@ -434,7 +445,7 @@ namespace Origins.Core.Structures {
 			maxY - minY
 		);
 		public void Generate(SocketTracker socketTracker) {
-			string[] map = Room.Map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+			string[] map = Room.SplitMap;
 			Position.Deconstruct(out int i, out int j);
 			RepetitionData reps = Repetitions;
 			int minX = i;
@@ -472,7 +483,7 @@ namespace Origins.Core.Structures {
 			//if (!WorldGen.generatingWorld) WorldGen.RangeFrame(minX, minY, maxX, maxY);
 		}
 		public bool CheckPosition(int[] tileCounts) {
-			string[] map = Room.Map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+			string[] map = Room.SplitMap;
 			Position.Deconstruct(out int i, out int j);
 			RepetitionData reps = Repetitions;
 			Rectangle tileRect = new(0, 0, 1, 1);
@@ -494,7 +505,7 @@ namespace Origins.Core.Structures {
 			return true;
 		}
 		public bool CheckPosition(Mod mod, RoomInstance[] rooms, StructureOverlapTracker overlapTracker, SocketTracker socketTracker, bool addOverlap = true) {
-			string[] map = Room.Map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+			string[] map = Room.SplitMap;
 			Position.Deconstruct(out int i, out int j);
 			RepetitionData reps = Repetitions;
 			Rectangle tileRect = new(0, 0, 1, 1);
@@ -502,8 +513,8 @@ namespace Origins.Core.Structures {
 				for (int y = 0; y < map.Length; y++) {
 					for (int x = 0; x < map[y].Length; x++) {
 						char currentTile = map[y][x];
-						if (Room.Key[currentTile].Ignore) continue;
 						if (Room.SocketKey.TryGetValue(currentTile, out RoomSocket socket)) socketTracker.Add(socket, Room, i + x, j + y, socket.Optional);
+						if (Room.Key[currentTile].Ignore) continue;
 						//else if (socketTracker.IsImportant(i + x, j + y)) return false;
 						Tile existing = Main.tile[i + x, j + y];
 						if (existing.HasTile && !TileID.Sets.CanBeClearedDuringGeneration[existing.TileType]) return false;
@@ -519,7 +530,7 @@ namespace Origins.Core.Structures {
 			return true;
 		}
 		public char? GetTile(int x, int y) {
-			string[] map = Room.Map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+			string[] map = Room.SplitMap;
 			Position.Deconstruct(out int i, out int j);
 			RepetitionData reps = Repetitions;
 			Rectangle tileRect = new(0, 0, 1, 1);

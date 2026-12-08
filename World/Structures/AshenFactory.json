@@ -4416,7 +4416,7 @@
 				"        ÄÅÅÅÄÄÄÎ                                                         ",
 				"       2222(ÄÄÄÎ                                                         ",
 				"       2222(2222     Ì        Ï    {                                   { ",
-				".......2(22(22222222222222222222222(...........2222222222...........222(2",
+				".......2(22(22222222222222222222222(...........22222S2222...........222(2",
 				".......(((((((((((((((((((((((((((((.....↓.....2222222222.....↧.....22(((",
 				".......2(22222222222222222222222222(...........2222222222...........222(2"
 			],
@@ -4450,8 +4450,10 @@
 				"Ì": "PlaceSpecialChest(Origins/Large_Storage_Container,0)",
 				"Í": "PlaceTile(Origins/Rusty_Piping)+SlopeTile(SlopeDownLeft)",
 				"Î": "PlaceTile(Origins/Rusty_Piping)",
-				"Ï": "PlaceSpecialChest(Origins/Large_Storage_Container,1)"
+				"Ï": "PlaceSpecialChest(Origins/Large_Storage_Container,1)",
+				"S": "PlaceTile(Origins/Fortified_Steel_Block1)"
 			},
+			"StartPos": "S",
 			"SocketKey": {
 				"↓": {
 					"Key": "Entrance",

@@ -641,7 +641,7 @@ public class Structure_Helper_UI : UIState {
 					}
 				}
 			}
-			string[] map = room.Map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+			string[] map = room.SplitMap;
 			{
 				StructureLayer[] _layers = new StructureLayer[layers.Count];
 				int index = 0;
