@@ -3,6 +3,7 @@ using Origins.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.GameContent;
@@ -73,7 +74,9 @@ public abstract class BufferBaseTile : OriginTile {
 public abstract class ComplexFrameTile : BufferBaseTile {
 	public const string merge = "Origins/Tiles/Overlays/Merge/";
 	TileOverlay[] overlays;
+	static string currentTileName;
 	protected sealed override void SetDefaults() {
+		using ScopedOverride<string> _ = new(ref currentTileName, Name);
 		overlays = [..GetOverlays()];
 		SetStaticDefaults();
 		for (int i = 0; i < overlays.Length; i++) {
@@ -311,7 +314,18 @@ public abstract class ComplexFrameTile : BufferBaseTile {
 		public abstract void Draw(int i, int j, Tile tile, SpriteBatch spriteBatch);
 	}
 	[Obsolete("Severely unoptimized, replaced by MultiTileMergeOverlay")]
-	public class TileMergeOverlay(string texturePath, bool[] tileTypes, int parentFrameHeight = 270) : TileOverlay {
+	public class TileMergeOverlay : TileOverlay {
+		struct ObsoleteChecker : IBroken {
+			static string IBroken.BrokenReason => $"{nameof(TileMergeOverlay)} obsolete warning still prevents uploading Origins (do not remove until no uses are present in Origins)";
+		}
+		public TileMergeOverlay(string texturePath, bool[] tileTypes, int parentFrameHeight = 270) {
+			this.texturePath = texturePath;
+			this.tileTypes = tileTypes;
+			this.parentFrameHeight = parentFrameHeight;
+			ModContent.GetInstance<Origins>().Logger.Warn($"{currentTileName} is still using {nameof(TileMergeOverlay)}");
+			IBroken.BrokenReasons.Add($"{currentTileName} is still using {nameof(TileMergeOverlay)}");
+		}
+
 		public TileMergeOverlay(string texturePath, int tileType, int parentFrameHeight = 270) : this(texturePath, [tileType], parentFrameHeight) { }
 		public TileMergeOverlay(string texturePath, int[] tileTypes, int parentFrameHeight = 270) : this(texturePath, TileID.Sets.Factory.CreateBoolSet(tileTypes), parentFrameHeight) { }
 		protected override string TexturePath => texturePath;
@@ -417,6 +431,9 @@ public abstract class ComplexFrameTile : BufferBaseTile {
 			skipMask = ~(Direction)0;
 		}
 		static Direction skipMask;
+		private readonly string texturePath;
+		private readonly bool[] tileTypes;
+		private readonly int parentFrameHeight;
 	}
 	public readonly struct MergeKey {
 		public readonly Kind kind;
