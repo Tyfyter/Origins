@@ -22,7 +22,6 @@ Arabel: {
 			'''
 			[header:Fallen Star (2/{$SeriesLength})]
 			[jimage/sc2dfr0,104,22,26:Terraria/Images/Item_75]
-
 			*****
 			It is because of the stars that I even have my magic. The stars that fall at night crash into the ground and emanate an energy you can only find in the cosmos. We call it "mana". It is a natural resource that we use for magic. It is also because of this mana that Terraria can be alive.
 			'''
@@ -48,9 +47,7 @@ Arabel: {
 		Text:
 			'''
 			[header:{§Mods.Origins.NPCs.Shimmer_Construct.DisplayName} (5/{$SeriesLength})]
-			[jportrait/s1dw300h225lh80:Origins/Shimmer_Construct]
-
-
+			[jportrait/s1dw300h225lh133:Origins/Shimmer_Construct]
 			*****
 			For now, it's time for bed. You need to get some sleep for your big day tomorrow. Oh? Of course, my son. I'll also tuck Rocky in his bed for you too. There. He's all warm and cozy, ready to have crazy dreams of falling just like you. Sleep tight, dear.
 			'''
@@ -133,8 +130,6 @@ Riven: {
 			'''
 			[header:Primordial Permafrost (4/{$SeriesLength})]
 			[jimage/sc3d:Origins/Tiles/Riven/Primordial_Permafrost_Item]
-
-
 			*****
 			Without that heat, the amoeba can't do anything. That's why it often falls victim to sources of cold. The snow is its greatest weakness, if only the Dryad Clan knew that.
 			'''
@@ -161,8 +156,6 @@ Riven: {
 			'''
 			[header:{§Mods.Origins.NPCs.Riven_Fighter.DisplayName} (7/{$SeriesLength})]
 			[jportrait/s1.2dw300h48:Origins/Riven_Fighter]
-
-
 			*****
 			The hive has since had many species born from its {§spug}-flesh-ridden insides. Species like the Protoform and Barnaclebacks. These creatures also seem to exhibit some instabilities in their genetic makeup that allows them to evolve spontaneously.
 			'''
@@ -203,8 +196,6 @@ Riven: {
 			'''
 			[header:{§Spug} Flesh (12/{$SeriesLength})]
 			[jimage/sc3d:Origins/Tiles/Riven/Riven_Flesh_Item]
-
-
 			*****
 			The {§Riven} is a part of the world now. The world simply thinks it would be best to churn away at parts of the imbalance in an attempt to clean out the impurities.
 			'''
@@ -217,7 +208,7 @@ Brine_Fiend: {
 	Brine_Fiend.Text:
 		'''
 		[header:Brine Fiend (1/{$SeriesLength})]
-		[jportrait/s1.2dw600:Origins/Brine_Fiend]
+		[jportrait/s1.2dw300:Origins/Brine_Fiend]
 		*****
 		I know she doesn't talk much, but she has with me of course. She's too young to know what's good for her. Young lihzarhds of the Temple are usually like this, but they grow out of it eventually.
 		'''
@@ -282,8 +273,6 @@ The_Defiled: {
 			'''
 			[header:{§Defiled} Krusher (3/{$SeriesLength})]
 			[jportrait/dw450h78:Origins/Defiled_Brute]
-
-
 			*****
 			The great maintainers of this world found us in vulnerability, but instead of being nurturing mothers they wanted to be known for, they tried to kill us. With no intelligent thought to rely on, we defended precious existence.
 			'''
@@ -420,8 +409,6 @@ The_Dungeon: {
 			'''
 			[header:Aqua Scepter (3/{$SeriesLength})]
 			[jimage/sc2d:Terraria/Images/Item_157]
-
-
 			*****
 			We people of the Badst Kingdom were different as only the most capable were allowed to stay. All others were forced to leave and live on their own accords. I never knew why at first, but it's clear now that they were searching for the most elite. I still don't know how it worked out for us as long as it did, but the judgement call still came when Cthulhu reigned havoc on Terraria.
 			'''
@@ -433,8 +420,6 @@ The_Dungeon: {
 			'''
 			[header:Celestial Sigil (4/{$SeriesLength})]
 			[jimage/sc2d:Terraria/Images/Item_3601]
-
-
 			*****
 			Being this close to the shoreline, of course, we were among the first to respond. Cthulhu was relentless and we lost many. Our home quickly became a burial ground and inhospitable such that after the ancient war, we were forced to move out. We lost our governance following the move and were phased out of existence. The remaining had to fend for themselves, and likely died from natural causes.
 			'''
@@ -467,9 +452,6 @@ Brine_Pool_And_Lost_Diver: {
 			'''
 			[header:Baryte (3/9)]
 			[jimage/sc3d:Origins/Tiles/Brine/Baryte_Item]
-
-
-
 			*****
 			???: No. There was something here that I'd heard about from a guy I met. Apparently, this brine pool in particular was cursed in order to protect some kind of artifact.
 
@@ -629,8 +611,6 @@ The_Crimson: {
 			'''
 			[header:Bladetongue (1/{$SeriesLength})]
 			[jimage/sc2d:Terraria/Images/Item_3211]
-
-
 			*****
 			Beguilers who seek its destruction, heed this. The Crimson was always meant to be a part of this world. It was deemed necessary for the balance of Terraria. 
 			'''
@@ -642,8 +622,6 @@ The_Crimson: {
 			'''
 			[header:Vicious Mushroom (2/{$SeriesLength})]
 			[jimage/sc2d:Terraria/Images/Item_2887]
-
-
 			*****
 			Those who wish to cleanse it, must be fully prepared to bear the responsibility of maintaining good order, but first must understand the Crimson's long history in this world.
 			'''
@@ -655,8 +633,6 @@ The_Crimson: {
 			'''
 			[header:The Rotted Fork (3/{$SeriesLength})]
 			[jimage/sc2.2d:Terraria/Images/Item_802]
-
-
 			*****
 			It became a tradition written in blood. The king must drink from the blood of the giant beast their first had slain. Sacred ichor, instead the deemer of righteous king. The forks of these kings would be there for the pouring. The forks were used to prod at the king's breast, have blood poured onto it and the chalice to mix in with the ichor. Imbued blood from multiple sources, the past king, inheritor and ancient beast.
 			'''
@@ -668,8 +644,6 @@ The_Crimson: {
 			'''
 			[header:Crimson Heart (4/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_3062]
-
-
 			*****
 			The heart would also be removed and locked away, protected by the most devout. It was merely a festive tradition to honor the inheritor, a tradition to mark the initiation of a Crimson King.
 			'''
@@ -681,8 +655,6 @@ The_Crimson: {
 			'''
 			[header:The Undertaker (5/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_800]
-
-
 			*****
 			It was an undertaking established by the first Crimson King; a man known for his brash leadership. All of his people were equally as barbaric and unhinged, and overtime would become further strained from reality through indulgence.
 			'''
@@ -694,8 +666,6 @@ The_Crimson: {
 			'''
 			[header:Crimson Rod (6/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_1256]
-
-
 			*****
 			Even in present time, the beast's blood rains and continues to satiate the bloodthirsty, deranged denizens of this horrible place. They hardly resemble any kind of civilization anymore.
 			'''
@@ -707,8 +677,6 @@ The_Crimson: {
 			'''
 			[header:Panic Necklace (7/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_1290]
-
-
 			*****
 			The drake instilled fear upon the first King's people, but he was naive and unwise enough to face off against the beast. It was a calculated strike at its throat where blood would violently rain down upon the people.
 			'''
@@ -720,8 +688,6 @@ The_Crimson: {
 			'''
 			[header:Bone Rattle (8/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_3060]
-
-
 			*****
 			Their king was loved by his people. He drank from the blood with no care to celebrate his trophy, only finding it to empower him. So, he made sure his inheritors would also drink from the same chalice.
 			'''
@@ -733,8 +699,6 @@ The_Crimson: {
 			'''
 			[header:Tissue Sample (9/{$SeriesLength})]
 			[jimage/sc2.5d:Terraria/Images/Item_1329]
-
-
 			*****
 			But, it was too late before the last sane of the populous began to realize his evil plots... even from hundreds of years after his death. These cultists wanted to restore their old king from the heart.
 			'''
@@ -827,10 +791,7 @@ Mechanicus_Sovereignty: {
 		Text:
 			'''
 			[header:{$Name} (3/{$SeriesLength})]
-			[jimage/sc3dfr0,0,156,36:Origins/Items/Weapons/Demolitionist/Tank_Rifle]
-
-
-
+			[jimage/sc2.5dfr0,0,156,36:Origins/Items/Weapons/Demolitionist/Tank_Rifle]
 			*****
 			Craftsmen and women are either young adults pursuing a college-level education or satisfied with their particular line of work. Craftsmen work in specific jobs that Laborers can't really do without pre-requisite knowledge and understanding. Typical jobs like woodwork and trade electricians would be covered by this caste, which is to include notable figures like who you know as the Mechanic.
 			'''
@@ -857,8 +818,6 @@ Mechanicus_Sovereignty: {
 			'''
 			[header:{$Name} (6/{$SeriesLength})]
 			[jimage/sc3d:Origins/Items/Weapons/Ranged/Sixth_Spline]
-
-
 			*****
 			Above Scope Tinkerers are Senior Tinkerers. They make up the second smallest caste by population and live more luxurious lives. Senior Tinkerers act as teachers for Scope Tinkerers while primarily pursuing ways to actively improve Mechanicus society through technology or policy. The one-on-one nature of working with Scope Tinkerers below them grants them a lot of time to balance their lives.
 			'''
@@ -875,7 +834,6 @@ Birth_Of_The_Gods: {
 			'''
 			[header:Life Fruit (1/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_1291]
-
 			*****
 			Terraria's dryads were its true maintainers, bringing about life and acting on behalf of the world. Among their vast responsibility, their duties also were to cultivate a balanced ecosystem; of such were the Forbidden Fruit. The Forbidden Fruit are Terraria's form of entrusted power to individuals they are provided to, but only the dryads knew of how to cultivate these plants.
 			'''
@@ -887,7 +845,6 @@ Birth_Of_The_Gods: {
 			'''
 			[header:Broken Hero Sword (2/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_1570]
-
 			*****
 			Some possessed this knowledge and hunted the dryadkin for the Forbidden Fruit. The Dryad Clan had become jaded and lost trust in any outsiders who previously knew them, but seven of these fruits still remained whether protected by them or already outside of their control.
 			'''
@@ -899,7 +856,6 @@ Birth_Of_The_Gods: {
 			'''
 			[header:Luminite (3/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_3460]
-
 			*****
 			And, there were those who ruined it for all, like that of Cthulhu's war against Terraria, which resulted in the death of all but one of the dryadkin. The search for Terraria's trusted power became a lost dream, but it gave way for the world to finally find balance. Terrarians exist to help with this and keep the power away from any one being.
 			'''
@@ -916,7 +872,6 @@ Ocean_Tribe: {
 			'''
 			[header:Neptune's Shell (1/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_497]
-
 			*****
 			Neptune was a benevolent leader of the merkin of Aqi, and god of the Terrarian seas. His avatar wasn't warped by any external desire as he chose not to alienate himself from his people. Using his power for good, he established Aqi and with it the nation of Bathylmus in the ocean. With his people to worship him and grant him more power, he protected the merkin from outside dangers. Bathylmus was quite isolated from the rest of the world as well, encountering different evils that no other ancient society would face. The merkin were the first to vie Cthulhu's wrath and Neptune was as ready as he could've been.
 			'''
@@ -936,7 +891,6 @@ Ocean_Tribe: {
 			'''
 			[header:Shell Pile (3/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_4090]
-
 			*****
 			Although heavy casualties were sustained, merkin sorcerers successfully managed to trap and contain Cthulhu in R'yleh. Cthulhu would await his release from R'yleh in the darkness of the abyss.
 			'''
@@ -948,7 +902,6 @@ Ocean_Tribe: {
 			'''
 			[header:Deep Ocean Pearl (4/{$SeriesLength})]
 			[jimage/sc3d:Origins/Items/Weapons/Summoner/Deep_Ocean_Pearl]
-
 			*****
 			The tainted merkin of Bathylmus were few after narrowly avoiding catastrophe from this disaster. There was a reform attempted by Neptune's most devout followers, but without their idol to give them guidance the reform did not amount to anything. I was just a merling at that time, which made me all the more naive to the catastrophe.
 			'''
@@ -960,7 +913,6 @@ Ocean_Tribe: {
 			'''
 			[header:Diving Helmet (5/{$SeriesLength})]
 			[jimage/sc3d:Terraria/Images/Item_268]
-
 			*****
 			When Aqi fell, I instead found msyelf infatuated by a young diver who had a thirst for adventure. I would always secretly watch him in his battles and would wonder how he did it. You Terrarians are quite durable and persistent. I remember him, his face, his eyes. But, his name? Something has made me forget, even though we had shared that love for a long time. 
 			'''
@@ -1340,7 +1292,6 @@ Wire_Tutorial: {
 			'''
 			[header:Felnum]
 			[jimage/sc3d:Origins/Tiles/Other/Felnum_Ore_Item] [jimage/sc3dw800:Origins/Items/Materials/Felnum_Bar]
-
 			*****
 
 			Overview: 

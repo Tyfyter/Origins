@@ -139,7 +139,7 @@ namespace Origins.UI {
 				snippetScale = textSnippet.Scale;
 				Color snippetColor = textSnippet.GetVisibleColor();
 				if (textSnippet.UniqueDraw(justCheckingString: true, out Vector2 size, Main.spriteBatch, cursor, baseColor, snippetScale)) {
-					cursor.X += size.X * baseScale.X * snippetScale;
+					cursor.X += size.X * baseScale.X;
 					currentPage.Add(textSnippet);
 					minNewLines = Math.Max(minNewLines, (int)Math.Round(size.Y / lineSpace));
 					if (minNewLines == 1) minNewLines = 0;

@@ -831,10 +831,7 @@ Mechanicus_Sovereignty: {
 		/* Text:
 			'''
 			[header:{$Name} (3/{$SeriesLength})]
-			[jimage/sc3dfr0,0,156,36:Origins/Items/Weapons/Demolitionist/Tank_Rifle]
-
-
-
+			[jimage/sc2.5dfr0,0,156,36:Origins/Items/Weapons/Demolitionist/Tank_Rifle]
 			*****
 			Craftsmen and women are either young adults pursuing a college-level education or satisfied with their particular line of work. Craftsmen work in specific jobs that Laborers can't really do without pre-requisite knowledge and understanding. Typical jobs like woodwork and trade electricians would be covered by this caste, which is to include notable figures like who you know as the Mechanic.
 			''' */
@@ -952,7 +949,6 @@ Ocean_Tribe: {
 			'''
 			[header:Deep Ocean Pearl (4/{$SeriesLength})]
 			[jimage/sc3d:Origins/Items/Weapons/Summoner/Deep_Ocean_Pearl]
-
 			*****
 			The tainted merkin of Bathylmus were few after narrowly avoiding catastrophe from this disaster. There was a reform attempted by Neptune's most devout followers, but without their idol to give them guidance the reform did not amount to anything. I was just a merling at that time, which made me all the more naive to the catastrophe.
 			''' */
