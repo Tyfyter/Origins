@@ -414,7 +414,7 @@ public class PlaceRadioComponent : PlaceSpecialTile {
 		});
 	}
 	protected override TileDescriptor Create(string[] parameters, string originalText) {
-		return new((_, _, i, j) => PlaceTile(i, j, tileType, 0, 0, parameters), Parts: [originalText]);
+		return new((_, _, i, j) => PlaceTile(i, j, tileType, 0, 0, parameters), Parts: Initial(parameters));
 	}
 	public override void PlaceTile(int i, int j, CachedTileType type, int style, int dir, string[] parameters) {
 		base.PlaceTile(i, j, type, style, dir, parameters);

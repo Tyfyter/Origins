@@ -910,7 +910,7 @@ public class SetLogicGate : SerializableTileDescriptor {
 		return new((_, _, i, j) => {
 			Logic_Gate_Data.SetTruthTable(new(i, j), truthTable);
 			Logic_Gate_Data.SetWires(new(i, j), wires);
-		}, Parts: [originalText]);
+		}, Parts: Initial(parameters));
 	}
 	public override IEnumerable<(string name, Color color)> GetDisplayLayers(string[] parameters) => [
 		(Logic_Gate.Get(parameters[0]).name, Color.White)

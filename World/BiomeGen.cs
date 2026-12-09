@@ -50,7 +50,7 @@ namespace Origins {
 				deserializedStructure.Generate(Main.maxTilesX / 2, Main.maxTilesY / 2);
 				stopwatch.Stop();
 				Mod.Logger.Info($"Generated in {stopwatch.Elapsed}");
-				while (!WorldGenPreviewer.CancelRequested) ;
+				//while (!WorldGenPreviewer.CancelRequested) ;
 			}));
 			return;
 #endif

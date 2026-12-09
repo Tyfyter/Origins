@@ -633,7 +633,7 @@ public class Structure_Helper_UI : UIState {
 			foreach ((char key, TileDescriptor value) in room.Key) {
 				if (value.Parts is null) continue;
 				for (int i = 0; i < value.Parts.Length; i++) {
-					if (!SerializableTileDescriptor.TryGet(instance.structure.Mod, value.Parts[i], out SerializableTileDescriptor source, out string[] parameters)) continue;
+					(SerializableTileDescriptor source, string[] parameters) = value.Parts[i];
 					foreach ((string _layer, Color color) in source.GetDisplayLayers(parameters)) {
 						string layer = $"{source.Name}_{_layer}";
 						if (!layers.TryGetValue(layer, out (HashSet<char> set, Color color, SerializableTileDescriptor source) data)) layers[layer] = data = ([], color, source);

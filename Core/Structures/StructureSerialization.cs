@@ -52,6 +52,7 @@ public abstract class SerializableTileDescriptor : SerializableDescriptor<Serial
 		return descriptor;
 	}
 	public static string Serialize(Tile tile) => Serializer.Accumulate(tile) ?? "Void";
+	protected TileDescriptorPart[] Initial(string[] parameters) => [new(this, parameters)];
 }
 public record class PostGenerateDescriptor(Action<PostGenerateParameters> Function, string[] Parts) : ISummable<PostGenerateDescriptor> {
 	public void Invoke(PostGenerateParameters parameters) => Function(parameters);

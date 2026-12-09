@@ -35,7 +35,7 @@ namespace Origins.Core.Structures {
 			return descriptors[paintType] ??= new((_, _, i, j) => {
 				Tile tile = Main.tile[i, j];
 				tile.TileColor = paintType;
-			}, Parts: [originalText]);
+			}, Parts: Initial(parameters));
 		}
 	}
 	public class PlaceWire : SerializableTileDescriptor {
@@ -61,7 +61,7 @@ namespace Origins.Core.Structures {
 				for (int k = 0; k < wireModes.Length; k++) {
 					wireModes[k].SetWire(i, j, true);
 				}
-			}, Parts: [originalText]);
+			}, Parts: Initial(parameters));
 		}
 		public override IEnumerable<(string name, Color color)> GetDisplayLayers(string[] parameters) {
 			foreach (WireMode mode in ModContent.GetContent<WireMode>()) {
@@ -119,7 +119,7 @@ namespace Origins.Core.Structures {
 					tile.HasTile = true;
 					tile.TileType = type;
 				}
-			}, Parts: [originalText]);
+			}, Parts: Initial(parameters));
 		}
 	}
 	[ReinitializeDuringResizeArrays]
@@ -153,7 +153,7 @@ namespace Origins.Core.Structures {
 					tile.HasTile = true;
 					tile.BlockType = BlockType.Solid;
 					tile.TileType = type;
-				}, Parts: [originalText]);
+				}, Parts: Initial(parameters));
 			});
 		}
 		public class CachedTileType(string name) {
@@ -206,7 +206,7 @@ namespace Origins.Core.Structures {
 				tile.TileType = type;
 				tile.TileFrameX = frameX;
 				tile.TileFrameY = frameY;
-			}, Parts: [originalText]);
+			}, Parts: Initial(parameters));
 		}
 		public override IEnumerable<(string name, Color color)> GetDisplayLayers(string[] parameters) {
 			yield return ($"{parameters[0]};{parameters[1]};{parameters[2]}", Color.White);
@@ -255,7 +255,7 @@ namespace Origins.Core.Structures {
 			int style = parameters.Length > 1 ? int.Parse(parameters[1]) : 0;
 			int dir = 0;
 			if (parameters.Length > 2) _ = int.TryParse(parameters[2], out dir);
-			return new((_, _, i, j) => PlaceTile(i, j, type, style, dir, parameters), Parts: [originalText]);
+			return new((_, _, i, j) => PlaceTile(i, j, type, style, dir, parameters), Parts: Initial(parameters));
 		}
 		public virtual void PlaceTile(int i, int j, CachedTileType type, int style, int dir, string[] parameters) {
 			using ScopedOverride<bool> _ = MultiTypeMultiTile.ForcePlace();
@@ -425,7 +425,7 @@ namespace Origins.Core.Structures {
 				return new((_, _, i, j) => {
 					Tile tile = Main.tile[i, j];
 					tile.WallType = type;
-				}, Parts: [originalText]);
+				}, Parts: Initial(parameters));
 			});
 		}
 		public class CachedWallType(string name) {
@@ -455,16 +455,16 @@ namespace Origins.Core.Structures {
 			else liquidType = ModContent.Find<ModLiquid>(parameters[0]).Type;
 			byte liquidAmount = 255;
 			if (parameters.Length > 1) liquidAmount = byte.Parse(parameters[1]);
-			return Create(liquidType, liquidAmount, originalText);
+			return Create(liquidType, liquidAmount) with { Parts = Initial(parameters) };
 		}
-		TileDescriptor Create(ushort liquidType, byte liquidAmount, string originalText) {
+		TileDescriptor Create(ushort liquidType, byte liquidAmount) {
 			TileDescriptor descriptor = FullDescriptors[liquidType];
 			if (liquidAmount != 255 || descriptor is null) {
 				descriptor = new((_, _, i, j) => {
 					Tile tile = Main.tile[i, j];
 					tile.LiquidType = liquidType;
 					tile.LiquidAmount = liquidAmount;
-				}, Parts: [originalText]);
+				}, []);
 				if (liquidAmount == 255) FullDescriptors[liquidType] = descriptor;
 			}
 			return descriptor;
@@ -486,7 +486,7 @@ namespace Origins.Core.Structures {
 			return descriptors[(int)blockType] ??= new((_, _, i, j) => {
 				Tile tile = Main.tile[i, j];
 				tile.BlockType = blockType;
-			}, Parts: [originalText]);
+			}, Parts: Initial(parameters));
 		}
 		public override bool CanOverlap(string[] parameters, SerializableTileDescriptor otherSource, string[] otherParameters) {
 			if (otherSource is Empty) return false;
@@ -502,11 +502,11 @@ namespace Origins.Core.Structures {
 		public override bool CanOverlap(string[] parameters, SerializableTileDescriptor otherSource, string[] otherParameters) => true;
 	}
 	public class Empty : SerializableTileDescriptor {
-		readonly TileDescriptor descriptor = new((_, _, i, j) => {
+		static readonly TileDescriptor descriptor = new((_, _, i, j) => {
 			if (Structure.ignoreEmpty.Contains(new(i, j))) return;
 			Tile tile = Main.tile[i, j];
 			tile.HasTile = false;
-		}, Parts: ["Empty"]);
+		}, Parts: [new(new Empty(), [])]);
 		public override void Load() {
 			AddSerializer(tile => tile.HasTile ? null : nameof(Empty));
 		}

@@ -12,6 +12,8 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 using Terraria.WorldBuilding;
+using static Origins.Core.MultiTypeMultiTile;
+using static Origins.Core.Structures.DescriptorParameter;
 using static Origins.Core.Structures.DeserializedStructure;
 using static Origins.Core.Structures.RoomSocket;
 
@@ -26,7 +28,7 @@ namespace Origins.Core.Structures {
 		public virtual string DefaultLootPool => null;
 		protected readonly List<ARoom> rooms = [];
 		public IReadOnlyList<ARoom> Rooms => rooms;
-		List<Exception> exceptions = [];
+		readonly List<Exception> exceptions = [];
 		public Structure(Mod mod) {
 			Mod = mod;
 			Load();
@@ -173,6 +175,7 @@ namespace Origins.Core.Structures {
 		public virtual RoomDescriptor Serialize(StructorDescriptor forStructure) => new() { Special = FullName };
 		public record struct PostGenerateParameters(RoomInstance Instance, Rectangle Area);
 		public record struct WeightParameters(StructureInstance Structure, Point Position, ARoom FromRoom, string FromSocket);
+		public override string ToString() => Identifier;
 	}
 	public static class RoomExtensions {
 		public static void Validate(this ARoom room) {
@@ -287,24 +290,22 @@ namespace Origins.Core.Structures {
 		Up = 3,
 		Down = 4
 	}
-	public record class TileDescriptor(Action<RoomInstance, HashSet<char>, int, int> Action, string[] Parts, bool Ignore = false) : ISummable<TileDescriptor> {
+	public record class TileDescriptor(Action<RoomInstance, HashSet<char>, int, int> Action, TileDescriptorPart[] Parts, bool Ignore = false) : ISummable<TileDescriptor> {
 		public void DoAction(RoomInstance instance, HashSet<char> connectedSockets, int i, int j) {
 			if (!Ignore && Action is not null) Action(instance, connectedSockets, i, j);
 		}
 		public static TileDescriptor Deserialize(Mod mod, string data) => SerializableTileDescriptor.Create(mod, data);
-		static string[] CombineParts(TileDescriptor a, TileDescriptor b) {
+		static TileDescriptorPart[] CombineParts(TileDescriptor a, TileDescriptor b) {
 			if (b.Ignore || b.Parts is null || b.Parts.Length == 0) return a.Parts;
 			if (a.Ignore || a.Parts is null || a.Parts.Length == 0) return b.Parts;
-			string[] parts = new string[a.Parts.Length + b.Parts.Length];
+			TileDescriptorPart[] parts = new TileDescriptorPart[a.Parts.Length + b.Parts.Length];
 			a.Parts.CopyTo(parts, 0);
 			b.Parts.CopyTo(parts, a.Parts.Length);
 			return parts;
 		}
 		public bool CanOverlap(Mod mod, TileDescriptor other) {
-			(SerializableTileDescriptor source, string[] parameters)[] parts = new (SerializableTileDescriptor source, string[] parameters)[Parts.Length];
-			(SerializableTileDescriptor source, string[] parameters)[] otherParts = new (SerializableTileDescriptor source, string[] parameters)[other.Parts.Length];
-			for (int i = 0; i < parts.Length; i++) SerializableTileDescriptor.TryGet(mod, Parts[i], out parts[i].source, out parts[i].parameters);
-			for (int i = 0; i < otherParts.Length; i++) SerializableTileDescriptor.TryGet(mod, other.Parts[i], out otherParts[i].source, out otherParts[i].parameters);
+			TileDescriptorPart[] parts = Parts;
+			TileDescriptorPart[] otherParts = other.Parts;
 			for (int i = 0; i < parts.Length; i++) {
 				(SerializableTileDescriptor source, string[] parameters) = parts[i];
 				for (int j = 0; j < otherParts.Length; j++) {
@@ -315,9 +316,10 @@ namespace Origins.Core.Structures {
 			}
 			return true;
 		}
-		public override string ToString() => string.Join('+', Parts ?? [nameof(Void)]);
+		public override string ToString() => Parts is null ? nameof(Void) : string.Join('+', Parts.Select(p => p.Parameters?.Length > 0 ? $"{p.Source.FullName}({string.Join(',', p.Parameters)})" : p.Source.FullName));
 		public static TileDescriptor operator +(TileDescriptor a, TileDescriptor b) => (a is null || b is null) ? (a ?? b) : new(a.Action + b.Action, CombineParts(a, b), a.Ignore && b.Ignore);
 	}
+	public record struct TileDescriptorPart(SerializableTileDescriptor Source, string[] Parameters);
 	public record class RoomSocket(string Key, Direction Direction, bool Optional = false, OffsetType Offset = OffsetType.NormalOffset) {
 		public class RoomSocketConverter : JsonConverter {
 			public override bool CanConvert(Type objectType) {
@@ -427,10 +429,18 @@ namespace Origins.Core.Structures {
 			AddRoomsToExtend(newRoomOptions, lookup);
 			if (newRoomOptions.elements.Count <= 0) return this;
 			reselect:
+			Structure.SetProgressMessage($"{rooms[^1].Room.Identifier}\n{rooms.Length}: {socketTracker.sockets.Count}");
 			currentlyGenerating = this;
+			if (WorldGenPreviewer.CancelRequested) return this;
 			if (newRoomOptions.TryPop(out (RoomInstance room, int index) newRoom)) {
 				if (!TryAdd(newRoom.room, out StructureInstance newInstance)) goto reselect;
-				Structure.SetProgressMessage($"{newInstance.rooms.Length}: {newInstance.socketTracker.sockets.Count}");
+				for (int i = newInstance.socketTracker.sockets.Count - 1; i >= 0; i--) {
+					SocketTracker.TrackedSocket trackedSocket = newInstance.socketTracker.sockets[i];
+					if (trackedSocket.FromRoom != newRoom.room.Room) break;
+					if (trackedSocket.Socket.Optional) continue;
+					if (!CanFillSocket(trackedSocket, lookup)) goto reselect;
+				}
+				if (WorldGenPreviewer.CancelRequested) return this;
 				StructureInstance finalInstance = newInstance.Sprawl(lookup);
 				if (finalInstance == newInstance && !finalInstance.CanGenerate()) {
 					goto reselect;
@@ -438,6 +448,24 @@ namespace Origins.Core.Structures {
 				return finalInstance;
 			}
 			return this;
+		}
+		bool CanFillSocket(SocketTracker.TrackedSocket trackedSocket, Dictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
+			ARoom fromRoom = trackedSocket.FromRoom;
+			Point pos = new(trackedSocket.I, trackedSocket.J);
+			RoomSocket socket = trackedSocket.Socket;
+			socket.Direction.Nudge(ref pos.X, ref pos.Y, socket.Offset);
+			foreach ((ARoom room, char entrance) in lookup[socket.Key][socket.Direction.Index()]) {
+				float weight = room.GetWeight(new(this, pos, fromRoom, socket.Key));
+				if (weight <= 0) continue;
+				RoomInstance template = new(room, pos - room.GetOrigin(entrance));
+				foreach (Direction repeatDirection in room.GetRepetitionDirections(socket.Direction)) {
+					for (int j = room.RepetitionRange.Start.Value; j <= room.RepetitionRange.End.Value; j++) {
+						RoomInstance newInstance = template with { Repetitions = new(repeatDirection, j) };
+						if (CanAdd(newInstance)) return true;
+					}
+				}
+			}
+			return false;
 		}
 		public void AddRoomsToExtend(WeightedRandom<(RoomInstance room, int index)> newRoomOptions, Dictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
 			for (int i = 0; i < socketTracker.sockets.Count; i++) {
@@ -453,7 +481,7 @@ namespace Origins.Core.Structures {
 					RoomInstance template = new(room, pos - room.GetOrigin(entrance));
 					foreach (Direction repeatDirection in room.GetRepetitionDirections(direction)) {
 						for (int j = room.RepetitionRange.Start.Value; j <= room.RepetitionRange.End.Value; j++) {
-							RoomInstance newInstance = template with { Repetitions = new(direction, j) };
+							RoomInstance newInstance = template with { Repetitions = new(repeatDirection, j) };
 							if (CanAdd(newInstance)) {
 								newRoomOptions.Add((newInstance, i), weight);
 								fail = false;
@@ -468,7 +496,7 @@ namespace Origins.Core.Structures {
 			}
 		}
 		public bool CanGenerate() {
-			if (socketTracker.RequiredCount > 0) return false;
+			//if (socketTracker.RequiredCount > 0) return false;
 			if (!structure.IsValidLayout(this)) return false;
 			//if (!rooms.CanGenerate()) return false;
 			return true;
@@ -501,8 +529,8 @@ namespace Origins.Core.Structures {
 		public Rectangle GetBoundingBox() => new(
 			minX,
 			minY,
-			maxX - minX,
-			maxY - minY
+			maxX + 1 - minX,
+			maxY + 1 - minY
 		);
 		public void Generate(SocketTracker socketTracker) {
 			string[] map = Room.SplitMap;
