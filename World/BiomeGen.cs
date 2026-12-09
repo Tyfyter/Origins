@@ -1,5 +1,8 @@
+//#define DEBUGFACTORY
 using AltLibrary.Common.Systems;
 using ModLiquidLib.ModLoader;
+using Origins.Core.Structures;
+using Origins.CrossMod;
 using Origins.Items.Accessories;
 using Origins.Liquids;
 using Origins.LootConditions;
@@ -25,10 +28,32 @@ using static Terraria.ModLoader.ModContent;
 using static Terraria.WorldGen;
 
 namespace Origins {
+#if DEBUGFACTORY
+	struct Flag : IDebugFlag;
+#endif
 	public partial class OriginSystem : ModSystem {
 		public static List<Vector2> EvilSpikeAvoidancePoints = [];
 		public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
 			SucceedOncePerWorldGenRule.Reset();
+#if DEBUGFACTORY
+			for (int i = 1; i < tasks.Count; i++) tasks[i].Disable();
+			tasks.Add(new PassLegacy("Ashen Factory", delegate (GenerationProgress progress, GameConfiguration _) {
+				progress.Message = "Ashen Factory";
+				Structure.currentProgress = progress;
+				Main.spawnTileX = Main.maxTilesX / 2;
+				Main.spawnTileY = Main.maxTilesY / 2 - 1;
+				System.Diagnostics.Stopwatch stopwatch = System.Diagnostics.Stopwatch.StartNew();
+				DeserializedStructure deserializedStructure = DeserializedStructure.Load("Origins/World/Structures/AshenFactory");
+				stopwatch.Stop();
+				Mod.Logger.Info($"Loaded in {stopwatch.Elapsed}");
+				stopwatch.Restart();
+				deserializedStructure.Generate(Main.maxTilesX / 2, Main.maxTilesY / 2);
+				stopwatch.Stop();
+				Mod.Logger.Info($"Generated in {stopwatch.Elapsed}");
+				while (!WorldGenPreviewer.CancelRequested) ;
+			}));
+			return;
+#endif
 			const double max_defiled_spike_size = 6.0;
 			Defiled_Wastelands_Alt_Biome.defiledWastelandsWestEdge = new();
 			Defiled_Wastelands_Alt_Biome.defiledWastelandsEastEdge = new();

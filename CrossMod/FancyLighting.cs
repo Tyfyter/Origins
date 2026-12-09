@@ -12,11 +12,11 @@ public class FancyLighting : IModIntegration {
 	static IEnumerable<string> IModIntegration.RequiredMods => [
 		"FancyLighting"
 	];
-	public static Emisarry<bool> SmoothLightingEnabled { get; private set; } = Const(false);
-	public static Emisarry<bool> FancyLightingEngineEnabled { get; private set; } = Const(false);
-	public static Emisarry<SmoothLightingGlowRenderMode> GlowRenderMode { get; private set; } = Const(SmoothLightingGlowRenderMode.Disabled);
-	public static Emisarry<SmoothLightingLightMapOverride> SmoothLightingActiveLightMapOverride { get; private set; } = Const(SmoothLightingLightMapOverride.None);
-	public static Emisarry<AmbientOcclusionRenderState> AmbientOcclusionActiveRenderState { get; private set; } = Const(AmbientOcclusionRenderState.Inactive);
+	public static Emissary<bool> SmoothLightingEnabled { get; private set; } = Const(false);
+	public static Emissary<bool> FancyLightingEngineEnabled { get; private set; } = Const(false);
+	public static Emissary<SmoothLightingGlowRenderMode> GlowRenderMode { get; private set; } = Const(SmoothLightingGlowRenderMode.Disabled);
+	public static Emissary<SmoothLightingLightMapOverride> SmoothLightingActiveLightMapOverride { get; private set; } = Const(SmoothLightingLightMapOverride.None);
+	public static Emissary<AmbientOcclusionRenderState> AmbientOcclusionActiveRenderState { get; private set; } = Const(AmbientOcclusionRenderState.Inactive);
 	public static bool FancyLightingDrawingRealLight => SmoothLightingActiveLightMapOverride == SmoothLightingLightMapOverride.None;
 	public static bool EnhancedGlowMaskSupport => GlowRenderMode == SmoothLightingGlowRenderMode.Accurate;
 	public static bool DrawingAOMap => AmbientOcclusionActiveRenderState != AmbientOcclusionRenderState.Inactive;
@@ -70,11 +70,7 @@ public class FancyLighting : IModIntegration {
 		TileEntities = 3,
 	}
 	delegate void TileLightModifier(Tile tile, int x, int y, ref Vector3 color);
-	public abstract class Emisarry<T> {
-		public abstract T Value { get; }
-		public static implicit operator T(Emisarry<T> value) => value.Value;
-	}
-	class EnumEmissary<TEnum>(int[] array, int index) : Emisarry<TEnum> where TEnum : struct, Enum {
+	class EnumEmissary<TEnum>(int[] array, int index) : Emissary<TEnum> where TEnum : struct, Enum {
 		readonly int[] array = array;
 		readonly int index = array.IndexInRange(index) ? index : throw new IndexOutOfRangeException($"Index {index} was out of the range of array (length {array.Length})");
 		static readonly Func<int, TEnum> convert;
@@ -84,13 +80,13 @@ public class FancyLighting : IModIntegration {
 			convert = Expression.Lambda<Func<int, TEnum>>(Expression.Convert(input, typeof(TEnum)), input).Compile();
 		}
 	}
-	class BoolEmissary(int[] array, int index) : Emisarry<bool> {
+	class BoolEmissary(int[] array, int index) : Emissary<bool> {
 		readonly int[] array = array;
 		readonly int index = array.IndexInRange(index) ? index : throw new IndexOutOfRangeException($"Index {index} was out of the range of array (length {array.Length})");
 		public override bool Value => array[index] != 0;
 	}
-	class ConstEmissary<T>(T value) : Emisarry<T> {
+	class ConstEmissary<T>(T value) : Emissary<T> {
 		public override T Value => value;
 	}
-	static ConstEmissary<T> Const<T>(T value) => new(value);
+	static Emissary<T> Const<T>(T value) => Emissary<T>.Const(value);
 }

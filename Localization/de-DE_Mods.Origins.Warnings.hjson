@@ -9,6 +9,7 @@
 // MissingEvent: Could not find event {0} in type {1}
 // SpecialChest.PreventDestruction_PreventStackOverflow: Could not appply detour, malformed multitiles may cause a crash
 // MissingCrossModItem: Missing cross mod item {0}
+// ModIntegrationError: Error loading mod integration {0}: {1}
 
 DropRuleType: {
 	// Main: Main
