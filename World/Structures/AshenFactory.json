@@ -6285,6 +6285,35 @@
 				}
 			},
 			"Tags": []
+		},
+		"CED_Shaft_Top_1": {
+			"Map": [
+				"2(2222222222222(2",
+				"(((((((((((((((((",
+				"2(222222(222222(2",
+				"2(26*66656*6+62(2",
+				"2(y6****∇**6+62(2",
+				"2(y6+6664666+62(2",
+				"2(y+++++,+++++2(2",
+				"2(26+666,666+62(2",
+				"2(26+6666666+62(2",
+				"2(26+6666666+62(2",
+				"2(2666666666662(2",
+				"(((66666↓66666(((",
+				"2(266666r666662(2"
+			],
+			"Key": {
+				"↓": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"∇": "PlaceTile(Origins/Rusty_Piping)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)+PlaceWire(Origins/Brown_Wire_Mode)"
+			},
+			"SocketKey": {
+				"↓": {
+					"Key": "CED",
+					"Direction": "Down",
+					"Offset": -1
+				}
+			},
+			"Tags": []
 		}
 	},
 	"TileDescriptors": {
