@@ -4453,7 +4453,6 @@
 				"Ï": "PlaceSpecialChest(Origins/Large_Storage_Container,1)",
 				"S": "PlaceTile(Origins/Fortified_Steel_Block1)"
 			},
-			"StartPos": "S",
 			"SocketKey": {
 				"↓": {
 					"Key": "Entrance",
@@ -4468,6 +4467,7 @@
 					"Offset": -1
 				}
 			},
+			"StartPos": "S",
 			"Tags": []
 		},
 		"Cargo_Bay_1": {
@@ -6256,6 +6256,35 @@
 				}
 			},
 			"Tags": []
+		},
+		"CED_Shaft_Bottom_2": {
+			"Map": [
+				"2(2666666666662(2",
+				"(((66666↑66666(((",
+				"2(266666r666662(2",
+				"2(266666666666y(2",
+				"2(2666665666662(2",
+				"2(2**6664666662(2",
+				"2(26*66646666ª2(2",
+				"2(26*666466«]]2(2",
+				"2(26*666566]]62(2",
+				"2(26*6∇656]]]62(2",
+				"2(222222(222222(2",
+				"(((((((((((((((((",
+				"2(2222222222222(2"
+			],
+			"Key": {
+				"↑": "Empty+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
+				"∇": "PlaceChest(Origins/Small_Storage_Container,0,Ashen_GenericLore)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)"
+			},
+			"SocketKey": {
+				"↑": {
+					"Key": "CED",
+					"Direction": "Up",
+					"Offset": -1
+				}
+			},
+			"Tags": []
 		}
 	},
 	"TileDescriptors": {
@@ -6405,8 +6434,5 @@
 		"⊛": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"Ô": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Red_Wire_Mode)"
 	},
-	"BreakCondition": "MaxRoomCount(1000)",
-	"PreferEndRoomsThreshold": 150,
-	"PreferEndRoomsDivisor": 50,
-	"DefaultLootPool": "Origins/Ashen_Pot"
+	"BreakCondition": "MaxRoomCount(1000)"
 }
