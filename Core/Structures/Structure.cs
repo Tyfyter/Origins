@@ -31,6 +31,7 @@ namespace Origins.Core.Structures {
 			Mod = mod;
 			Load();
 			ValidateSocketsResolvable();
+			ValidateSocketsTerminable();
 		}
 		public void ValidateSocketsResolvable() {
 			KeyValuePair<string, List<(ARoom room, char entrance)>[]>[] lookup = rooms.GenerateConnectionLookup().ToArray();
@@ -50,6 +51,47 @@ namespace Origins.Core.Structures {
 				if (!OriginSystem.HasSetupAllContent) Origins.LogLoadingWarning(Language.GetText("{0}").WithFormatArgs(message));
 				Main.NewText(message, Color.OrangeRed);
 				exceptions.Add(new FormatException(message));
+			}
+		}
+		public void ValidateSocketsTerminable() {
+			HashSet<(string key, Direction direction)> terminable = [];
+			List<ARoom> remainingRooms = [..rooms];
+			for (int i = remainingRooms.Count - 1; i >= 0; i--) {
+				if (remainingRooms[i] is ARoom { SocketKey: { Count: 1 } sockets }) {
+					RoomSocket socket = sockets.Values.First();
+					terminable.Add((socket.Key, socket.Direction.Inverse()));
+					remainingRooms.RemoveAt(i);
+				} else if (remainingRooms[i] is ARoom { SocketKey.Count: 0 }) {
+					remainingRooms.RemoveAt(i);
+				}
+			}
+			bool anyChange;
+			do {
+				anyChange = false;
+				for (int i = remainingRooms.Count - 1; i >= 0; i--) {
+					if (remainingRooms[i].SocketKey.Values.Any(socket => terminable.Contains((socket.Key, socket.Direction)))) {
+						foreach (RoomSocket socket in remainingRooms[i].SocketKey.Values) {
+							terminable.Add((socket.Key, socket.Direction.Inverse()));
+						}
+						remainingRooms.RemoveAt(i);
+						anyChange = true;
+					}
+				}
+			} while (anyChange);
+			if (remainingRooms.Count > 0) {
+				HashSet<(string key, Direction direction)> interminable = [];
+				for (int i = 0; i < remainingRooms.Count; i++) {
+					foreach (RoomSocket socket in remainingRooms[i].SocketKey.Values) {
+						(string key, Direction direction) soc = (socket.Key, socket.Direction);
+						if (!terminable.Contains(soc)) interminable.Add(soc);
+					}
+				}
+				if (interminable.Count > 0) {
+					string message = $"{Name} has interminable sockets: [{string.Join(", ", interminable.Select(soc => $"{soc.key}_{soc.direction}"))}]";
+					if (!OriginSystem.HasSetupAllContent) Origins.LogLoadingWarning(Language.GetText("{0}").WithFormatArgs(message));
+					Main.NewText(message, Color.OrangeRed);
+					exceptions.Add(new FormatException(message));
+				}
 			}
 		}
 		public virtual bool IsValidLayout(StructureInstance instance) => true;
@@ -158,21 +200,22 @@ namespace Origins.Core.Structures {
 		public static bool IsInverse(this Direction direction, Direction other) {
 			switch (direction) {
 				case Direction.Right:
-				return other == Direction.Left;
-
 				case Direction.Left:
-				return other == Direction.Right;
-
 				case Direction.Up:
-				return other == Direction.Down;
-
 				case Direction.Down:
-				return other == Direction.Up;
+				return other == direction.Inverse();
 
 				default:
 				return false;
 			}
 		}
+		public static Direction Inverse(this Direction direction) => direction switch {
+			Direction.Right => Direction.Left,
+			Direction.Left => Direction.Right,
+			Direction.Up => Direction.Down,
+			Direction.Down => Direction.Up,
+			_ => (Direction)((int)direction + 5) | (Direction)0b1000
+		};
 		public static void Nudge(this Direction direction, ref int x, ref int y, OffsetType offset = OffsetType.NormalOffset) {
 			int mult = 1 + (sbyte)offset;
 			switch (direction) {
@@ -238,7 +281,7 @@ namespace Origins.Core.Structures {
 		}
 	}
 	[JsonConverter(typeof(StringEnumConverter))]
-	public enum Direction {
+	public enum Direction : byte {
 		Right = 1,
 		Left = 2,
 		Up = 3,
