@@ -6434,5 +6434,8 @@
 		"⊛": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"Ô": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Red_Wire_Mode)"
 	},
-	"BreakCondition": "MaxRoomCount(1000)"
+	"BreakCondition": "MaxRoomCount(1000)",
+	"PreferEndRoomsThreshold": 150,
+	"PreferEndRoomsDivisor": 50,
+	"DefaultLootPool": "Origins/Ashen_Pot"
 }
