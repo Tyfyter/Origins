@@ -314,6 +314,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 			Rooms = [],
 			BreakCondition = breakCondition?.ToString(),
 			ValidLayoutCheck = isValidLayout?.ToString(),
+			DefaultLootPool = DefaultLootPool
 		};
 		{
 			CompressorMap<char, string> sharedKeys = new();
