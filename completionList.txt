@@ -212,7 +212,7 @@ OTHER:
 (#2) Quirky World Evil Spread mechanics !!!
 (X) Non-Ashen World Progression
 (X) NPC Portraits
-(#, $2, ^2) Sprockey Power Wiring Assistant !!!
+(^) Sprockey Power Wiring Assistant
 (^) Summoner Plus Modifiers
 ---
 
