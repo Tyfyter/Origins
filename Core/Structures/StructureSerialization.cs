@@ -219,7 +219,8 @@ public abstract class SerializableDescriptor<TSelf, T> : ModType where TSelf : S
 public class DeserializedRoom : ARoom {
 	public readonly PostGenerateDescriptor postGenerate;
 	public readonly WeightDescriptor weight;
-	public DeserializedRoom(Mod mod, RoomDescriptor descriptor) {
+	readonly Accumulator<WeightParameters, float> structureWeightModifiers;
+	public DeserializedRoom(Mod mod, RoomDescriptor descriptor, DeserializedStructure structure) {
 		Identifier = descriptor.Identifier;
 		Map = string.Join('\n', descriptor.Map);
 		Key = descriptor.Key.Select<KeyValuePair<char, string>, KeyValuePair<char, TileDescriptor>>(v => new(v.Key, TileDescriptor.Deserialize(mod, v.Value))).ToDictionary();
@@ -241,6 +242,7 @@ public class DeserializedRoom : ARoom {
 		postGenerate = PostGenerateDescriptor.Create(mod, descriptor.PostGenerate);
 		weight = WeightDescriptor.Create(mod, descriptor.Weight);
 		Tags = (descriptor.Tags ?? []).ToHashSet();
+		structureWeightModifiers = structure?.ModifyWeight(this);
 	}
 	public override RoomDescriptor Serialize(StructorDescriptor forStructure) => new() {
 		Map = SplitMap,
@@ -257,7 +259,7 @@ public class DeserializedRoom : ARoom {
 		Tags = (Tags ?? []).ToArray(),
 	};
 	public override void PostGenerate(PostGenerateParameters parameters) => postGenerate?.Invoke(parameters);
-	public override float GetWeight(WeightParameters parameters) => weight.Accumulate(parameters, 1);
+	public override float GetWeight(WeightParameters parameters) => structureWeightModifiers.Accumulate(parameters, weight.Accumulate(parameters, 1));
 	public override string ExportPostGenerate() => postGenerate?.ToString();
 	public override string ExportWeight() => weight?.ToString();
 }
@@ -275,12 +277,19 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 	};
 	BreakDescriptor breakCondition;
 	CheckDescriptor isValidLayout;
+	Accumulator<WeightParameters, float> endCapWeightModifiers;
+	Accumulator<WeightParameters, float> hallwayWeightModifiers;
 	public override void Load() {
 		StructorDescriptor descriptor = new();
 		if (!string.IsNullOrWhiteSpace(data)) JsonConvert.PopulateObject(data, descriptor, DeserializedStructure.SerializerSettings);
 		if (descriptor.BreakCondition is not null) breakCondition = BreakDescriptor.Create(Mod, descriptor.BreakCondition);
 		if (descriptor.ValidLayoutCheck is not null) isValidLayout = CheckDescriptor.Create(Mod, descriptor.ValidLayoutCheck);
 		if (!string.IsNullOrWhiteSpace(descriptor.DefaultLootPool)) defaultLootPool = descriptor.DefaultLootPool;
+		if (descriptor.PreferEndRoomsDivisor != 0) {
+			endCapWeightModifiers += IncreaseOverRoomCountThreshold.Create(descriptor.PreferEndRoomsThreshold, 2f / descriptor.PreferEndRoomsDivisor);
+			hallwayWeightModifiers += IncreaseOverRoomCountThreshold.Create(descriptor.PreferEndRoomsThreshold, 1f / descriptor.PreferEndRoomsDivisor);
+		}
+
 		descriptor.TileDescriptors ??= [];
 		globalTileDescriptors = descriptor.TileDescriptors;
 		descriptor.Rooms ??= [];
@@ -296,7 +305,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 			rooms[i++] = room;
 		}
 		for (i = 0; i < rooms.Length; i++) {
-			AddRoom(new DeserializedRoom(Mod, rooms[i]));
+			AddRoom(new DeserializedRoom(Mod, rooms[i], this));
 		}
 		breakCondition ??= BreakDescriptor.Create(Mod, $"{nameof(MaxRoomCount)}({1000})");
 	}
@@ -326,6 +335,12 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		}
 		return RoomExtensions.SerializeObject(descriptor);
 	}
+	public Accumulator<WeightParameters, float> ModifyWeight(ARoom room) {
+		Accumulator<WeightParameters, float> weight = null;
+		if (room.SocketKey.Count <= 1) weight += endCapWeightModifiers;
+		else if (room.SocketKey.Count == 2) weight += hallwayWeightModifiers;
+		return weight;
+	}
 	public static Task<DeserializedStructure> AsyncLoad(string fileName) => Task.Run(() => Load(fileName));
 	public static DeserializedStructure Load(string fileName) {
 		if (!fileName.EndsWith(".json")) fileName += ".json";
@@ -344,6 +359,8 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		public string BreakCondition;
 		public string ValidLayoutCheck;
 		public string DefaultLootPool;
+		public int PreferEndRoomsThreshold;
+		public int PreferEndRoomsDivisor;
 	}
 	public class RoomDescriptor {
 		public string Identifier;
@@ -358,17 +375,6 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		public string PostGenerate;
 		public string Weight;
 		public string[] Tags;
-		public ARoom CreateRoom(Mod mod) {
-			if (!string.IsNullOrWhiteSpace(Special)) {
-				string[] parts = Special.Split('/');
-				string modName = parts[0];
-				if (parts.Length < 2) modName = mod.Name;
-				string name = parts[^1];
-				if (!ModContent.TryFind($"{modName}/{name}", out ARoom room)) room = ModContent.Find<ARoom>($"Origins/{name}");
-				return room;
-			}
-			return new DeserializedRoom(mod, this);
-		}
 		public class RangeConverter : JsonConverter {
 			public override bool CanConvert(Type objectType) {
 				ArgumentNullException.ThrowIfNull(objectType, nameof(objectType));

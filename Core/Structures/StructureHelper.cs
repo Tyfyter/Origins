@@ -586,7 +586,7 @@ public class Structure_Helper_UI : UIState {
 							return;
 						}
 						descriptor.Identifier = roomName;
-						structure.AddOrReplaceRoom(new DeserializedRoom(structure.Mod, descriptor));
+						structure.AddOrReplaceRoom(new DeserializedRoom(structure.Mod, descriptor, structure as DeserializedStructure));
 						OnRoomsChanged(true);
 					});
 				});

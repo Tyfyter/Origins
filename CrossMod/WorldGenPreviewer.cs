@@ -58,7 +58,7 @@ class WorldGenPreviewer : IModIntegration {
 			Main.spriteBatch.Draw(
 				TextureAssets.MagicPixel.Value,
 				new Rectangle(x, y, width, height),
-				orange
+				i == rooms.Length - 1 ? new(153, 69, 0, 153) : orange
 			);
 		}
 		for (int i = 0; i < socketTracker.sockets.Count; i++) {
