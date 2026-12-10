@@ -11,6 +11,9 @@ using Terraria.ModLoader;
 namespace Origins.CrossMod;
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0044:Add readonly modifier", Justification = "<Pending>")]
 class WorldGenPreviewer : IModIntegration {
+	struct AddWarning : IBroken {
+		static string IBroken.BrokenReason => "Add config option with photosensitivity warning";
+	}
 	public static IEnumerable<string> RequiredMods => ["WorldGenPreviewer"];
 	static Mod Instance;
 	public static Emissary<bool> CancelRequested { get; private set; } = Const(false);
