@@ -74,6 +74,9 @@ public abstract class SprockeyEntry : JournalEntry {
 						if (config.RemoveLast) {
 							config.RemoveLast = false;
 							state.toastHandler.RemoveLast();
+						} else if (config.ReplaceLast is not null) {
+							((ToastHandler.ToastElement)state.toastHandler.Children.Last()).SetText(config.ReplaceLast);
+							config.ReplaceLast = null;
 						}
 						lines.Dequeue();
 						if (result.HasDelay) cooldown += config.Rate;
@@ -190,6 +193,7 @@ public abstract class SprockeyEntry : JournalEntry {
 		public record struct SprockeyConfiguration(
 			int Rate = 60,
 			bool RemoveLast = false,
+			string ReplaceLast = null,
 			int SingleDelay = 0,
 			int AnimationStart = 0,
 			int AnimationFrames = 2,
@@ -206,6 +210,7 @@ public abstract class SprockeyEntry : JournalEntry {
 			readonly static SnippetOption[] options = [
 				SnippetOption.CreateFlagOption("reset", () => config = Default),
 				SnippetOption.CreateFlagOption("removeLast", () => config.RemoveLast = true),
+				SnippetOption.CreateStringOption("replaceLast", value => config.ReplaceLast = value),
 				SnippetOption.CreateIntOption("doDelay", value => config.SingleDelay = value),
 				SnippetOption.CreateIntOption("rate", value => config.Rate = value),
 				SnippetOption.CreateIntOption("keepLines", value => config.KeepLines = value),
