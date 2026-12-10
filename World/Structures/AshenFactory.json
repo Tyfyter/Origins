@@ -6464,6 +6464,6 @@
 		"Ô": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Red_Wire_Mode)"
 	},
 	"ValidLayoutCheck": "MinRoomCount(50)",
-	"BreakCondition": "MaxRoomCount(1000)",
+	"BreakCondition": "MaxRoomCount(100)",
 	"DefaultLootPool": "Origins/Ashen_Pot"
 }

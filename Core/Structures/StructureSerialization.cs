@@ -2,8 +2,10 @@
 using Newtonsoft.Json;
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Numerics;
@@ -224,8 +226,8 @@ public class DeserializedRoom : ARoom {
 	public DeserializedRoom(Mod mod, RoomDescriptor descriptor, DeserializedStructure structure) {
 		Identifier = descriptor.Identifier;
 		Map = string.Join('\n', descriptor.Map);
-		Key = descriptor.Key.Select<KeyValuePair<char, string>, KeyValuePair<char, TileDescriptor>>(v => new(v.Key, TileDescriptor.Deserialize(mod, v.Value))).ToDictionary();
-		SocketKey = descriptor.SocketKey ?? [];
+		Key = descriptor.Key.Select<KeyValuePair<char, string>, KeyValuePair<char, TileDescriptor>>(v => new(v.Key, TileDescriptor.Deserialize(mod, v.Value))).ToFrozenDictionary(new CharEqualityComparer());
+		SocketKey = descriptor.SocketKey?.ToFrozenDictionary(new CharEqualityComparer()) ?? FrozenDictionary<char, RoomSocket>.Empty;
 		foreach ((char k, RoomSocket s) in SocketKey) {
 			if (!Map.Contains(k)) mod.Logger.Warn($"Missing socket {k} ({s})");
 		}
@@ -252,7 +254,7 @@ public class DeserializedRoom : ARoom {
 			if (forStructure?.TileDescriptors is null) return true;
 			return !forStructure.TileDescriptors.TryGetValue(element.Key, out string global) || global != pattern.Value;
 		})).IfNotEmpty(),
-		SocketKey = SocketKey,
+		SocketKey = SocketKey.ToDictionary(),
 		RepetitionRange = RepetitionRange,
 		StartPos = StartPos,
 		PostGenerate = ExportPostGenerate(),
@@ -263,6 +265,12 @@ public class DeserializedRoom : ARoom {
 	public override float GetWeight(WeightParameters parameters) => structureWeightModifiers.Accumulate(parameters, weight.Accumulate(parameters, 1));
 	public override string ExportPostGenerate() => postGenerate?.ToString();
 	public override string ExportWeight() => weight?.ToString();
+	internal class CharEqualityComparer : EqualityComparer<char> {
+		public override bool Equals(char x, char y) => x == y;
+		public override int GetHashCode([DisallowNull] char obj) => obj.GetHashCode();
+		public override bool Equals(object obj) => obj is CharEqualityComparer;
+		public override int GetHashCode() => GetType().Name.GetHashCode();
+	}
 }
 [Autoload(false)]
 public class DeserializedStructure(Mod mod, string fileName, string data) : Structure(mod) {

@@ -14,6 +14,7 @@ using ReLogic.Graphics;
 using ReLogic.OS;
 using System;
 using System.Collections;
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -48,7 +49,7 @@ public class Structure_Helper_UI : UIState {
 	ViewState CurrentView => viewStack.TryPeek(out ViewState result) ? result : null;
 	internal UIList CurrentRoomList => CurrentView?.roomList ?? roomList;
 
-	Dictionary<string, List<(ARoom room, char entrance)>[]> connectionLookup;
+	FrozenDictionary<string, List<(ARoom room, char entrance)>[]> connectionLookup;
 	public override bool ContainsPoint(Vector2 point) {
 		return CurrentView?.room is null && base.ContainsPoint(point);
 	}

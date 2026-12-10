@@ -4,16 +4,16 @@ using Origins.CrossMod;
 using PegasusLib.Reflection;
 using System;
 using System.Collections;
+using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 using Terraria.WorldBuilding;
-using static Origins.Core.MultiTypeMultiTile;
-using static Origins.Core.Structures.DescriptorParameter;
 using static Origins.Core.Structures.DeserializedStructure;
 using static Origins.Core.Structures.RoomSocket;
 
@@ -29,11 +29,13 @@ namespace Origins.Core.Structures {
 		protected readonly List<ARoom> rooms = [];
 		public IReadOnlyList<ARoom> Rooms => rooms;
 		readonly List<Exception> exceptions = [];
+		internal int highestSocketCount;
 		public Structure(Mod mod) {
 			Mod = mod;
 			Load();
 			ValidateSocketsResolvable();
 			ValidateSocketsTerminable();
+			for (int i = 0; i < rooms.Count; i++) Max(ref highestSocketCount, rooms[i].SocketKey.Count);
 		}
 		public void ValidateSocketsResolvable() {
 			KeyValuePair<string, List<(ARoom room, char entrance)>[]>[] lookup = rooms.GenerateConnectionLookup().ToArray();
@@ -102,7 +104,7 @@ namespace Origins.Core.Structures {
 			if (exceptions.Count > 0) throw new AggregateException(exceptions);
 			PlaceChest.currentDefaultLootPool = null;
 			using ScopedOverride<string> _ = new(ref PlaceChest.currentDefaultLootPool, DefaultLootPool);
-			Dictionary<string, List<(ARoom room, char entrance)>[]> lookup = rooms.GenerateConnectionLookup();
+			FrozenDictionary<string, List<(ARoom room, char entrance)>[]> lookup = rooms.GenerateConnectionLookup();
 			WeightedRandom<ARoom> start = new(WorldGen.genRand);
 			for (int k = 0; k < rooms.Count; k++) {
 				if (rooms[k].StartPos != char.MinValue) start.Add(rooms[k]);
@@ -110,7 +112,7 @@ namespace Origins.Core.Structures {
 			StructureInstance instance;
 			while (start.TryPop(out ARoom startRoom)) {
 				bool canGenerate = false;
-				int tries = 1000;
+				int tries = 10;
 				do {
 					instance = new(this);
 					if (!instance.TryAdd(new(startRoom, new Point(i, j) - startRoom.GetOrigin(startRoom.StartPos)), out instance)) break;
@@ -153,14 +155,30 @@ namespace Origins.Core.Structures {
 			protected set {
 				field = value;
 				SplitMap = null;
+				Width = -1;
+				Height = -1;
 			}
 		}
 		public string[] SplitMap {
 			get => field ??= Map.Split('\n', StringSplitOptions.RemoveEmptyEntries);
 			private set;
 		}
-		public Dictionary<char, TileDescriptor> Key { get; protected set; }
-		public Dictionary<char, RoomSocket> SocketKey { get; protected set; }
+		public int Width {
+			get {
+				if (field == -1) field = SplitMap[0].Length;
+				return field;
+			}
+			private set;
+		} = -1;
+		public int Height {
+			get {
+				if (field == -1) field = SplitMap.Length;
+				return field;
+			}
+			private set;
+		} = -1;
+		public FrozenDictionary<char, TileDescriptor> Key { get; protected set; }
+		public FrozenDictionary<char, RoomSocket> SocketKey { get; protected set; }
 		public Range RepetitionRange { get; protected set; }
 		public char StartPos { get; protected set; }
 		public HashSet<string> Tags { get; protected set; }
@@ -185,7 +203,7 @@ namespace Origins.Core.Structures {
 				if (layers[i].Length != layers[0].Length) throw new Exception($"Invalid layout map {map}, all layers must have the same length");
 			}
 			char[] impossibleSockets = room.SocketKey.Keys.Where(k => !map.Contains(k)).ToArray();
-			for (int i = 0; i < impossibleSockets.Length; i++) room.SocketKey.Remove(impossibleSockets[i]);
+			if (impossibleSockets.Length > 0) throw new Exception($"Invalid layout map {map}, missing defined socket(s) '{string.Join(", ", impossibleSockets)}'");// room.SocketKey.Remove(impossibleSockets[i]);
 			HashSet<char> usedConnections = [];
 			for (int i = 0; i < map.Length; i++) {
 				if (room.SocketKey.ContainsKey(map[i]) && !usedConnections.Add(map[i])) throw new Exception($"Invalid layout map {map}, duplicate connection '{map[i]}'");
@@ -242,7 +260,7 @@ namespace Origins.Core.Structures {
 			return true;
 		}
 		public static int Index(this Direction direction) => (int)direction - 1;
-		public static Dictionary<string, List<(ARoom room, char entrance)>[]> GenerateConnectionLookup(this IReadOnlyList<ARoom> rooms) {
+		public static FrozenDictionary<string, List<(ARoom room, char entrance)>[]> GenerateConnectionLookup(this IReadOnlyList<ARoom> rooms) {
 			Dictionary<string, List<(ARoom room, char entrance)>[]> lookup = [];
 			for (int i = 0; i < rooms.Count; i++) {
 				ARoom room = rooms[i];
@@ -271,7 +289,7 @@ namespace Origins.Core.Structures {
 					}
 				}
 			}
-			return lookup;
+			return lookup.ToFrozenDictionary();
 		}
 		public static TOut Accumulate<TIn, TOut>(this Accumulator<TIn, TOut> accumulator, TIn input, TOut startValue = default) {
 			accumulator?.Invoke(input, ref startValue);
@@ -392,7 +410,7 @@ namespace Origins.Core.Structures {
 		public readonly RoomInstance[] rooms;
 		readonly StructureOverlapTracker overlapTracker;
 		internal readonly SocketTracker socketTracker;
-		readonly Structure structure;
+		internal readonly Structure structure;
 		public StructureInstance(Structure structure) : this(structure, []) { }
 		StructureInstance(Structure structure, RoomInstance[] rooms, StructureOverlapTracker overlapTracker = null, SocketTracker requiredConnectionTracker = null) {
 			this.structure = structure;
@@ -422,7 +440,7 @@ namespace Origins.Core.Structures {
 			overlapTracker.RemoveAtOrOver(rooms.Length);
 			return false;
 		}
-		public StructureInstance Sprawl(Dictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
+		public StructureInstance Sprawl(FrozenDictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
 			if (structure.Break(this) || WorldGenPreviewer.CancelRequested) return this;
 			WeightedRandom<(RoomInstance room, int index)> newRoomOptions = new(WorldGen.genRand);
 			newRoomOptions.Clear();
@@ -449,7 +467,7 @@ namespace Origins.Core.Structures {
 			}
 			return this;
 		}
-		bool CanFillSocket(SocketTracker.TrackedSocket trackedSocket, Dictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
+		bool CanFillSocket(SocketTracker.TrackedSocket trackedSocket, FrozenDictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
 			ARoom fromRoom = trackedSocket.FromRoom;
 			Point pos = new(trackedSocket.I, trackedSocket.J);
 			RoomSocket socket = trackedSocket.Socket;
@@ -467,7 +485,7 @@ namespace Origins.Core.Structures {
 			}
 			return false;
 		}
-		public void AddRoomsToExtend(WeightedRandom<(RoomInstance room, int index)> newRoomOptions, Dictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
+		public void AddRoomsToExtend(WeightedRandom<(RoomInstance room, int index)> newRoomOptions, FrozenDictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
 			for (int i = 0; i < socketTracker.sockets.Count; i++) {
 				(RoomSocket socket, ARoom fromRoom, int x, int y) = socketTracker.sockets[i];
 
@@ -496,7 +514,7 @@ namespace Origins.Core.Structures {
 			}
 		}
 		public bool CanGenerate() {
-			//if (socketTracker.RequiredCount > 0) return false;
+			if (socketTracker.RequiredCount > 0) return false;
 			if (!structure.IsValidLayout(this)) return false;
 			//if (!rooms.CanGenerate()) return false;
 			return true;
@@ -592,17 +610,29 @@ namespace Origins.Core.Structures {
 			} while (reps.Repeat(ref i, ref j, map[0].Length, map.Length));
 			return true;
 		}
+		static readonly FastFieldInfo<StructureMap, List<Rectangle>> _protectedStructures = "_protectedStructures";
+		static readonly List<Rectangle> protectedStructuresToCheck = [];
 		public bool CheckPosition(Mod mod, RoomInstance[] rooms, StructureOverlapTracker overlapTracker, SocketTracker socketTracker, bool addOverlap = true) {
 			string[] map = Room.SplitMap;
 			Position.Deconstruct(out int i, out int j);
 			RepetitionData reps = Repetitions;
 			Rectangle tileRect = new(0, 0, 1, 1);
+			Rectangle structureRect = new(0, 0, Room.Width, Room.Height);
 			ResetRange();
 			do {
 				for (int k = 0; k < rooms.Length; k++) {
 					if (rooms[k].Room == Room) {
 						if (rooms[k].Position == new Point(i, j)) return false;
 						if (rooms[k].Position == Position - (new Point(i, j) - Position)) return false;
+					}
+				}
+				protectedStructuresToCheck.Clear();
+				if (GenVars.structures is not null) {
+					structureRect.X = i;
+					structureRect.Y = j;
+					Span<Rectangle> _protectedStructures = CollectionsMarshal.AsSpan(RoomInstance._protectedStructures.GetValue(GenVars.structures));
+					for (int k = 0; k < _protectedStructures.Length; k++) {
+						if (structureRect.Intersects(_protectedStructures[k])) protectedStructuresToCheck.Add(_protectedStructures[k]);
 					}
 				}
 				for (int y = 0; y < map.Length; y++) {
@@ -613,11 +643,9 @@ namespace Origins.Core.Structures {
 						AddChangeToRange(i + x, j + y);
 						//else if (socketTracker.IsImportant(i + x, j + y)) return false;
 						Tile existing = Main.tile[i + x, j + y];
-						if (existing.HasTile && !TileID.Sets.CanBeClearedDuringGeneration[existing.TileType]) return false;
-						if (GenVars.structures is not null) {
-							tileRect.X = i + x;
-							tileRect.Y = j + y;
-							if (!GenVars.structures.CanPlace(tileRect)) return false;
+						if (existing.HasTile && !TileID.Sets.CanBeClearedDuringGeneration[existing.TileType] && !TileID.Sets.GeneralPlacementTiles[existing.TileType]) return false;
+						for (int k = 0; k < protectedStructuresToCheck.Count; k++) {
+							if (!protectedStructuresToCheck[k].Contains(i + x, j + y)) return false;
 						}
 						if (!overlapTracker.TryAdd(mod, rooms, i + x, j + y, this, addOverlap)) return false;
 					}
@@ -625,18 +653,18 @@ namespace Origins.Core.Structures {
 			} while (reps.Repeat(ref i, ref j, map[0].Length, map.Length));
 			return true;
 		}
-		public char? GetTile(int x, int y) {
+		public NullableChar GetTile(int x, int y) {
 			string[] map = Room.SplitMap;
 			Position.Deconstruct(out int i, out int j);
 			RepetitionData reps = Repetitions;
 			do {
 				if (x >= i && y >= j && x < i + map[0].Length && y < j + map.Length) {
 					char currentTile = map[y - j][x - i];
-					if (Room.Key[currentTile].Ignore) return null;
+					if (Room.Key[currentTile].Ignore) return '\0';
 					return currentTile;
 				}
 			} while (reps.Repeat(ref i, ref j, map[0].Length, map.Length));
-			return null;
+			return '\0';
 		}
 	}
 	public record struct RepetitionData(Direction Direction, int Count) {
@@ -711,7 +739,7 @@ namespace Origins.Core.Structures {
 			Array.Clear(values);
 		}
 		public bool TryAdd(Mod mod, RoomInstance[] rooms, int i, int j, RoomInstance newRoom, bool addOverlap = true) {
-			if (newRoom.GetTile(i, j) is not char newTile) return true;
+			if (!newRoom.GetTile(i, j).IsChar(out char newTile)) return true;
 			int depth = rooms.Length;
 			if (values[i, j] is null) {
 				if (addOverlap) values[i, j] = [depth];
@@ -720,13 +748,13 @@ namespace Origins.Core.Structures {
 			List<int> depths = values[i, j];
 			if (depths.Count > 0) {
 				TileDescriptor newDescriptor = newRoom.Room.Key[newTile];
-				List<char> chars = [];
+				//List<char> chars = [];
 				for (int k = 0; k < depths.Count; k++) {
 					if (depths[k] >= rooms.Length) {
 						depths.RemoveRange(k, depths.Count - k);
 						break;
 					}
-					if (rooms[depths[k]].GetTile(i, j) is char c) {
+					if (rooms[depths[k]].GetTile(i, j).IsChar(out char c)) {
 						if (!newDescriptor.CanOverlap(mod, rooms[depths[k]].Room.Key[c])) return false;
 					}
 				}
@@ -754,5 +782,14 @@ namespace Origins.Core.Structures {
 		class SkipWallFraming : GlobalWall {
 			public override bool WallFrame(int i, int j, int type, bool randomizeFrame, ref int style, ref int frameNumber) => !doSkip;
 		}
+	}
+	public readonly struct NullableChar(char value) {
+		readonly char value = value;
+		public bool IsChar(out char value) {
+			value = this.value;
+			return this.value != '\0';
+		}
+		public static implicit operator NullableChar(char value) => new(value);
+		public static implicit operator char(NullableChar value) => value.value;
 	}
 }
