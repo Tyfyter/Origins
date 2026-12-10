@@ -607,6 +607,7 @@ namespace Origins.Core {
 		}
 		sealed class PreventDestruction : GlobalTile {
 			readonly RecursionCheckedSet<Point16> recursionBlocker = new();
+			static readonly RecursionCheckedSet<Point16> checkRecursionBlocker = new();
 			public override void Load() {
 				try {
 					MonoModHooks.Add(typeof(TileLoader).GetMethod(nameof(TileLoader.CheckModTile)), On_TileLoader_CheckModTile);
@@ -620,6 +621,8 @@ namespace Origins.Core {
 				int x = i, y = j;
 				if (TileObjectData.GetTileData(tile) is TileObjectData objectData) TileUtils.GetMultiTileTopLeft(i, j, objectData, out x, out y);
 				if (TileLoader.GetTile(tile.TileType) is ICustomTELocation customTELocation) customTELocation.ModifyTELocation(ref x, ref y, i, j);
+				using IDisposable recursionBlock = checkRecursionBlocker.TryAdd(new(x, y));
+				if (recursionBlock is null) return;
 				using ScopedOverride<bool> _ = skipFrame.ScopedOverride(TryGetChest(x, y) is not null);
 				orig(i, j, type);
 			}

@@ -1,5 +1,6 @@
 //#define DEBUGFACTORY
 using AltLibrary.Common.Systems;
+using Microsoft.Xna.Framework.Input;
 using ModLiquidLib.ModLoader;
 using Origins.Core.Structures;
 using Origins.CrossMod;
@@ -50,7 +51,7 @@ namespace Origins {
 				deserializedStructure.Generate(Main.maxTilesX / 2, Main.maxTilesY / 2);
 				stopwatch.Stop();
 				Mod.Logger.Info($"Generated in {stopwatch.Elapsed}");
-				//while (!WorldGenPreviewer.CancelRequested) ;
+				while (!WorldGenPreviewer.CancelRequested && Keyboard.GetState().IsKeyUp(Keys.G)) ;
 			}));
 			return;
 #endif
