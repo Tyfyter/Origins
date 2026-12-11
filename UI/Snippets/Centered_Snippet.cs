@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.UI.Chat;
@@ -11,18 +12,21 @@ namespace Origins.UI.Snippets {
 				Text = text;
 				Color = color;
 			}
-			public bool UniqueDraw(bool justCheckingString, out Vector2 size, SpriteBatch spriteBatch, float maxWidth, Vector2 position = default, Color color = default, float scale = 1) {
-				Vector2 textSize = ChatManager.GetStringSize(FontAssets.MouseText.Value, Text, new(scale), -1);
+			public static bool UniqueDraw(bool justCheckingString, string text, DynamicSpriteFont font, out Vector2 size, SpriteBatch spriteBatch, float maxWidth, Vector2 position = default, Color color = default, float scale = 1, Vector2 origin = default) {
+				return UniqueDraw(justCheckingString, text, font, out size, spriteBatch, maxWidth, new Vector2(scale), position, color, origin);
+			}
+			public static bool UniqueDraw(bool justCheckingString, string text, DynamicSpriteFont font, out Vector2 size, SpriteBatch spriteBatch, float maxWidth, Vector2 scale, Vector2 position = default, Color color = default, Vector2 origin = default) {
+				Vector2 textSize = ChatManager.GetStringSize(font, text, scale, -1);
 				size = textSize with {
 					X = maxWidth
 				};
 				if (maxWidth < 0) return false;
 				if (justCheckingString || spriteBatch is null) return true;
-				ChatManager.DrawColorCodedString(spriteBatch, FontAssets.MouseText.Value, Text, BasePosition + Vector2.UnitX * maxWidth * 0.5f * scale, color, 0, origin + Vector2.UnitX * textSize.X * 0.5f * scale, new(scale));
+				ChatManager.DrawColorCodedString(spriteBatch, font, text, position + Vector2.UnitX * maxWidth * 0.5f * scale, color, 0, origin + Vector2.UnitX * textSize.X * 0.5f * scale, scale);
 				return true;
 			}
 			public override bool UniqueDraw(bool justCheckingString, out Vector2 size, SpriteBatch spriteBatch, Vector2 position = default, Color color = default, float scale = 1) {
-				return UniqueDraw(justCheckingString, out size, spriteBatch, MaxWidth, position, color, scale);
+				return UniqueDraw(justCheckingString, Text, FontAssets.MouseText.Value, out size, spriteBatch, MaxWidth, BasePosition, color, scale, Origin);
 			}
 		}
 		public TextSnippet Parse(string text, Color baseColor = default, string options = null) {

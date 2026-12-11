@@ -3903,6 +3903,12 @@ AdvancedTextSnippet: {
 		Option_c: Color
 		Option_line: Line Number
 	}
+
+	Buy_Item_Button_Handler: {
+		Option_Currency: Currency Amount and Type
+		Option_ToBuy: Item to buy and amount
+		Option_Center: Should be Centered
+	}
 }
 
 World_Sizes: {
