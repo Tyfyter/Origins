@@ -29,3 +29,12 @@ public class IncreaseOverRoomCountThreshold : WeightDescriptor.Kind {
 	public static Accumulator<WeightParameters, float> Create(int threshold, float multiplier) => (WeightParameters instance, ref float output) =>
 	output *= 1 + int.Max(instance.Structure.rooms.Length - threshold, 0) * multiplier;
 }
+public class OverRoomCount : WeightDescriptor.Kind {
+	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
+		Param<IntParameter>("Threshold"),
+		Param<FloatParameter>("Multiplier"),
+	];
+	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(int.Parse(parameters[0]), float.Parse(parameters[1]));
+	public static Accumulator<WeightParameters, float> Create(int threshold, float multiplier) => (WeightParameters instance, ref float output) =>
+	output *= instance.Structure.rooms.Length > threshold ? multiplier : 1;
+}

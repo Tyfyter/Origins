@@ -6465,5 +6465,11 @@
 	},
 	"ValidLayoutCheck": "MinRoomCount(50)",
 	"BreakCondition": "MaxRoomCount(100)",
+	"WeightModifiers": [
+		{
+			"Conditions": "MinSockets(2)&!#required",
+			"Weight": "OverRoomCount(75,0)"
+		}
+	],
 	"DefaultLootPool": "Origins/Ashen_Pot"
 }

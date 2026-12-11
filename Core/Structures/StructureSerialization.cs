@@ -36,9 +36,6 @@ public abstract class SerializableTileDescriptor : SerializableDescriptor<Serial
 			}
 		};
 	}
-	protected sealed override void Register() {
-		ModTypeLookup<SerializableTileDescriptor>.Register(this);
-	}
 	public virtual void Draw(SpriteBatch spriteBatch, Rectangle destination, Color color, bool[,] map, int x, int y, string name) {
 		spriteBatch.Draw(
 			TextureAssets.MagicPixel.Value,
@@ -71,9 +68,6 @@ public record class PostGenerateDescriptor(Action<PostGenerateParameters> Functi
 	public static PostGenerateDescriptor Create(Mod mod, string data) => Kind.Create(mod, data);
 	public abstract class Kind : SerializableDescriptor<Kind, PostGenerateDescriptor> {
 		protected sealed override PostGenerateDescriptor Create(string[] parameters, string originalText) => new(PostGenerate, [originalText]);
-		protected sealed override void Register() {
-			ModTypeLookup<Kind>.Register(this);
-		}
 		public abstract void PostGenerate(PostGenerateParameters parameters);
 	}
 }
@@ -93,9 +87,6 @@ public record class BreakDescriptor(Accumulator<StructureInstance, bool> Accumul
 		protected sealed override BreakDescriptor Create(string[] parameters, string originalText) => new(Create(parameters), [originalText]);
 		protected abstract Accumulator<StructureInstance, bool> Create(string[] parameters);
 		protected virtual IEnumerable<DescriptorParameter.Instance> Parameters => [];
-		protected sealed override void Register() {
-			ModTypeLookup<Kind>.Register(this);
-		}
 		protected static DescriptorParameter.Instance Param<T>(string name) where T : DescriptorParameter => new(name, ModContent.GetInstance<T>());
 	}
 }
@@ -115,9 +106,6 @@ public record class CheckDescriptor(Accumulator<StructureInstance, bool> Accumul
 		protected sealed override CheckDescriptor Create(string[] parameters, string originalText) => new(Create(parameters), [originalText]);
 		protected abstract Accumulator<StructureInstance, bool> Create(string[] parameters);
 		protected virtual IEnumerable<DescriptorParameter.Instance> Parameters => [];
-		protected sealed override void Register() {
-			ModTypeLookup<Kind>.Register(this);
-		}
 		protected static DescriptorParameter.Instance Param<T>(string name) where T : DescriptorParameter => new(name, ModContent.GetInstance<T>());
 	}
 }
@@ -134,9 +122,6 @@ public record class WeightDescriptor(Accumulator<WeightParameters, float> Accumu
 	public static WeightDescriptor operator +(WeightDescriptor a, WeightDescriptor b) => (a is null || b is null) ? (a ?? b) : new(a.Accumulator + b.Accumulator, CombineParts(a, b));
 	public static WeightDescriptor Create(Mod mod, string data) => Kind.Create(mod, data);
 	public abstract class Kind : SerializableDescriptor<Kind, WeightDescriptor> {
-		protected sealed override void Register() {
-			ModTypeLookup<Kind>.Register(this);
-		}
 		protected sealed override WeightDescriptor Create(string[] parameters, string originalText) => new(Create(parameters), [originalText]);
 		protected abstract Accumulator<WeightParameters, float> Create(string[] parameters);
 		public virtual IEnumerable<DescriptorParameter.Instance> Parameters => [];
@@ -156,6 +141,100 @@ public record class WeightDescriptor(Accumulator<WeightParameters, float> Accumu
 		protected static DescriptorParameter.Instance Param<T>(string name) where T : DescriptorParameter => new(name, ModContent.GetInstance<T>());
 	}
 }
+public abstract class RoomFilterDescriptor() : ISummable<RoomFilterDescriptor> {
+	public abstract bool Matches(ARoom room, Structure structure);
+	public abstract string Serialize(RoomFilterDescriptor parentDescriptor = null);
+	[Obsolete("Not implemented or used", true)]
+	public static RoomFilterDescriptor operator +(RoomFilterDescriptor a, RoomFilterDescriptor b) => throw new NotImplementedException();
+	public static RoomFilterDescriptor Create(Mod mod, string data) => Kind.Create(mod, data);
+	public abstract class Kind : SerializableDescriptor<Kind, RoomFilterDescriptor> {
+		public virtual IEnumerable<DescriptorParameter.Instance> Parameters => [];
+		public static new RoomFilterDescriptor Create(Mod mod, string data) {
+			if (string.IsNullOrWhiteSpace(data)) return null;
+			int i = 0;
+			return Create(mod, data, ref i);
+		}
+		static RoomFilterDescriptor Create(Mod mod, ReadOnlySpan<char> data, ref int index, bool actuallyCreate = true) {
+			if (index > data.Length) return null;
+			int startIndex = index;
+			switch (data[index]) {
+				case '{':
+				index++;
+				Create(mod, data, ref index, false);
+				startIndex++;
+				break;
+			}
+			int i = 0;
+			while (index < data.Length) {
+				switch (data[index]) {
+					case '&':
+					if (!actuallyCreate) {
+						index++;
+						return Create(mod, data, ref index, false);
+					}
+					return new And(Create(mod, data[startIndex..(index++)], ref i), Create(mod, data, ref index));
+					case '|':
+					if (!actuallyCreate) {
+						index++;
+						return Create(mod, data, ref index, false);
+					}
+					return new Or(Create(mod, data[startIndex..(index++)], ref i), Create(mod, data, ref index));
+					case '}':
+					if (!actuallyCreate) {
+						index++;
+						return null;
+					}
+					return Create(mod, data[(startIndex)..(index++)], ref i);
+				}
+				index++;
+			}
+			if (!actuallyCreate) {
+				index++;
+				return null;
+			}
+			if (data[index - 1] == '}') index--;
+			return CreateSingle(mod, data[startIndex..(index++)]);
+		}
+		protected static new RoomFilterDescriptor CreateSingle(Mod mod, string data) => CreateSingle(mod, (ReadOnlySpan<char>)data);
+		protected static RoomFilterDescriptor CreateSingle(Mod mod, ReadOnlySpan<char> data) {
+			if (data.Length > 0) {
+				switch (data[0]) {
+					case '!':
+					return new Not(CreateSingle(mod, data[1..]));
+					case '#':
+					return new TagFilter(new(data[1..]));
+				}
+			}
+			string stringData = new(data);
+			if (!TryGet(mod, stringData, out Kind source, out string[] parameters)) throw new ArgumentException($"{stringData} is not a properly formatted room filter descriptor", nameof(data));
+			return source.Create(parameters, stringData);
+		}
+		protected static DescriptorParameter.Instance Param<T>(string name) where T : DescriptorParameter => new(name, ModContent.GetInstance<T>());
+	}
+	public class And(RoomFilterDescriptor a, RoomFilterDescriptor b) : RoomFilterDescriptor {
+		public override bool Matches(ARoom room, Structure structure) => a.Matches(room, structure) && b.Matches(room, structure);
+		public override string Serialize(RoomFilterDescriptor parentDescriptor = null) {
+			if (parentDescriptor is And or null) return $"{a.Serialize(this)}&{b.Serialize(this)}";
+			return $"({a.Serialize(this)}&{b.Serialize(this)})";
+		}
+	}
+	public class Or(RoomFilterDescriptor a, RoomFilterDescriptor b) : RoomFilterDescriptor {
+		public override bool Matches(ARoom room, Structure structure) => a.Matches(room, structure) || b.Matches(room, structure);
+		public override string Serialize(RoomFilterDescriptor parentDescriptor = null) {
+			if (parentDescriptor is And or null) return $"{a.Serialize(this)}|{b.Serialize(this)}";
+			return $"({a.Serialize(this)}|{b.Serialize(this)})";
+		}
+	}
+	public class Not(RoomFilterDescriptor inner) : RoomFilterDescriptor {
+		public override bool Matches(ARoom room, Structure structure) => !inner.Matches(room, structure);
+		public override string Serialize(RoomFilterDescriptor parentDescriptor = null) => '!' + inner.Serialize(this);
+	}
+	public class TagFilter(string tag) : RoomFilterDescriptor {
+		public override bool Matches(ARoom room, Structure structure) => room.Tags.Contains(tag);
+		public override string Serialize(RoomFilterDescriptor parentDescriptor = null) => '#' + tag;
+	}
+	protected static string Export<TKind>(params object[] parameters) where TKind : Kind => $"{typeof(TKind).Name}({string.Join(',', parameters)})";
+}
 public abstract class DescriptorParameter : ILoadable {
 	public abstract ParameterElement CreateElement(Structure structure, string value);
 	void ILoadable.Load(Mod mod) {}
@@ -171,6 +250,9 @@ public abstract class DescriptorParameter : ILoadable {
 	}
 }
 public abstract class SerializableDescriptor<TSelf, T> : ModType where TSelf : SerializableDescriptor<TSelf, T> where T : IAdditionOperators<T, T, T> {
+	protected sealed override void Register() {
+		ModTypeLookup<TSelf>.Register((TSelf)this);
+	}
 	protected abstract T Create(string[] parameters, string originalText);
 	public static bool TryParse(Mod mod, string data, out string modName, out string name, out string[] parameters) {
 		modName = mod.Name;
@@ -214,7 +296,7 @@ public abstract class SerializableDescriptor<TSelf, T> : ModType where TSelf : S
 		return descriptor;
 	}
 	protected static T CreateSingle(Mod mod, string data) {
-		if (!TryGet(mod, data, out TSelf source, out string[] parameters)) throw new ArgumentException($"{data} is not a properly formatted tile descriptor, if you can't read the regex, see https://regex101.com/r/17DyBY/1", nameof(data));
+		if (!TryGet(mod, data, out TSelf source, out string[] parameters)) throw new ArgumentException($"{data} is not a properly formatted {typeof(T).Name}, format is roughly \"[mod name]descriptor name[(parameters)]\", where square brackets denote an optional segment", nameof(data));
 		return source.Create(parameters, data);
 	}
 }
@@ -286,22 +368,14 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 	};
 	BreakDescriptor breakCondition;
 	CheckDescriptor isValidLayout;
-	Accumulator<WeightParameters, float> endCapWeightModifiers;
-	Accumulator<WeightParameters, float> hallwayWeightModifiers;
-	int preferEndRoomsThreshold;
-	int preferEndRoomsDivisor;
+	WeightModifier[] weightModifiers;
 	public override void Load() {
 		StructorDescriptor descriptor = new();
 		if (!string.IsNullOrWhiteSpace(data)) JsonConvert.PopulateObject(data, descriptor, DeserializedStructure.SerializerSettings);
 		if (descriptor.BreakCondition is not null) breakCondition = BreakDescriptor.Create(Mod, descriptor.BreakCondition);
 		if (descriptor.ValidLayoutCheck is not null) isValidLayout = CheckDescriptor.Create(Mod, descriptor.ValidLayoutCheck);
 		if (!string.IsNullOrWhiteSpace(descriptor.DefaultLootPool)) defaultLootPool = descriptor.DefaultLootPool;
-		if (descriptor.PreferEndRoomsDivisor != 0) {
-			preferEndRoomsThreshold = descriptor.PreferEndRoomsThreshold;
-			preferEndRoomsDivisor = descriptor.PreferEndRoomsDivisor;
-			endCapWeightModifiers += IncreaseOverRoomCountThreshold.Create(descriptor.PreferEndRoomsThreshold, 2f / descriptor.PreferEndRoomsDivisor);
-			hallwayWeightModifiers += IncreaseOverRoomCountThreshold.Create(descriptor.PreferEndRoomsThreshold, 1f / descriptor.PreferEndRoomsDivisor);
-		}
+		if (descriptor.WeightModifiers is not null) weightModifiers = descriptor.WeightModifiers.Select(d => WeightModifier.Import(Mod, d)).ToArray();
 
 		descriptor.TileDescriptors ??= [];
 		globalTileDescriptors = descriptor.TileDescriptors;
@@ -328,8 +402,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 			BreakCondition = breakCondition?.ToString(),
 			ValidLayoutCheck = isValidLayout?.ToString(),
 			DefaultLootPool = DefaultLootPool,
-			PreferEndRoomsThreshold = preferEndRoomsThreshold,
-			PreferEndRoomsDivisor = preferEndRoomsDivisor
+			WeightModifiers = weightModifiers.Select(m => m.Export()).ToArray()
 		};
 		{
 			CompressorMap<char, string> sharedKeys = new();
@@ -352,9 +425,9 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		return RoomExtensions.SerializeObject(descriptor);
 	}
 	public Accumulator<WeightParameters, float> ModifyWeight(ARoom room) {
+		if (weightModifiers is null) return null;
 		Accumulator<WeightParameters, float> weight = null;
-		if (room.SocketKey.Count <= 1) weight += endCapWeightModifiers;
-		else if (room.SocketKey.Count == 2) weight += hallwayWeightModifiers;
+		for (int i = 0; i < weightModifiers.Length; i++) weightModifiers[i].Apply(this, room, ref weight);
 		return weight;
 	}
 	public static Task<DeserializedStructure> AsyncLoad(string fileName) => Task.Run(() => Load(fileName));
@@ -375,8 +448,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		public string BreakCondition;
 		public string ValidLayoutCheck;
 		public string DefaultLootPool;
-		public int PreferEndRoomsThreshold;
-		public int PreferEndRoomsDivisor;
+		public WeightModifierDescriptor[] WeightModifiers;
 	}
 	public class RoomDescriptor {
 		public string Identifier;
@@ -411,6 +483,66 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 			}
 		}
 	}
+	public class WeightModifierDescriptor {
+		[JsonConverter(typeof(StringsConverter))]
+		public string[] Conditions;
+		public string Weight;
+		public class StringsConverter : JsonConverter {
+			public override bool CanConvert(Type objectType) {
+				ArgumentNullException.ThrowIfNull(objectType, nameof(objectType));
+				return objectType == typeof(string[]);
+			}
+			public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer) {
+				switch (reader.TokenType) {
+					case JsonToken.StartArray:
+					List<string> items = [];
+					reader.Read();
+					while (reader.TokenType == JsonToken.String) {
+						items.Add(reader.Value.ToString());
+						reader.Read();
+					}
+					return items.ToArray();
+
+					case JsonToken.String:
+					return new string[] { reader.Value.ToString() };
+
+					default:
+					throw new FormatException();
+				}
+			}
+
+			public override void WriteJson(JsonWriter writer, object _value, JsonSerializer serializer) {
+				if (_value is not string[] value) throw new NotSupportedException($"{nameof(StringsConverter)} cannot write {_value.GetType()}");
+				if (value.Length == 1) {
+					writer.WriteValue(value[0]);
+				} else {
+					writer.WriteStartArray();
+					foreach (string item in value) writer.WriteValue(item);
+					writer.WriteEndArray();
+				}
+			}
+		}
+	}
+}
+public class WeightModifier {
+	public RoomFilterDescriptor[] conditions;
+	public WeightDescriptor weight;
+	public void Apply(Structure structure, ARoom room, ref Accumulator<WeightParameters, float> weight) {
+		for (int i = 0; i < conditions.Length; i++) {
+			if (conditions[i].Matches(room, structure)) {
+				weight += this.weight.Accumulator;
+				return;
+			}
+		}
+	}
+	public static WeightModifier Import(Mod mod, WeightModifierDescriptor descriptor) => new() {
+		conditions = descriptor.Conditions.Select(d => RoomFilterDescriptor.Create(mod, d)).ToArray(),
+		weight = WeightDescriptor.Create(mod, descriptor.Weight)
+	};
+	public WeightModifierDescriptor Export() => new() {
+		Conditions = conditions.Select(c => c.Serialize()).ToArray(),
+		Weight = weight?.ToString()
+	};
 }
 public delegate void Accumulator<TIn, TOut>(TIn input, ref TOut output);
 public interface IAccumulator<TIn, TOut> {
