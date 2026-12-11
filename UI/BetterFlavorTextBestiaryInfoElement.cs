@@ -110,7 +110,12 @@ namespace Origins.UI {
 				Vector2 origin = new Vector2(0f, 0f) * vector;
 				Vector2 baseScale = new(num);
 				ChatManager.DrawColorCodedStringShadow(spriteBatch, value, _visibleText, position, baseColor, 0f, origin, baseScale, width, 1.5f);
-				ChatManager.DrawColorCodedString(spriteBatch, value, _visibleText, position, Color.White, 0f, origin, baseScale, out _, width);
+				ChatManager.DrawColorCodedString(spriteBatch, value, _visibleText, position, Color.White, 0f, origin, baseScale, out int hoveredSnippet, width);
+				if (hoveredSnippet != -1) {
+					Main.LocalPlayer.mouseInterface = true;
+					_visibleText[hoveredSnippet].OnHover();
+					if (Main.mouseLeft && Main.mouseLeftRelease) _visibleText[hoveredSnippet].OnClick();
+				}
 			}
 
 			private void VerifyTextState() {
