@@ -3903,6 +3903,14 @@ AdvancedTextSnippet: {
 		// Option_c: Color
 		// Option_line: Line Number
 	}
+
+	Buy_Item_Button_Handler: {
+		// Option_Currency: Currency Amount and Type
+		// Option_ToBuy: Item to buy and amount
+		// Option_Center: Should be Centered
+		// Option_cost: Mods.Origins.AdvancedTextSnippet.Buy_Item_Button_Handler.Option_cost
+		// Option_item: Mods.Origins.AdvancedTextSnippet.Buy_Item_Button_Handler.Option_item
+	}
 }
 
 World_Sizes: {

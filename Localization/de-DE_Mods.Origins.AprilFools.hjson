@@ -250,9 +250,10 @@ Bestiary: {
 		'''
 		[centered:Hrrmm.]
 
-		I receive: 9999 platinum coins
+		I receive: [i/s9999:74]
 
 		You receive: [wiggle:1 raw cod]
+		[buyitem/itemFish|cost9999000000|Center:Deal?]
 		''' */
 	// Shimmer_Chunk1: For his neutral special, he wields a gun.
 	// Power_Suit_Zombie: "'Am I late for my role in thriller?'"
