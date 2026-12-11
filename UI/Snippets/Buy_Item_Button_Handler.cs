@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Runtime.InteropServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -10,25 +11,25 @@ using Terraria.UI.Chat;
 
 namespace Origins.UI.Snippets {
 	public class Buy_Item_Button_Handler : AdvancedTextSnippetHandler<Buy_Item_Button_Handler.Options> {
-		public record struct Options(Item ToBuy, int CurrencyType, int CurrencyAmt, bool Centered);
+		public record struct Options(Item ToBuy, int CurrencyType, long CurrencyAmt, bool Centered);
 		public override Options DefaultOptions => new(null, CustomCurrencyID.None, -1, false);
 		public override IEnumerable<string> Names => ["buyitem"];
 		public override IEnumerable<SnippetOption> GetOptions() => [
 			CreateValueOption("Currency", value => {
 				options.CurrencyAmt = value[0];
-				options.CurrencyType = value.GetIfInRange(1, -1);
+				options.CurrencyType = (int)value.GetIfInRange(1, -1);
 			}),
 			CreateItemOption("ToBuy", value => {
 				value.shopSpecialCurrency = options.CurrencyType;
-				if (options.CurrencyAmt >= 0) value.shopCustomPrice = options.CurrencyAmt;
+				if (options.CurrencyAmt >= 0) value.shopCustomPrice = -1;
 				options.ToBuy = value;
 			}),
 			SnippetOption.CreateFlagOption("Center", () => options.Centered = true)
 		];
-		public static SnippetOption CreateValueOption(string name, Action<int[]> setter) {
+		public static SnippetOption CreateValueOption(string name, Action<long[]> setter) {
 			static string P([StringSyntax(StringSyntaxAttribute.Regex)] params string[] parts) => string.Concat(parts);
 			return new SnippetOption(name, "(?:(?:-?\\d+,?\\d+)|v\\d+(?:,?\\d+){0,3})", delegate (string match) {
-				int[] info = (match.StartsWith('v') ? match[1..] : match).Split(',').Select(int.Parse).ToArray();
+				long[] info = (match.StartsWith('v') ? match[1..] : match).Split(',').Select(long.Parse).ToArray();
 				if (match.StartsWith('v')) {
 					setter([info[0] + info.GetIfInRange(1) * 100 + info.GetIfInRange(2) * 100 * 100 + info.GetIfInRange(3) * 100 * 100 * 100]);
 				} else setter(info);
@@ -74,7 +75,7 @@ namespace Origins.UI.Snippets {
 			public override void OnClick() {
 				Item itm = Options.ToBuy;
 				Player player = Main.LocalPlayer;
-				if (!NetmodeActive.MultiplayerClient && itm is not null && player.BuyItem(itm.shopCustomPrice ?? itm.value, itm.shopSpecialCurrency)) {
+				if (!NetmodeActive.MultiplayerClient && itm is not null && player.BuyItem(itm.shopCustomPrice.HasValue ? Options.CurrencyAmt : itm.value, itm.shopSpecialCurrency)) {
 					player.QuickSpawnItem(itm.GetSource_GiftOrReward(), itm, itm.stack);
 					SoundEngine.PlaySound(SoundID.Coins, player.Center);
 				}
