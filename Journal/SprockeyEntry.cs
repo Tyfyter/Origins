@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using Terraria.UI.Chat;
@@ -30,7 +31,23 @@ public abstract class SprockeyEntry : JournalEntry {
 	public static void AddEntryOnUse<TEntry>(ModItem item) where TEntry : SprockeyEntry => AddEntryOnUse<TEntry>(item.Item);
 	public static void AddEntryOnUse<TEntry>(Item item) where TEntry : SprockeyEntry => AddEntryOnUse<TEntry>(item.type);
 	public static void AddEntryOnUse<TEntry>(int type) where TEntry : SprockeyEntry => AddJournalEntry<TEntry>(ref OriginsSets.Items.JournalEntriesOnUse[type]);
-	class SprockeyHUD : ModSystem {
+	class SprockeySay : ModCommand {
+		public override string Command => "sprockeysays";
+		public override CommandType Type => CommandType.Chat;
+		public override bool IsCaseSensitive => true;
+		public override void Action(CommandCaller caller, string input, string[] args) {
+			input = string.Join(' ', args.Select(a => {
+				if (a[0] == '$') {
+					int indexOfArgs = a.IndexOf('{');
+					if (indexOfArgs != -1) return Language.GetTextValue(a[1..indexOfArgs], a[(indexOfArgs + 1)..^1].Split(','));
+					return Language.GetTextValue(a[1..]);
+				}
+				return a;
+			}));
+			ModContent.GetInstance<SprockeyHUD>().PushLines(input);
+		}
+	}
+	public class SprockeyHUD : ModSystem {
 		readonly UserInterface userInterface = new();
 		readonly SprockeyState state = new();
 		readonly Queue<ISprockeyLine> lines = new();
