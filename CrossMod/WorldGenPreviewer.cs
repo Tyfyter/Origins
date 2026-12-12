@@ -165,6 +165,25 @@ class WorldGenPreviewer : IModIntegration {
 						rect,
 						Color.Lime
 					);
+					for (int x = 0; x < item.Width; x++) {
+						for (int y = 0; y < item.Height; y++) {
+							if (options[i].Room.SocketKey.TryGetValue(options[i].Room.SplitMap[y][x], out RoomSocket socket)) {
+
+								rect.X = (int)((item.X + x - offscreenXMin) * Main.mapFullscreenScale + panX);
+								rect.Y = (int)((item.Y + y - offscreenYMin) * Main.mapFullscreenScale + panY);
+								rect.Width = (int)Main.mapFullscreenScale;
+								rect.Height = (int)Main.mapFullscreenScale;
+
+								// offscreenMin offsets the draw by 10 pixels
+								Color thisSocketColor = (socket.Optional ? Color.Goldenrod : Color.Blue);
+								Main.spriteBatch.Draw(
+									TextureAssets.MagicPixel.Value,
+									rect,
+									thisSocketColor * 0.6f
+								);
+							}
+						}
+					}
 					hoveringAny = true;
 				}
 				pos.Y += 32;
