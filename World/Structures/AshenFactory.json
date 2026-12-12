@@ -3971,7 +3971,8 @@
 			"SocketKey": {
 				"↑": {
 					"Key": "CED",
-					"Direction": "Up"
+					"Direction": "Up",
+					"Offset": -1
 				},
 				"←": {
 					"Key": "Base",
