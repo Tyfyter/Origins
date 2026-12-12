@@ -2,11 +2,14 @@
 using Mono.Cecil;
 using MonoMod.Cil;
 using Origins.Core.Structures;
+using ReLogic.Graphics;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
+using Terraria.UI.Chat;
 
 namespace Origins.CrossMod;
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0044:Add readonly modifier", Justification = "<Pending>")]
@@ -48,19 +51,20 @@ class WorldGenPreviewer : IModIntegration {
 		Color orange = Color.OrangeRed * 0.6f;
 		Color gold = Color.Goldenrod * 0.6f;
 		Color blue = Color.Blue * 0.6f;
+		Rectangle rect = default;
 		for (int i = 0; i < rooms.Length; i++) {
 			Rectangle item = rooms[i].GetBoundingBox();
 
-			int x = (int)((item.X - offscreenXMin) * Main.mapFullscreenScale + panX);
-			int y = (int)((item.Y - offscreenYMin) * Main.mapFullscreenScale + panY);
-			int width = (int)(item.Width * Main.mapFullscreenScale);
-			int height = (int)(item.Height * Main.mapFullscreenScale);
+			rect.X = (int)((item.X - offscreenXMin) * Main.mapFullscreenScale + panX);
+			rect.Y = (int)((item.Y - offscreenYMin) * Main.mapFullscreenScale + panY);
+			rect.Width = (int)(item.Width * Main.mapFullscreenScale);
+			rect.Height = (int)(item.Height * Main.mapFullscreenScale);
 
 			// offscreenMin offsets the draw by 10 pixels
 
 			Main.spriteBatch.Draw(
 				TextureAssets.MagicPixel.Value,
-				new Rectangle(x, y, width, height),
+				rect,
 				i == rooms.Length - 1 ? new(153, 69, 0, 153) : orange
 			);
 		}
@@ -68,19 +72,53 @@ class WorldGenPreviewer : IModIntegration {
 			SocketTracker.TrackedSocket item = socketTracker.sockets[i];
 
 
-			int x = (int)((item.I - offscreenXMin) * Main.mapFullscreenScale + panX);
-			int y = (int)((item.J - offscreenYMin) * Main.mapFullscreenScale + panY);
-			int width = (int)Main.mapFullscreenScale;
-			int height = (int)Main.mapFullscreenScale;
+			rect.X = (int)((item.I - offscreenXMin) * Main.mapFullscreenScale + panX);
+			rect.Y = (int)((item.J - offscreenYMin) * Main.mapFullscreenScale + panY);
+			rect.Width = (int)Main.mapFullscreenScale;
+			rect.Height = (int)Main.mapFullscreenScale;
 
 			// offscreenMin offsets the draw by 10 pixels
-
+			bool fail = failed.TryGetValue(new(item.I, item.J), out (Rectangle rect, Color color)[] rects);
 			Main.spriteBatch.Draw(
 				TextureAssets.MagicPixel.Value,
-				new Rectangle(x, y, width, height),
-				item.Socket.Optional ? gold : blue
+				rect,
+				fail ? Color.Red : item.Socket.Optional ? gold : blue
 			);
+			if (fail) {
+				Vector2 socketPos = rect.TopRight();
+				(rect, Color color) = rects[rects.Modulo((int)(Origins.gameFrameCount / 30))];
+				rect.X = (int)((rect.X - offscreenXMin) * Main.mapFullscreenScale + panX);
+				rect.Y = (int)((rect.Y - offscreenYMin) * Main.mapFullscreenScale + panY);
+				rect.Width = (int)(rect.Width * Main.mapFullscreenScale);
+				rect.Height = (int)(rect.Height * Main.mapFullscreenScale);
+				Main.spriteBatch.Draw(
+					TextureAssets.MagicPixel.Value,
+					rect,
+					color
+				);
+				ChatManager.DrawColorCodedStringWithShadow(
+					Main.spriteBatch,
+					FontAssets.ItemStack.Value,
+					$"{item.I}, {item.J}\n{item.Socket.Key}",
+					socketPos - new Vector2(0, 29 * 2),
+					Color.Red,
+					0,
+					default,
+					Vector2.One
+				);
+			} else if (rect.Contains(Main.MouseScreen)) {
+				ChatManager.DrawColorCodedStringWithShadow(
+					Main.spriteBatch,
+					FontAssets.ItemStack.Value, $"{item.I}, {item.J}\n{item.Socket.Key}",
+					rect.TopRight() - new Vector2(0, 29 * 2),
+					item.Socket.Optional ? Color.Goldenrod : Color.Blue,
+					0,
+					default,
+					Vector2.One
+				);
+			}
 		}
 	}
 	static Emissary<T> Const<T>(T value) => Emissary<T>.Const(value);
+	internal static Dictionary<Point, (Rectangle rect, Color color)[]> failed = [];
 }

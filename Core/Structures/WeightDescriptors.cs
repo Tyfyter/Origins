@@ -9,16 +9,22 @@ public class WithoutRoom : WeightDescriptor.Kind {
 		Param<RoomParameter>("Room")
 	];
 	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(parameters.ToHashSet());
-	public static Accumulator<WeightParameters, float> Create(HashSet<string> requiredRooms) => (WeightParameters instance, ref float output) => 
-	output *= (!instance.Structure.rooms.Any(r => requiredRooms.Contains(r.Room.Identifier))).ToInt();
+	public static Accumulator<WeightParameters, float> Create(HashSet<string> requiredRooms) => (WeightParameters parameters, ref float output) => 
+	output *= (!parameters.Structure.rooms.Any(r => requiredRooms.Contains(r.Room.Identifier))).ToInt();
 }
 public class WithoutTag : WeightDescriptor.Kind {
 	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
 		Param<TagParameter>("Tag")
 	];
 	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(parameters.ToHashSet());
-	public static Accumulator<WeightParameters, float> Create(HashSet<string> requiredTags) => (WeightParameters instance, ref float output) => 
-	output *= (!instance.Structure.rooms.Any(r => r.Room.Tags.Any(requiredTags.Contains))).ToInt();
+	public static Accumulator<WeightParameters, float> Create(HashSet<string> requiredTags) => (WeightParameters parameters, ref float output) => 
+	output *= (!parameters.Structure.rooms.Any(r => r.Room.Tags.Any(requiredTags.Contains))).ToInt();
+}
+public class OptionalOnly : WeightDescriptor.Kind {
+	public override IEnumerable<DescriptorParameter.Instance> Parameters => [];
+	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => instance;
+	static readonly Accumulator<WeightParameters, float> instance = (WeightParameters parameters, ref float output) => 
+	output *= parameters.FromSocket.Optional.ToInt();
 }
 public class IncreaseOverRoomCountThreshold : WeightDescriptor.Kind {
 	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
@@ -26,8 +32,8 @@ public class IncreaseOverRoomCountThreshold : WeightDescriptor.Kind {
 		Param<FloatParameter>("Multiplier"),
 	];
 	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(int.Parse(parameters[0]), float.Parse(parameters[1]));
-	public static Accumulator<WeightParameters, float> Create(int threshold, float multiplier) => (WeightParameters instance, ref float output) =>
-	output *= 1 + int.Max(instance.Structure.rooms.Length - threshold, 0) * multiplier;
+	public static Accumulator<WeightParameters, float> Create(int threshold, float multiplier) => (WeightParameters parameters, ref float output) =>
+	output *= 1 + int.Max(parameters.Structure.rooms.Length - threshold, 0) * multiplier;
 }
 public class OverRoomCount : WeightDescriptor.Kind {
 	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
@@ -35,6 +41,42 @@ public class OverRoomCount : WeightDescriptor.Kind {
 		Param<FloatParameter>("Multiplier"),
 	];
 	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(int.Parse(parameters[0]), float.Parse(parameters[1]));
-	public static Accumulator<WeightParameters, float> Create(int threshold, float multiplier) => (WeightParameters instance, ref float output) =>
-	output *= instance.Structure.rooms.Length > threshold ? multiplier : 1;
+	public static Accumulator<WeightParameters, float> Create(int threshold, float multiplier) => (WeightParameters parameters, ref float output) =>
+	output *= parameters.Structure.rooms.Length > threshold ? multiplier : 1;
+}
+public class OverXOffset : WeightDescriptor.Kind {
+	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
+		Param<IntParameter>("Offset"),
+		Param<FloatParameter>("Multiplier"),
+	];
+	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(int.Parse(parameters[0]), float.Parse(parameters[1]));
+	public static Accumulator<WeightParameters, float> Create(int offset, float multiplier) => (WeightParameters parameters, ref float output) =>
+	output *= parameters.Position.X > parameters.Structure.origin.X + offset ? multiplier : 1;
+}
+public class UnderXOffset : WeightDescriptor.Kind {
+	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
+		Param<IntParameter>("Offset"),
+		Param<FloatParameter>("Multiplier"),
+	];
+	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(int.Parse(parameters[0]), float.Parse(parameters[1]));
+	public static Accumulator<WeightParameters, float> Create(int offset, float multiplier) => (WeightParameters parameters, ref float output) =>
+	output *= parameters.Position.X < parameters.Structure.origin.X + offset ? multiplier : 1;
+}
+public class OverYOffset : WeightDescriptor.Kind {
+	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
+		Param<IntParameter>("Offset"),
+		Param<FloatParameter>("Multiplier"),
+	];
+	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(int.Parse(parameters[0]), float.Parse(parameters[1]));
+	public static Accumulator<WeightParameters, float> Create(int offset, float multiplier) => (WeightParameters parameters, ref float output) =>
+	output *= parameters.Position.Y > parameters.Structure.origin.Y + offset ? multiplier : 1;
+}
+public class UnderYOffset : WeightDescriptor.Kind {
+	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
+		Param<IntParameter>("Offset"),
+		Param<FloatParameter>("Multiplier"),
+	];
+	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(int.Parse(parameters[0]), float.Parse(parameters[1]));
+	public static Accumulator<WeightParameters, float> Create(int offset, float multiplier) => (WeightParameters parameters, ref float output) =>
+	output *= parameters.Position.Y < parameters.Structure.origin.Y + offset ? multiplier : 1;
 }

@@ -6314,6 +6314,58 @@
 				}
 			},
 			"Tags": []
+		},
+		"Base_Empty_Down": {
+			"Map": [
+				"."
+			],
+			"SocketKey": {
+				".": {
+					"Key": "Base",
+					"Direction": "Down"
+				}
+			},
+			"Weight": "OptionalOnly",
+			"Tags": []
+		},
+		"Base_Empty_Up": {
+			"Map": [
+				"."
+			],
+			"SocketKey": {
+				".": {
+					"Key": "Base",
+					"Direction": "Up"
+				}
+			},
+			"Weight": "OptionalOnly",
+			"Tags": []
+		},
+		"Base_Empty_Left": {
+			"Map": [
+				"."
+			],
+			"SocketKey": {
+				".": {
+					"Key": "Base",
+					"Direction": "Left"
+				}
+			},
+			"Weight": "OptionalOnly",
+			"Tags": []
+		},
+		"Base_Empty_Right": {
+			"Map": [
+				"."
+			],
+			"SocketKey": {
+				".": {
+					"Key": "Base",
+					"Direction": "Right"
+				}
+			},
+			"Weight": "OptionalOnly",
+			"Tags": []
 		}
 	},
 	"TileDescriptors": {
@@ -6464,11 +6516,15 @@
 		"Ô": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Red_Wire_Mode)"
 	},
 	"ValidLayoutCheck": "MinRoomCount(50)",
-	"BreakCondition": "MaxRoomCount(100)",
+	"BreakCondition": "MaxRoomCount(1000)",
 	"WeightModifiers": [
 		{
 			"Conditions": "MinSockets(2)&!#required",
-			"Weight": "OverRoomCount(75,0)"
+			"Weight": "OverRoomCount(75,0.000001)"
+		},
+		{
+			"Conditions": "MinSockets(2)",
+			"Weight": "UnderYOffset(-1,0)"
 		}
 	],
 	"DefaultLootPool": "Origins/Ashen_Pot"

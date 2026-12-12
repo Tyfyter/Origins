@@ -1,4 +1,7 @@
-﻿using Newtonsoft.Json;
+﻿using Avalon.Items.Material;
+using CalamityMod.Prefixes;
+using Microsoft.Xna.Framework.Input;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Origins.CrossMod;
 using PegasusLib.Reflection;
@@ -8,6 +11,8 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
+using System.Threading;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -16,6 +21,7 @@ using Terraria.Utilities;
 using Terraria.WorldBuilding;
 using static Origins.Core.Structures.DeserializedStructure;
 using static Origins.Core.Structures.RoomSocket;
+using static Origins.Core.Structures.SocketTracker;
 
 namespace Origins.Core.Structures {
 	public abstract class Structure {
@@ -114,7 +120,7 @@ namespace Origins.Core.Structures {
 				bool canGenerate = false;
 				int tries = 10;
 				do {
-					instance = new(this);
+					instance = new(this, new Point(i, j));
 					if (!instance.TryAdd(new(startRoom, new Point(i, j) - startRoom.GetOrigin(startRoom.StartPos)), out instance)) break;
 					instance = instance.Sprawl(lookup);
 				} while (!(canGenerate = instance.CanGenerate()) && --tries > 0);
@@ -192,7 +198,7 @@ namespace Origins.Core.Structures {
 		public virtual string ExportPostGenerate() => null;
 		public virtual RoomDescriptor Serialize(StructorDescriptor forStructure) => new() { Special = FullName };
 		public record struct PostGenerateParameters(RoomInstance Instance, Rectangle Area);
-		public record struct WeightParameters(StructureInstance Structure, Point Position, ARoom FromRoom, string FromSocket);
+		public record struct WeightParameters(StructureInstance Structure, Point Position, ARoom FromRoom, RoomSocket FromSocket);
 		public override string ToString() => Identifier;
 	}
 	public static class RoomExtensions {
@@ -411,9 +417,11 @@ namespace Origins.Core.Structures {
 		readonly StructureOverlapTracker overlapTracker;
 		internal readonly SocketTracker socketTracker;
 		internal readonly Structure structure;
-		public StructureInstance(Structure structure) : this(structure, []) { }
-		StructureInstance(Structure structure, RoomInstance[] rooms, StructureOverlapTracker overlapTracker = null, SocketTracker requiredConnectionTracker = null) {
+		internal readonly Point origin;
+		public StructureInstance(Structure structure, Point origin) : this(structure, origin, []) { }
+		StructureInstance(Structure structure, Point origin, RoomInstance[] rooms, StructureOverlapTracker overlapTracker = null, SocketTracker requiredConnectionTracker = null) {
 			this.structure = structure;
+			this.origin = origin;
 			this.rooms = rooms;
 			this.overlapTracker = overlapTracker ?? new();
 			socketTracker = requiredConnectionTracker ?? new();
@@ -430,7 +438,7 @@ namespace Origins.Core.Structures {
 			RoomInstance[] newRooms = new RoomInstance[rooms.Length + 1];
 			rooms.CopyTo(newRooms, 0);
 			newRooms[^1] = room;
-			StructureInstance structureInstance = new(structure, newRooms, overlapTracker, newSockets);
+			StructureInstance structureInstance = new(structure, origin, newRooms, overlapTracker, newSockets);
 			result = structureInstance;
 			return true;
 		}
@@ -447,14 +455,14 @@ namespace Origins.Core.Structures {
 			AddRoomsToExtend(newRoomOptions, lookup);
 			if (newRoomOptions.elements.Count <= 0) return this;
 			reselect:
-			Structure.SetProgressMessage($"{rooms[^1].Room.Identifier}\n{rooms.Length}: {socketTracker.sockets.Count}");
 			currentlyGenerating = this;
+			Structure.SetProgressMessage($"{rooms[^1].Room.Identifier}\n{rooms.Length}: {socketTracker.sockets.Count}");
 			if (WorldGenPreviewer.CancelRequested) return this;
 			if (newRoomOptions.TryPop(out (RoomInstance room, int index) newRoom)) {
 				if (!TryAdd(newRoom.room, out StructureInstance newInstance)) goto reselect;
+				currentlyGenerating = newInstance;
 				for (int i = newInstance.socketTracker.sockets.Count - 1; i >= 0; i--) {
 					SocketTracker.TrackedSocket trackedSocket = newInstance.socketTracker.sockets[i];
-					if (trackedSocket.FromRoom != newRoom.room.Room) break;
 					if (trackedSocket.Socket.Optional) continue;
 					if (!CanFillSocket(trackedSocket, lookup)) goto reselect;
 				}
@@ -468,40 +476,39 @@ namespace Origins.Core.Structures {
 			return this;
 		}
 		bool CanFillSocket(SocketTracker.TrackedSocket trackedSocket, FrozenDictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
-			ARoom fromRoom = trackedSocket.FromRoom;
+			ARoom fromRoom = trackedSocket.FromRoom.Room;
 			Point pos = new(trackedSocket.I, trackedSocket.J);
 			RoomSocket socket = trackedSocket.Socket;
 			socket.Direction.Nudge(ref pos.X, ref pos.Y, socket.Offset);
 			foreach ((ARoom room, char entrance) in lookup[socket.Key][socket.Direction.Index()]) {
-				float weight = room.GetWeight(new(this, pos, fromRoom, socket.Key));
+				float weight = room.GetWeight(new(this, pos, fromRoom, socket));
 				if (weight <= 0) continue;
 				RoomInstance template = new(room, pos - room.GetOrigin(entrance));
 				foreach (Direction repeatDirection in room.GetRepetitionDirections(socket.Direction)) {
-					for (int j = room.RepetitionRange.Start.Value; j <= room.RepetitionRange.End.Value; j++) {
-						RoomInstance newInstance = template with { Repetitions = new(repeatDirection, j) };
-						if (CanAdd(newInstance)) return true;
-					}
+					RoomInstance newInstance = template with { Repetitions = new(repeatDirection, room.RepetitionRange.Start.Value) };
+					if (CanAdd(newInstance)) return true;
 				}
 			}
 			return false;
 		}
 		public void AddRoomsToExtend(WeightedRandom<(RoomInstance room, int index)> newRoomOptions, FrozenDictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
+			bool hasFailed = false;
 			for (int i = 0; i < socketTracker.sockets.Count; i++) {
-				(RoomSocket socket, ARoom fromRoom, int x, int y) = socketTracker.sockets[i];
-
+				(RoomSocket socket, RoomInstance fromRoom, int x, int y) = socketTracker.sockets[i];
 				Direction direction = socket.Direction;
 				Point pos = new(x, y);
 				direction.Nudge(ref pos.X, ref pos.Y, socket.Offset);
 				bool fail = !socket.Optional;
+				double socketWeight = 0.25 + 0.75 / (i + 1);
 				foreach ((ARoom room, char entrance) in lookup[socket.Key][direction.Index()]) {
-					float weight = room.GetWeight(new(this, pos, fromRoom, socket.Key));
+					float weight = room.GetWeight(new(this, pos, fromRoom.Room, socket));
 					if (weight <= 0) continue;
 					RoomInstance template = new(room, pos - room.GetOrigin(entrance));
 					foreach (Direction repeatDirection in room.GetRepetitionDirections(direction)) {
 						for (int j = room.RepetitionRange.Start.Value; j <= room.RepetitionRange.End.Value; j++) {
 							RoomInstance newInstance = template with { Repetitions = new(repeatDirection, j) };
 							if (CanAdd(newInstance)) {
-								newRoomOptions.Add((newInstance, i), weight);
+								newRoomOptions.Add((newInstance, i), weight * socketWeight);
 								fail = false;
 							}
 						}
@@ -510,8 +517,19 @@ namespace Origins.Core.Structures {
 				if (fail) {
 					newRoomOptions.Clear();
 					return;
+					WorldGenPreviewer.failed.Add(new(x, y), lookup[socket.Key][direction.Index()]
+						.Select(r => {
+							Rectangle rect = new(0, 0, r.room.Width, r.room.Height);
+							(rect.X, rect.Y) = pos - r.room.GetOrigin(r.entrance);
+							return (rect, r.room.GetWeight(new(this, pos, fromRoom.Room, socket)) > 0 ? Color.Red : Color.Purple);
+						}).ToArray()
+					);
+					hasFailed = true;
 				}
 			}
+			/*while (hasFailed && Keyboard.GetState().IsKeyUp(Keys.C)) ;
+			WorldGenPreviewer.failed.Clear();
+			if (hasFailed) newRoomOptions.Clear();*/
 		}
 		public bool CanGenerate() {
 			if (socketTracker.RequiredCount > 0) return false;
@@ -579,10 +597,10 @@ namespace Origins.Core.Structures {
 					}
 					Min(ref minX, i);
 					Min(ref minY, j);
-					Max(ref maxX, i + map[0].Length);
-					Max(ref maxY, j + map.Length);
+					Max(ref maxX, i + Room.Width);
+					Max(ref maxY, j + Room.Height);
 					Structure.ignoreEmpty.Clear();
-				} while (reps.Repeat(ref i, ref j, map[0].Length, map.Length));
+				} while (reps.Repeat(ref i, ref j, Room.Width, Room.Height));
 			}
 			WorldGen.RangeFrame(minX, minY, maxX, maxY);
 			Room.PostGenerate(new(this, new(minX, minY, maxX - minX, maxY - minY)));
@@ -607,7 +625,7 @@ namespace Origins.Core.Structures {
 						if (!Room.Key[map[y][x]].Ignore && ++tileCounts[posIndex] > 1) return false;
 					}
 				}
-			} while (reps.Repeat(ref i, ref j, map[0].Length, map.Length));
+			} while (reps.Repeat(ref i, ref j, Room.Width, Room.Height));
 			return true;
 		}
 		static readonly FastFieldInfo<StructureMap, List<Rectangle>> _protectedStructures = "_protectedStructures";
@@ -620,6 +638,8 @@ namespace Origins.Core.Structures {
 			Rectangle structureRect = new(0, 0, Room.Width, Room.Height);
 			ResetRange();
 			do {
+				if (i <= 10 || j <= 10) return false;
+				if (i + Room.Width >= Main.maxTilesX - 10 || j + Room.Height >= Main.maxTilesY - 10) return false;
 				for (int k = 0; k < rooms.Length; k++) {
 					if (rooms[k].Room == Room) {
 						if (rooms[k].Position == new Point(i, j)) return false;
@@ -638,7 +658,7 @@ namespace Origins.Core.Structures {
 				for (int y = 0; y < map.Length; y++) {
 					for (int x = 0; x < map[y].Length; x++) {
 						char currentTile = map[y][x];
-						if (Room.SocketKey.TryGetValue(currentTile, out RoomSocket socket)) socketTracker.Add(socket, Room, i + x, j + y, socket.Optional);
+						if (Room.SocketKey.TryGetValue(currentTile, out RoomSocket socket)) socketTracker.Add(socket, this, i + x, j + y, socket.Optional);
 						if (Room.Key[currentTile].Ignore) continue;
 						AddChangeToRange(i + x, j + y);
 						//else if (socketTracker.IsImportant(i + x, j + y)) return false;
@@ -650,7 +670,7 @@ namespace Origins.Core.Structures {
 						if (!overlapTracker.TryAdd(mod, rooms, i + x, j + y, this, addOverlap)) return false;
 					}
 				}
-			} while (reps.Repeat(ref i, ref j, map[0].Length, map.Length));
+			} while (reps.Repeat(ref i, ref j, Room.Width, Room.Height));
 			return true;
 		}
 		public NullableChar GetTile(int x, int y) {
@@ -658,12 +678,12 @@ namespace Origins.Core.Structures {
 			Position.Deconstruct(out int i, out int j);
 			RepetitionData reps = Repetitions;
 			do {
-				if (x >= i && y >= j && x < i + map[0].Length && y < j + map.Length) {
+				if (x >= i && y >= j && x < i + Room.Width && y < j + Room.Height) {
 					char currentTile = map[y - j][x - i];
 					if (Room.Key[currentTile].Ignore) return '\0';
 					return currentTile;
 				}
-			} while (reps.Repeat(ref i, ref j, map[0].Length, map.Length));
+			} while (reps.Repeat(ref i, ref j, Room.Width, Room.Height));
 			return '\0';
 		}
 	}
@@ -694,7 +714,7 @@ namespace Origins.Core.Structures {
 		List<(int i, int j)> requiredSockets = [];
 		public List<TrackedSocket> sockets = [];
 		public int RequiredCount => requiredSockets.Count;
-		public void Add(RoomSocket socket, ARoom fromRoom, int i, int j, bool optional) {
+		public void Add(RoomSocket socket, RoomInstance fromRoom, int i, int j, bool optional) {
 			int x = i;
 			int y = j;
 			socket.Direction.Nudge(ref x, ref y, socket.Offset);
@@ -723,7 +743,7 @@ namespace Origins.Core.Structures {
 			sockets = sockets.ToList(),
 			requiredSockets = requiredSockets.ToList()
 		};
-		public record struct TrackedSocket(RoomSocket Socket, ARoom FromRoom, int I, int J) {
+		public record struct TrackedSocket(RoomSocket Socket, RoomInstance FromRoom, int I, int J) {
 			public readonly bool Matches(RoomSocket socket, int i, int j) => socket == Socket && i == I && j == J;
 		}
 		public bool Contains(RoomSocket socket, int i, int j) {
