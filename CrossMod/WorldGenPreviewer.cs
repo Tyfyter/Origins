@@ -52,6 +52,17 @@ class WorldGenPreviewer : IModIntegration {
 		panY += offscreenYMin * Main.mapFullscreenScale;
 		Color orange = Color.OrangeRed * 0.6f;
 		Rectangle rect = default;
+		if (shouldHideMap) {
+			rect.X = (int)((0 - offscreenXMin) * Main.mapFullscreenScale + panX);
+			rect.Y = (int)((0 - offscreenYMin) * Main.mapFullscreenScale + panY);
+			rect.Width = (int)(Main.maxTilesX * Main.mapFullscreenScale);
+			rect.Height = (int)(Main.maxTilesY * Main.mapFullscreenScale);
+			Main.spriteBatch.Draw(
+				TextureAssets.MagicPixel.Value,
+				rect,
+				Color.Black
+			);
+		}
 		for (int i = 0; i < rooms.Length; i++) {
 			Rectangle item = rooms[i].GetBoundingBox();
 
@@ -73,6 +84,7 @@ class WorldGenPreviewer : IModIntegration {
 		bool random = Keyboard.GetState().IsKeyDown(Keys.R);
 		bool up = Keyboard.GetState().IsKeyDown(Keys.PageUp);
 		bool down = Keyboard.GetState().IsKeyDown(Keys.PageDown);
+		bool hideMap = Keyboard.GetState().IsKeyDown(Keys.H);
 		for (int i = 0; i < socketTracker.sockets.Count; i++) {
 			SocketTracker.TrackedSocket item = socketTracker.sockets[i];
 			float colorMult = i == selectedSocket ? 1 : 0.6f;
@@ -83,7 +95,7 @@ class WorldGenPreviewer : IModIntegration {
 			rect.Height = (int)Main.mapFullscreenScale;
 
 			// offscreenMin offsets the draw by 10 pixels
-			Color thisSocketColor = (item.Socket.Optional ? Color.Goldenrod : Color.Blue);
+			Color thisSocketColor = (item.Socket.Optional ? Color.White : Color.Blue);
 			bool fail = failed.TryGetValue(new(item.I, item.J), out (Rectangle rect, Color color)[] rects);
 			Main.spriteBatch.Draw(
 				TextureAssets.MagicPixel.Value,
@@ -155,8 +167,8 @@ class WorldGenPreviewer : IModIntegration {
 
 					rect.X = (int)((item.X - offscreenXMin) * Main.mapFullscreenScale + panX);
 					rect.Y = (int)((item.Y - offscreenYMin) * Main.mapFullscreenScale + panY);
-					rect.Width = (int)(item.Width * Main.mapFullscreenScale);
-					rect.Height = (int)(item.Height * Main.mapFullscreenScale);
+					rect.Width = (int)((item.Width + 1) * Main.mapFullscreenScale);
+					rect.Height = (int)((item.Height + 1) * Main.mapFullscreenScale);
 
 					// offscreenMin offsets the draw by 10 pixels
 
@@ -175,7 +187,7 @@ class WorldGenPreviewer : IModIntegration {
 								rect.Height = (int)Main.mapFullscreenScale;
 
 								// offscreenMin offsets the draw by 10 pixels
-								Color thisSocketColor = (socket.Optional ? Color.Goldenrod : Color.Blue);
+								Color thisSocketColor = (socket.Optional ? Color.White : Color.Blue);
 								Main.spriteBatch.Draw(
 									TextureAssets.MagicPixel.Value,
 									rect,
@@ -194,6 +206,20 @@ class WorldGenPreviewer : IModIntegration {
 					break;
 				}
 			}
+			if (options.Length == 0) {
+				snippet[0].Text = "No options";
+				if (!socketTracker.sockets[selectedSocket].Socket.Optional) snippet[0].Text += ", picking this room should have immediately failed";
+				ChatManager.DrawColorCodedStringWithShadow(
+					spriteBatch,
+					FontAssets.ItemStack.Value,
+					snippet,
+					pos,
+					0,
+					Vector2.Zero,
+					Vector2.One,
+					out _
+				);
+			}
 			if (up && !oldUp) {
 				scroll -= Main.screenHeight / 32;
 			}
@@ -205,6 +231,7 @@ class WorldGenPreviewer : IModIntegration {
 		if (random && !oldRandom) {
 			fakeSelectionDoRandom = true;
 		}
+		if (hideMap && !oldHideMap) shouldHideMap = !shouldHideMap;
 		if (!hoveringAny && Main.mouseLeft && !oldMouseLeft) {
 			selectedSocket = -1;
 		}
@@ -213,6 +240,7 @@ class WorldGenPreviewer : IModIntegration {
 		oldRandom = random;
 		oldUp = up;
 		oldDown = down;
+		oldHideMap = hideMap;
 	}
 	static readonly TextSnippet[] snippet = [new()];
 	static bool oldMouseLeft;
@@ -220,6 +248,8 @@ class WorldGenPreviewer : IModIntegration {
 	static bool oldRandom;
 	static bool oldUp;
 	static bool oldDown;
+	static bool oldHideMap;
+	static bool shouldHideMap;
 	static int selectedSocket = -1;
 	static int scroll = 0;
 	static Emissary<T> Const<T>(T value) => Emissary<T>.Const(value);

@@ -118,7 +118,9 @@ public partial class Ashen_Alt_Biome {
 		if (originalPass.Name == "Smooth World") {
 			passes.Add(new PassLegacy("Paving Paradise", (_, _) => {
 				RangeRandom rand = new(genRand, 0, Ashen_Generation_Pass.scrapyards.Count);
-				Point factoryLoc = Ashen_Generation_Pass.scrapyards[rand.Pop()].Center().ToPoint();
+				Rectangle factoryRect = Ashen_Generation_Pass.scrapyards[rand.Pop()];
+				Point factoryLoc = new(factoryRect.X + factoryRect.Width / 2, factoryRect.Y);
+				while (!Main.tile[factoryLoc.X, factoryLoc.Y].HasFullSolidTile()) factoryLoc.Y++;
 				DeserializedStructure.Load("Origins/World/Structures/AshenFactory").Generate(factoryLoc.X, factoryLoc.Y);
 				ScrapyardPass3(Ashen_Generation_Pass.scrapyards[rand.Pop()]);
 			}));

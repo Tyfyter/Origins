@@ -597,8 +597,8 @@ namespace Origins.Core.Structures {
 		public Rectangle GetBoundingBox() => new(
 			minX,
 			minY,
-			maxX + 1 - minX,
-			maxY + 1 - minY
+			maxX - minX,
+			maxY - minY
 		);
 		public void Generate(SocketTracker socketTracker) {
 			string[] map = Room.SplitMap;
