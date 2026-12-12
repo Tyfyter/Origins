@@ -369,6 +369,8 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 	BreakDescriptor breakCondition;
 	CheckDescriptor isValidLayout;
 	WeightModifier[] weightModifiers;
+	bool allowMisalignedSockets;
+	public override bool AllowMisalignedSockets => allowMisalignedSockets;
 	public override void Load() {
 		StructorDescriptor descriptor = new();
 		if (!string.IsNullOrWhiteSpace(data)) JsonConvert.PopulateObject(data, descriptor, DeserializedStructure.SerializerSettings);
@@ -376,6 +378,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		if (descriptor.ValidLayoutCheck is not null) isValidLayout = CheckDescriptor.Create(Mod, descriptor.ValidLayoutCheck);
 		if (!string.IsNullOrWhiteSpace(descriptor.DefaultLootPool)) defaultLootPool = descriptor.DefaultLootPool;
 		if (descriptor.WeightModifiers is not null) weightModifiers = descriptor.WeightModifiers.Select(d => WeightModifier.Import(Mod, d)).ToArray();
+		allowMisalignedSockets = descriptor.AllowMisalignedSockets;
 
 		descriptor.TileDescriptors ??= [];
 		globalTileDescriptors = descriptor.TileDescriptors;
@@ -448,6 +451,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		public string BreakCondition;
 		public string ValidLayoutCheck;
 		public string DefaultLootPool;
+		public bool AllowMisalignedSockets;
 		public WeightModifierDescriptor[] WeightModifiers;
 	}
 	public class RoomDescriptor {

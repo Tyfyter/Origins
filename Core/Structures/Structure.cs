@@ -17,6 +17,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.Core;
 using Terraria.Utilities;
 using Terraria.WorldBuilding;
 using static Origins.Core.Structures.DeserializedStructure;
@@ -31,6 +32,7 @@ namespace Origins.Core.Structures {
 		}
 		public Mod Mod { get; private set; }
 		public abstract string Name { get; }
+		public virtual bool AllowMisalignedSockets => false;
 		public virtual string DefaultLootPool => null;
 		protected readonly List<ARoom> rooms = [];
 		public IReadOnlyList<ARoom> Rooms => rooms;
@@ -41,6 +43,7 @@ namespace Origins.Core.Structures {
 			Load();
 			ValidateSocketsResolvable();
 			ValidateSocketsTerminable();
+			if (!AllowMisalignedSockets) ValidateSocketsSymmetrical();
 			for (int i = 0; i < rooms.Count; i++) Max(ref highestSocketCount, rooms[i].SocketKey.Count);
 		}
 		public void ValidateSocketsResolvable() {
@@ -102,6 +105,34 @@ namespace Origins.Core.Structures {
 					Main.NewText(message, Color.OrangeRed);
 					exceptions.Add(new FormatException(message));
 				}
+			}
+		}
+		public void ValidateSocketsSymmetrical() {
+			Dictionary<(string key, Direction direction), HashSet<RoomSocket.OffsetType>> offsets = [];
+			bool multiple = false;
+			for (int i = 0; i < rooms.Count; i++) {
+				foreach (RoomSocket socket in rooms[i].SocketKey.Values) {
+					(string key, Direction direction) newSocket = (socket.Key, socket.Direction);
+					switch (newSocket.direction) {
+						case Direction.Left:
+						newSocket.direction = Direction.Right;
+						break;
+						case Direction.Down:
+						newSocket.direction = Direction.Up;
+						break;
+					}
+					if (offsets.TryGetValue(newSocket, out HashSet<OffsetType> existingOffset)) {
+						if (existingOffset.Add(socket.Offset)) multiple = true;
+					} else offsets[newSocket] = [socket.Offset];
+				}
+			}
+			if (multiple) {
+				string message = $"{Name} has asymmetrical sockets: [{string.Join(", ", offsets
+					.Where(kvp => kvp.Value.Count > 1)
+					.Select(soc => $"{soc.Key.key}_{soc.Key.direction}/{soc.Key.direction.Inverse()}: {string.Join('/', soc.Value)}"))}], specify AllowMisalignedSockets: true if this is deliberate";
+				if (!OriginSystem.HasSetupAllContent) Origins.LogLoadingWarning(Language.GetText("{0}").WithFormatArgs(message));
+				Main.NewText(message, Color.OrangeRed);
+				if (AssemblyManager.IsLoadedModAssemblyDebugBuild(Mod.Name)) exceptions.Add(new FormatException(message));
 			}
 		}
 		public virtual bool IsValidLayout(StructureInstance instance) => true;
