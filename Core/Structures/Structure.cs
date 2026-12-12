@@ -458,8 +458,8 @@ namespace Origins.Core.Structures {
 			currentlyGenerating = this;
 			Structure.SetProgressMessage($"{rooms[^1].Room.Identifier}\n{rooms.Length}: {socketTracker.sockets.Count}");
 			if (WorldGenPreviewer.CancelRequested) return this;
-			if (newRoomOptions.TryPop(out (RoomInstance room, int index) newRoom)) {
-				if (!TryAdd(newRoom.room, out StructureInstance newInstance)) goto reselect;
+			if (PickRoom(newRoomOptions, out RoomInstance room, out _)) {
+				if (!TryAdd(room, out StructureInstance newInstance)) goto reselect;
 				currentlyGenerating = newInstance;
 				for (int i = newInstance.socketTracker.sockets.Count - 1; i >= 0; i--) {
 					SocketTracker.TrackedSocket trackedSocket = newInstance.socketTracker.sockets[i];
@@ -474,6 +474,38 @@ namespace Origins.Core.Structures {
 				return finalInstance;
 			}
 			return this;
+		}
+		static bool PickRoom(WeightedRandom<(RoomInstance room, int index)> newRoomOptions, out RoomInstance room, out int index) {
+			if (DebugConfig.Instance.FakeAshenRoomSelection) {
+				WorldGenPreviewer.fakeSelection = null;
+				WorldGenPreviewer.fakeSelectionCanceled = false;
+				WorldGenPreviewer.fakeSelectionOptions = newRoomOptions.elements
+					.Select(e => e.Item1)
+					.GroupBy(e => e.index)
+					.ToDictionary(
+						e => e.Key,
+						e => e.Select(e => e.room).ToArray()
+					);
+				while (WorldGenPreviewer.fakeSelection is null) {
+					if (WorldGenPreviewer.fakeSelectionDoRandom) {
+						WorldGenPreviewer.fakeSelectionDoRandom = false;
+						bool success = newRoomOptions.TryPop(out (RoomInstance room, int index) newRoom);
+						(room, index) = newRoom;
+						return success;
+					}
+					if (WorldGenPreviewer.fakeSelectionCanceled) {
+						room = default;
+						index = default;
+						return false;
+					}
+				}
+				(room, index) = WorldGenPreviewer.fakeSelection;
+				return true;
+			} else {
+				bool success = newRoomOptions.TryPop(out (RoomInstance room, int index) newRoom);
+				(room, index) = newRoom;
+				return success;
+			}
 		}
 		bool CanFillSocket(SocketTracker.TrackedSocket trackedSocket, FrozenDictionary<string, List<(ARoom room, char entrance)>[]> lookup) {
 			ARoom fromRoom = trackedSocket.FromRoom.Room;

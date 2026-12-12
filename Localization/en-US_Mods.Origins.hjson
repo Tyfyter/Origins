@@ -3238,6 +3238,11 @@ Configs: {
 			Label: History Length
 			Tooltip: ""
 		}
+
+		FakeAshenRoomSelection: {
+			Label: Fake Ashen Room Selection
+			Tooltip: ""
+		}
 	}
 
 	Journal_Default_UI_Mode: {

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using Mono.Cecil;
 using MonoMod.Cil;
 using Origins.Core.Structures;
@@ -9,6 +10,7 @@ using System.Reflection;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
+using Terraria.ModLoader.UI;
 using Terraria.UI.Chat;
 
 namespace Origins.CrossMod;
@@ -49,8 +51,6 @@ class WorldGenPreviewer : IModIntegration {
 		panX += offscreenXMin * Main.mapFullscreenScale;
 		panY += offscreenYMin * Main.mapFullscreenScale;
 		Color orange = Color.OrangeRed * 0.6f;
-		Color gold = Color.Goldenrod * 0.6f;
-		Color blue = Color.Blue * 0.6f;
 		Rectangle rect = default;
 		for (int i = 0; i < rooms.Length; i++) {
 			Rectangle item = rooms[i].GetBoundingBox();
@@ -68,9 +68,14 @@ class WorldGenPreviewer : IModIntegration {
 				i == rooms.Length - 1 ? new(153, 69, 0, 153) : orange
 			);
 		}
+		bool hoveringAny = false;
+		bool backspace = Keyboard.GetState().IsKeyDown(Keys.Back);
+		bool random = Keyboard.GetState().IsKeyDown(Keys.R);
+		bool up = Keyboard.GetState().IsKeyDown(Keys.PageUp);
+		bool down = Keyboard.GetState().IsKeyDown(Keys.PageDown);
 		for (int i = 0; i < socketTracker.sockets.Count; i++) {
 			SocketTracker.TrackedSocket item = socketTracker.sockets[i];
-
+			float colorMult = i == selectedSocket ? 1 : 0.6f;
 
 			rect.X = (int)((item.I - offscreenXMin) * Main.mapFullscreenScale + panX);
 			rect.Y = (int)((item.J - offscreenYMin) * Main.mapFullscreenScale + panY);
@@ -78,11 +83,12 @@ class WorldGenPreviewer : IModIntegration {
 			rect.Height = (int)Main.mapFullscreenScale;
 
 			// offscreenMin offsets the draw by 10 pixels
+			Color thisSocketColor = (item.Socket.Optional ? Color.Goldenrod : Color.Blue);
 			bool fail = failed.TryGetValue(new(item.I, item.J), out (Rectangle rect, Color color)[] rects);
 			Main.spriteBatch.Draw(
 				TextureAssets.MagicPixel.Value,
 				rect,
-				fail ? Color.Red : item.Socket.Optional ? gold : blue
+				fail ? Color.Red : (thisSocketColor * colorMult)
 			);
 			if (fail) {
 				Vector2 socketPos = rect.TopRight();
@@ -111,14 +117,97 @@ class WorldGenPreviewer : IModIntegration {
 					Main.spriteBatch,
 					FontAssets.ItemStack.Value, $"{item.I}, {item.J}\n{item.Socket.Key}",
 					rect.TopRight() - new Vector2(0, 29 * 2),
-					item.Socket.Optional ? Color.Goldenrod : Color.Blue,
+					thisSocketColor,
 					0,
 					default,
 					Vector2.One
 				);
+				hoveringAny = true;
+				if (Main.mouseLeft && !oldMouseLeft) {
+					selectedSocket = selectedSocket == i ? -1 : i; 
+				}
 			}
 		}
+		if (selectedSocket != -1 && (fakeSelectionOptions?.TryGetValue(selectedSocket, out RoomInstance[] options) ?? false)) {
+			Vector2 pos = new(16, 16);
+			for (int i = 0; i < options.Length; i++) {
+				if (i < scroll) continue;
+				snippet[0].Text = options[i].Room.Identifier;
+				if (options[i].Repetitions.Count != 0) snippet[0].Text += $" x{options[i].Repetitions.Count} ({options[i].Repetitions.Direction})";
+				ChatManager.DrawColorCodedStringWithShadow(
+					spriteBatch,
+					FontAssets.ItemStack.Value,
+					snippet,
+					pos,
+					0,
+					Vector2.Zero,
+					Vector2.One,
+					out int hoveredSnippet
+				);
+				if (hoveredSnippet != -1) {
+					UICommon.TooltipMouseText(snippet[0].Text);
+					if (Main.mouseLeft && !oldMouseLeft) {
+						fakeSelection = new(options[i], selectedSocket);
+						selectedSocket = -1;
+						break;
+					}
+					Rectangle item = options[i].GetBoundingBox();
+
+					rect.X = (int)((item.X - offscreenXMin) * Main.mapFullscreenScale + panX);
+					rect.Y = (int)((item.Y - offscreenYMin) * Main.mapFullscreenScale + panY);
+					rect.Width = (int)(item.Width * Main.mapFullscreenScale);
+					rect.Height = (int)(item.Height * Main.mapFullscreenScale);
+
+					// offscreenMin offsets the draw by 10 pixels
+
+					Main.spriteBatch.Draw(
+						TextureAssets.MagicPixel.Value,
+						rect,
+						Color.Lime
+					);
+					hoveringAny = true;
+				}
+				pos.Y += 32;
+				if (pos.Y > Main.screenHeight) {
+					if (down && !oldDown) {
+						scroll += Main.screenHeight / 32;
+					}
+					break;
+				}
+			}
+			if (up && !oldUp) {
+				scroll -= Main.screenHeight / 32;
+			}
+			Max(ref scroll, 0);
+		} else scroll = 0;
+		if (backspace && !oldBackspace) {
+			fakeSelectionCanceled = true;
+		}
+		if (random && !oldRandom) {
+			fakeSelectionDoRandom = true;
+		}
+		if (!hoveringAny && Main.mouseLeft && !oldMouseLeft) {
+			selectedSocket = -1;
+		}
+		oldMouseLeft = Main.mouseLeft;
+		oldBackspace = backspace;
+		oldRandom = random;
+		oldUp = up;
+		oldDown = down;
 	}
+	static readonly TextSnippet[] snippet = [new()];
+	static bool oldMouseLeft;
+	static bool oldBackspace;
+	static bool oldRandom;
+	static bool oldUp;
+	static bool oldDown;
+	static int selectedSocket = -1;
+	static int scroll = 0;
 	static Emissary<T> Const<T>(T value) => Emissary<T>.Const(value);
 	internal static Dictionary<Point, (Rectangle rect, Color color)[]> failed = [];
+	internal static volatile Dictionary<int, RoomInstance[]> fakeSelectionOptions;
+	internal static volatile FakeSelection fakeSelection;
+	internal static volatile bool fakeSelectionCanceled;
+	internal static volatile bool fakeSelectionDoRandom;
+	internal record class FakeSelection(RoomInstance Room, int Socket);
 }

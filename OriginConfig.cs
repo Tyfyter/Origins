@@ -307,6 +307,9 @@ namespace Origins {
 
 		[DefaultValue(false)]
 		public bool AnimatorMode = false;
+
+		[DefaultValue(false)]
+		public bool FakeAshenRoomSelection = false;
 #if DEBUG
 		const int history_default_length = 10;
 #else
