@@ -49,10 +49,10 @@ public abstract class OriginTile : ModTile {
 			}
 #else
 			ModContent.GetInstance<Error_TE_System>().AddTileEntity(new(i, j));
+#endif
 			left = i;
 			top = j;
 			return;
-#endif
 		}
 		TileUtils.GetMultiTileTopLeft(i, j, data, out left, out top);
 		for (int x = 0; x < data.Width; x++) {

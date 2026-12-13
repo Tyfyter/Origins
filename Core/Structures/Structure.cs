@@ -758,7 +758,7 @@ namespace Origins.Core.Structures {
 						AddChangeToRange(i + x, j + y);
 						//else if (socketTracker.IsImportant(i + x, j + y)) return false;
 						Tile existing = Main.tile[i + x, j + y];
-						if (existing.HasTile && !TileID.Sets.CanBeClearedDuringGeneration[existing.TileType] && !TileID.Sets.GeneralPlacementTiles[existing.TileType]) return false;
+						if (existing.HasTile && (!TileID.Sets.CanBeClearedDuringGeneration[existing.TileType] || !TileID.Sets.GeneralPlacementTiles[existing.TileType])) return false;
 						for (int k = 0; k < protectedStructuresToCheck.Count; k++) {
 							if (!protectedStructuresToCheck[k].Contains(i + x, j + y)) return false;
 						}

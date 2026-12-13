@@ -18,6 +18,7 @@ using Terraria.WorldBuilding;
 using static Origins.OriginExtensions;
 using static Terraria.ModLoader.ModContent;
 using static Terraria.WorldGen;
+using static tModPorter.ProgressUpdate;
 
 namespace Origins.World.BiomeData; 
 public partial class Ashen_Alt_Biome {
@@ -116,7 +117,8 @@ public partial class Ashen_Alt_Biome {
 			}));
 		}
 		if (originalPass.Name == "Smooth World") {
-			passes.Add(new PassLegacy("Paving Paradise", (_, _) => {
+			passes.Add(new PassLegacy("Paving Paradise", (progress, _) => {
+				Structure.currentProgress = progress;
 				RangeRandom rand = new(genRand, 0, Ashen_Generation_Pass.scrapyards.Count);
 				Rectangle factoryRect = Ashen_Generation_Pass.scrapyards[rand.Pop()];
 				Point factoryLoc = new(factoryRect.X + factoryRect.Width / 2, factoryRect.Y);
