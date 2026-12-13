@@ -264,7 +264,7 @@ namespace Origins.Core.Structures {
 			TileObjectData data = TileObjectData.GetTileData(type, objectData.style, objectData.alternate);
 			int left = objectData.xCoord;
 			int top = objectData.yCoord;
-			if (TileLoader.GetTile(type) is not IMultiTypeMultiTile) {
+			if (TileLoader.GetTile(type) is not IMultiTypeMultiTile || data.HookPlaceOverride.hook is null) {
 				for (int y = 0; y < data.Height; y++) {
 					pos.Y = top + y;
 					for (int x = 0; x < data.Width; x++) {
