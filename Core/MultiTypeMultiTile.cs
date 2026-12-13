@@ -24,6 +24,7 @@ namespace Origins.Core {
 		/// Defaults to 0, 0, which means that <see cref="MultiTypeMultiTile.IsMainTile"/> will function identically to <see cref="TileObjectData.IsTopLeft"/>
 		/// </summary>
 		public Point MainTileOffset => default;
+		public void OnPlaceTile(int i, int j, int left, int top, int style) { }
 	}
 	public class MultiTypeMultiTile : ILoadable {
 		static bool forcePlace = false;
@@ -83,7 +84,7 @@ namespace Origins.Core {
 							tile.BlockType = BlockType.Solid;
 							tile.TileFrameX = (short)num8;
 							tile.TileFrameY = (short)num9;
-							if (!Main.tileFrameImportant[tileType]) toFrame[i, j] = true;
+							toFrame[i, j] = true;
 							tile.TileType = tileType;
 						}
 					}
@@ -92,7 +93,11 @@ namespace Origins.Core {
 			}
 			for (int i = 0; i < tileData.Width; i++) {
 				for (int j = 0; j < tileData.Height; j++) {
-					if (toFrame[i, j] && !Main.tileFrameImportant[Framing.GetTileSafely(x + i, y + j).TileType]) WorldGen.TileFrame(x + i, y + j);
+					if (toFrame[i, j]) {
+						Tile tile = Framing.GetTileSafely(x + i, y + j);
+						if (TileLoader.GetTile(tile.TileType) is IMultiTypeMultiTile multiTile) multiTile.OnPlaceTile(x + i, y + j, x, y, style);
+						if (!Main.tileFrameImportant[tile.TileType]) WorldGen.TileFrame(x + i, y + j);
+					}
 				}
 			}
 			return 0;

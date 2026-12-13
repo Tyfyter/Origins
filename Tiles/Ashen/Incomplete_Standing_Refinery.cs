@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Origins.Core;
 using Origins.Graphics;
+using Origins.Items.Tools.Wiring;
 using Origins.NPCs.Ashen;
 using Origins.World.BiomeData;
 using ReLogic.Utilities;
@@ -171,6 +172,7 @@ namespace Origins.Tiles.Ashen {
 				});
 			}
 		}
+		public void OnPlaceTile(int i, int j, int left, int top, int style) => Ashen_Wire_Data.SetTilePowered(i, j, true);
 		int Repairboy.IReparableTile.RepairboyLimit => 3;
 		bool Repairboy.IReparableTile.NeedsRepair(int i, int j, ref float cost, ref Rectangle hitbox) => true;
 		void Repairboy.IReparableTile.Repair(int i, int j) { }
