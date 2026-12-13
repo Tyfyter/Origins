@@ -43,6 +43,7 @@ namespace Origins.Core.Structures {
 			Load();
 			ValidateSocketsResolvable();
 			ValidateSocketsTerminable();
+			ValidateSocketsReachable();
 			if (!AllowMisalignedSockets) ValidateSocketsSymmetrical();
 			for (int i = 0; i < rooms.Count; i++) Max(ref highestSocketCount, rooms[i].SocketKey.Count);
 		}
@@ -105,6 +106,37 @@ namespace Origins.Core.Structures {
 					Main.NewText(message, Color.OrangeRed);
 					exceptions.Add(new FormatException(message));
 				}
+			}
+		}
+		public void ValidateSocketsReachable() {
+			HashSet<(string key, Direction direction)> reachable = [];
+			List<ARoom> remainingRooms = [..rooms];
+			for (int i = remainingRooms.Count - 1; i >= 0; i--) {
+				if (remainingRooms[i] is ARoom { StartPos: char startPos } && remainingRooms[i].Map.Contains(startPos)) {
+					foreach (RoomSocket socket in remainingRooms[i].SocketKey.Values) {
+						reachable.Add((socket.Key, socket.Direction.Inverse()));
+					}
+					remainingRooms.RemoveAt(i);
+				}
+			}
+			bool anyChange;
+			do {
+				anyChange = false;
+				for (int i = remainingRooms.Count - 1; i >= 0; i--) {
+					if (remainingRooms[i].SocketKey.Values.Any(socket => reachable.Contains((socket.Key, socket.Direction)))) {
+						foreach (RoomSocket socket in remainingRooms[i].SocketKey.Values) {
+							reachable.Add((socket.Key, socket.Direction.Inverse()));
+						}
+						remainingRooms.RemoveAt(i);
+						anyChange = true;
+					}
+				}
+			} while (anyChange);
+			if (remainingRooms.Count > 0) {
+				string message = $"{Name} has unreachable rooms: [{string.Join(", ", remainingRooms.Select(r => r.Identifier))}]";
+				if (!OriginSystem.HasSetupAllContent) Origins.LogLoadingWarning(Language.GetText("{0}").WithFormatArgs(message));
+				Main.NewText(message, Color.OrangeRed);
+				exceptions.Add(new FormatException(message));
 			}
 		}
 		public void ValidateSocketsSymmetrical() {
