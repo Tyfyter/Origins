@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Origins.Graphics;
+using Origins.Tiles.Ashen;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
@@ -38,12 +39,21 @@ public abstract class OriginTile : ModTile {
 	}
 	public static void FrameSurrounding(int i, int j, out int left, out int top) {
 		TileObjectData data = TileObjectData.GetTileData(Main.tile[i, j]);
-#if DEBUG
 		if (data is null) {
+#if DEBUG
 			Tile tile = Main.tile[i, j];
-			throw new Exception("Please hover over tile & send a screenshot if you encounter this");
-		}
+			if (WorldGen.gen) {
+				ModContent.GetInstance<Error_TE_System>().AddTileEntity(new(i, j));
+			} else {
+				throw new Exception("Please hover over tile & send a screenshot if you encounter this");
+			}
+#else
+			ModContent.GetInstance<Error_TE_System>().AddTileEntity(new(i, j));
+			left = i;
+			top = j;
+			return;
 #endif
+		}
 		TileUtils.GetMultiTileTopLeft(i, j, data, out left, out top);
 		for (int x = 0; x < data.Width; x++) {
 			for (int y = 0; y < data.Height; y++) {
@@ -52,6 +62,11 @@ public abstract class OriginTile : ModTile {
 		}
 	}
 }
+#if DEBUG
+public class Error_TE_System : TESystem {
+
+}
+#endif
 public interface IDefiledTile {
 	public bool CountsForSpawns(NPCSpawnInfo spawnInfo) => true;
 }
