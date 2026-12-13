@@ -11,7 +11,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Origins.Tiles.Ashen {
-	public class Modular_Light_Fixture : OriginTile, IGlowingModTile/*, IAshenWireTile*/ {
+	public class Modular_Light_Fixture : OriginTile, IGlowingModTile, IAshenWireTile {
 		public static Vector3 LightColor => new(1.05f, 0.75f, 0f);
 		public static int ID { get; private set; }
 		public override void SetStaticDefaults() {
