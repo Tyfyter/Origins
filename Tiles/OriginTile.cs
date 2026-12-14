@@ -882,7 +882,7 @@ internal class VanillaTileOverlays : GlobalTile {
 		}
 	}
 	public override bool TileFrame(int i, int j, int type, ref bool resetFrame, ref bool noBreak) {
-		if (OriginClientConfig.Instance.DisableTileOverlays) return true;
+		if (OriginClientConfig.Instance.DisableTileOverlays || WorldGen.gen) return true;
 		if (forcedTileOverlays[type] is not ComplexFrameTile.TileOverlay[] overlays) return true;
 		for (int k = 0; k < overlays.Length; k++) overlays[k].TileFrame(i, j);
 		return true;
