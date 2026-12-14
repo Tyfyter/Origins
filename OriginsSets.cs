@@ -393,6 +393,23 @@ namespace Origins {
 				ProjectileID.ShadowFlameArrow,
 				ProjectileID.ShadowFlameKnife
 			);
+			public static bool[] ColdFireProjectiles { get; } = ProjectileID.Sets.Factory.CreateNamedSet(nameof(ColdFireProjectiles))
+			.Description("Projectiles which should trigger interactions involving cold fire (i.e. frostburn)")
+			.RegisterBoolSet(
+				ProjectileID.WandOfFrostingFrost,
+				ProjectileID.IceBoomerang,
+
+				ProjectileID.FrostburnArrow,
+
+				ProjectileID.FrostBlastHostile,
+				ProjectileID.FrostBlastFriendly,
+
+				ProjectileID.Amarok,
+				ProjectileID.CoolWhip,
+				ProjectileID.BallofFrost,
+				ProjectileID.FrostBoltSword,
+				ProjectileID.FrostBoltStaff
+			);
 			public static bool[] Fiberglass { get; } = ProjectileID.Sets.Factory.CreateNamedSet(nameof(Fiberglass))
 			.Description("Projectiles which should trigger interactions involving fiberglass").RegisterBoolSet(ProjectileID.BobberFiberglass);
 			public static float[] ReducedDeathEffectChance { get; } = ProjectileID.Sets.Factory.CreateNamedSet(nameof(ReducedDeathEffectChance))

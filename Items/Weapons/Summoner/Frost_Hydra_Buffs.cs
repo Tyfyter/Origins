@@ -248,8 +248,9 @@ namespace Origins.Items.Weapons.Summoner {
 		public static float MaxSize => 66f;
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 7;
-			ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
-			ProjectileID.Sets.TrailCacheLength[Projectile.type] = 21;
+			ProjectileID.Sets.TrailingMode[Type] = 0;
+			ProjectileID.Sets.TrailCacheLength[Type] = 21;
+			OriginsSets.Projectiles.ColdFireProjectiles[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.width = Projectile.height = 6;
