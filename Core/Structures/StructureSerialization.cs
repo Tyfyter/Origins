@@ -250,6 +250,7 @@ public abstract class DescriptorParameter : ILoadable {
 	}
 }
 public abstract class SerializableDescriptor<TSelf, T> : ModType where TSelf : SerializableDescriptor<TSelf, T> where T : IAdditionOperators<T, T, T> {
+	public string SerializedName => Mod is Origins ? Name : FullName;
 	protected sealed override void Register() {
 		ModTypeLookup<TSelf>.Register((TSelf)this);
 	}
@@ -405,7 +406,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 			BreakCondition = breakCondition?.ToString(),
 			ValidLayoutCheck = isValidLayout?.ToString(),
 			DefaultLootPool = DefaultLootPool,
-			WeightModifiers = weightModifiers.Select(m => m.Export()).ToArray()
+			WeightModifiers = weightModifiers?.Select(m => m.Export()).ToArray()
 		};
 		{
 			CompressorMap<char, string> sharedKeys = new();

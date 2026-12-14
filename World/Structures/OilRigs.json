@@ -8,7 +8,7 @@
 				"                ",
 				"                ",
 				"                ",
-				"  ss   d     s  ",
+				"  ss   D     s  ",
 				"fffffffSffffffff",
 				"..fffffffffffff.",
 				"...ffffffffffff.",
@@ -20,11 +20,8 @@
 				"......fffff.....",
 				"........ff......"
 			],
-			"StartPos": "S",
-			"Key": {
-				"d": "PlaceSpecialChest(Origins/Oil_Derrick,0,Origins/Oil_Derrick)"
-			},
 			"SocketKey": {},
+			"StartPos": "S",
 			"Tags": []
 		},
 		"Oil_Rig_2": {
@@ -35,7 +32,7 @@
 				"               ",
 				"               ",
 				"               ",
-				" s    d        ",
+				" s    D        ",
 				"ffffffSffffh jf",
 				".fffffffffffff.",
 				"..ffffffffffff.",
@@ -47,13 +44,12 @@
 				".....fffff.....",
 				".......ff......"
 			],
-			"StartPos": "S",
 			"Key": {
-				"s": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Oil)",
-				"d": "PlaceSpecialTile(Origins/Oil_Derrick,0,1)",
-				"j": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(HalfBlock)"
+				"j": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(HalfBlock)",
+				"s": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Oil)"
 			},
 			"SocketKey": {},
+			"StartPos": "S",
 			"Tags": []
 		},
 		"Oil_Rig_3": {
@@ -76,12 +72,12 @@
 				"......fffff.....",
 				"........ff......"
 			],
-			"StartPos": "S",
 			"Key": {
-				"h": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Oil)",
-				"*": "PlaceTile(Origins/Murky_Sludge)"
+				"*": "PlaceTile(Origins/Murky_Sludge)",
+				"h": "PlaceChest(Origins/Small_Storage_Container,2,Origins/Ashen_Oil)"
 			},
 			"SocketKey": {},
+			"StartPos": "S",
 			"Tags": []
 		},
 		"Oil_Rig_4": {
@@ -104,19 +100,20 @@
 				"......fffff.....",
 				"........ff......"
 			],
-			"StartPos": "S",
 			"SocketKey": {},
+			"StartPos": "S",
 			"Tags": []
 		}
 	},
 	"TileDescriptors": {
-		"d": "PlaceSpecialChest(Origins/Oil_Derrick,1,Origins/Oil_Derrick)",
-		"s": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(HalfBlock)",
-		"f": "PlaceTile(Origins/Tainted_Stone)",
 		"S": "PlaceTile(Origins/Tainted_Stone)",
+		"D": "PlaceSpecialChest(Origins/Oil_Derrick,0,-1,Origins/Oil_Derrick)",
+		"f": "PlaceTile(Origins/Tainted_Stone)",
 		" ": "Empty",
+		"s": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(HalfBlock)",
 		".": "Void",
-		"h": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(SlopeDownLeft)"
+		"h": "PlaceTile(Origins/Tainted_Stone)+SlopeTile(SlopeDownLeft)",
+		"d": "PlaceSpecialChest(Origins/Oil_Derrick,0,1,Origins/Oil_Derrick)"
 	},
 	"BreakCondition": "MaxRoomCount(1000)",
 	"DefaultLootPool": "Origins/Ashen_Pot"

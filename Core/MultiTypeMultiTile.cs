@@ -47,7 +47,7 @@ namespace Origins.Core {
 			int num2 = 0;
 			int num3 = 0;
 			TileObjectData tileData = TileObjectData.GetTileData(type, style, alternate);
-			int num4 = style = tileData.CalculatePlacementStyle(style, alternate, toBePlaced.random);
+			int num4 = style = tileData.CalculatePlacementStyle(0, alternate, toBePlaced.random);
 			int num5 = 0;
 			if (tileData.StyleWrapLimit > 0) {
 				num5 = num4 / tileData.StyleWrapLimit * tileData.StyleLineSkip;

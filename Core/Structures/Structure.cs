@@ -187,7 +187,7 @@ namespace Origins.Core.Structures {
 					if (!instance.TryAdd(new(startRoom, new Point(i, j) - startRoom.GetOrigin(startRoom.StartPos)), out instance)) break;
 					instance = instance.Sprawl(lookup);
 				} while (!(canGenerate = instance.CanGenerate()) && --tries > 0);
-				if (canGenerate && instance.rooms.Length > 1) {
+				if (canGenerate && instance.rooms.Length > 0) {
 					instance.Generate();
 					StructureInstance.currentlyGenerating = null;
 					return instance.GetBoundingBoxes();
@@ -403,7 +403,7 @@ namespace Origins.Core.Structures {
 			}
 			return true;
 		}
-		public override string ToString() => Parts is null ? nameof(Void) : string.Join('+', Parts.Select(p => p.Parameters?.Length > 0 ? $"{p.Source.FullName}({string.Join(',', p.Parameters)})" : p.Source.FullName));
+		public override string ToString() => Parts is null ? nameof(Void) : string.Join('+', Parts.Select(p => p.Parameters?.Length > 0 ? $"{p.Source.SerializedName}({string.Join(',', p.Parameters)})" : p.Source.SerializedName));
 		public static TileDescriptor operator +(TileDescriptor a, TileDescriptor b) => (a is null || b is null) ? (a ?? b) : new(a.Action + b.Action, CombineParts(a, b), a.Ignore && b.Ignore);
 	}
 	public record struct TileDescriptorPart(SerializableTileDescriptor Source, string[] Parameters);

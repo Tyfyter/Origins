@@ -388,8 +388,18 @@ namespace Origins.Core.Structures {
 					int style = 0;
 					int alternate = 0;
 					TileObjectData.GetTileInfo(tile, ref style, ref alternate);
+					string direction = "";
+					switch (data.Direction) {
+						case TileObjectDirection.PlaceLeft:
+						direction = ",-1";
+						break;
+						case TileObjectDirection.PlaceRight:
+						direction = ",1";
+						break;
+					}
+					string styleText = (style == 0 && string.IsNullOrEmpty(direction)) ? "" : $",{style}";
 					string lootPool = PlaceChest.GetLootPoolArg(chest.GivenName);
-					return $"{Name}({TileID.Search.GetName(tile.TileType)},{style}{lootPool})";
+					return $"{Name}({TileID.Search.GetName(tile.TileType)}{styleText}{direction}{lootPool})";
 				}
 				return null;
 			});
@@ -397,7 +407,9 @@ namespace Origins.Core.Structures {
 		public override void PlaceTile(int i, int j, CachedTileType type, int style, int dir, string[] parameters) {
 			base.PlaceTile(i, j, type, style, dir, parameters);
 			TileUtils.GetMultiTileTopLeft(i, j, TileObjectData.GetTileData(Main.tile[i, j]), out int left, out int top);
-			string lootPool = parameters.GetIfInRange(2, PlaceChest.currentDefaultLootPool);
+			int lootPoolIndex = 2;
+			if (parameters.IndexInRange(2) && int.TryParse(parameters[2], out _)) lootPoolIndex++;
+			string lootPool = parameters.GetIfInRange(lootPoolIndex, PlaceChest.currentDefaultLootPool);
 			if (lootPool is null) return;
 			if (TileLoader.GetTile(type.Value) is ICustomTELocation customTELocation) customTELocation.ModifyTELocation(ref left, ref top, i, j);
 			if (SpecialChest.TryGetChest(left, top) is not ChestData chest) throw new Exception();
@@ -405,7 +417,7 @@ namespace Origins.Core.Structures {
 				if (chest is RenameButton.IRenamable renamable) renamable.RenamableName = $"Missing loot pool {lootPool}";
 				return;
 			}
-			using ScopedOverride<Point?> _ = PotLootRule.OverridePosition(new(i, j));
+			using ScopedOverride<Point?> __ = PotLootRule.OverridePosition(new(i, j));
 			pool.Resolve(chest.Items(), new DropAttemptInfo() {
 				player = new() { luck = (float)Main.starGameMath() - 1 },
 				rng = WorldGen.genRand,
@@ -506,8 +518,9 @@ namespace Origins.Core.Structures {
 			if (Structure.ignoreEmpty.Contains(new(i, j))) return;
 			Tile tile = Main.tile[i, j];
 			tile.HasTile = false;
-		}, Parts: [new(new Empty(), [])]);
+		}, Parts: [new(null, [])]);
 		public override void Load() {
+			descriptor.Parts[0].Source = this;
 			AddSerializer(tile => tile.HasTile ? null : nameof(Empty));
 		}
 		protected override TileDescriptor Create(string[] parameters, string originalText) => descriptor;
