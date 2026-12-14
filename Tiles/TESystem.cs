@@ -14,6 +14,7 @@ using Terraria.ModLoader.IO;
 namespace Origins.Tiles {
 	public abstract class TESystem : ModSystem {
 		public int TESystemType { get; private set; }
+		public virtual string DisplayText => TESystemType.ToString();
 		static List<TESystem> TESystems;
 		public static int TESystemCount => TESystems.Count;
 		public List<Point16> tileEntityLocations = [];

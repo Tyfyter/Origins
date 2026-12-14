@@ -62,11 +62,9 @@ public abstract class OriginTile : ModTile {
 		}
 	}
 }
-#if DEBUG
 public class Error_TE_System : TESystem {
-
+	public override string DisplayText => "Error";
 }
-#endif
 public interface IDefiledTile {
 	public bool CountsForSpawns(NPCSpawnInfo spawnInfo) => true;
 }

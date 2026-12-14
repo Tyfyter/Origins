@@ -30,6 +30,7 @@ namespace Origins.Items.Other.Testing {
 			Rectangle frame = new(0, 0, 16, 16);
 			for (int i = 0; i < TESystem.TESystemCount; i++) {
 				TESystem system = TESystem.Get(i);
+				string displayText = system.DisplayText;
 				for (int j = 0; j < system.tileEntityLocations.Count; j++) {
 					Vector2 pos = system.tileEntityLocations[j].ToWorldCoordinates(0, 0) - Main.screenPosition;
 					if (pos.X >= 0 && pos.Y >= 0 && pos.X <= Main.screenWidth && pos.Y <= Main.screenHeight) {
@@ -39,7 +40,7 @@ namespace Origins.Items.Other.Testing {
 							frame,
 							Color.FloralWhite * 0.25f
 						);
-						ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, FontAssets.MouseText.Value, i + "", pos, Color.Beige, 0, Vector2.Zero, Vector2.One);
+						ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, FontAssets.MouseText.Value, displayText, pos, Color.Beige, 0, Vector2.Zero, Vector2.One);
 					}
 				}
 			}
