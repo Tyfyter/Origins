@@ -224,7 +224,7 @@ public class Ashen_Mineral : LootPool {
 	}*/
 	public override void SetStaticDefaults() {
 		//AddRule(new DropLootPoolRule<Rarer>());
-		AddRule(ItemDropRule.Common(ModContent.ItemType<Blast_Miner_Glove>(), 10, 1, 4));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Blast_Miner_Glove>(), 3));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Oil_Bucket>(), 2, 15, 56));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Silicon_Ore_Item>(), 1, 40, 121));
 		AddRule(ItemDropRule.Common(ItemID.Bomb, 1, 5, 11));
@@ -239,17 +239,17 @@ public class Ashen_Supplies : LootPool {
 	public class Rarer : LootPool {
 		public override void SetStaticDefaults() {
 			Sequential = true;
-			AddRule(ItemDropRule.Common(ItemID.Wrench, 1, 1, 10));
-			AddRule(ItemDropRule.Common(ItemID.WireCutter, 1, 1, 10));
-			AddRule(ItemDropRule.Common(ItemID.GrapplingHook, 1, 1, 5));
-			AddRule(ItemDropRule.Common(ModContent.ItemType<Blast_Miner_Glove>(), 2, 1, 2));
+			AddRule(ItemDropRule.Common(ItemID.Wrench));
+			AddRule(ItemDropRule.Common(ItemID.WireCutter));
+			AddRule(ItemDropRule.Common(ItemID.GrapplingHook));
+			AddRule(ItemDropRule.Common(ModContent.ItemType<Blast_Miner_Glove>(), 2));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<Gills>(), 2));
 		}
 	}
 	public override void SetStaticDefaults() {
 		AddRule(new DropLootPoolRule<Rarer>());
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Adjusto_Hook>(), 20));
-		AddRule(ItemDropRule.Common(ModContent.ItemType<C6_Jackhammer>(), 10, 1, 5));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<C6_Jackhammer>(), 54));
 		AddRule(ItemDropRule.Common(TileItem.ItemType<Delay_Component>(), 8, 2, 5));
 		AddRule(ItemDropRule.Common(TileItem.ItemType<Edge_Detector>(), 12, 3, 6));
 		AddRule(ItemDropRule.Common(Logic_Gate.Get(0b100).Type, 8, 2, 16));
@@ -257,8 +257,8 @@ public class Ashen_Supplies : LootPool {
 		AddRule(ItemDropRule.Common(Logic_Gate.Get(0b011).Type, 8, 1, 13));
 		AddRule(ItemDropRule.Common(Logic_Gate.Get(0b001).Type, 8, 1, 15));
 		AddRule(ItemDropRule.Common(Logic_Gate.Get(0b101).Type, 8, 1, 12));
-		AddRule(ItemDropRule.Common(ModContent.ItemType<Miter_Saw>(), 10, 1, 5));
-		AddRule(ItemDropRule.Common(ModContent.ItemType<Piledriver>(), 10, 1, 5));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Miter_Saw>(), 5));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Piledriver>(), 5));
 		AddRule(ItemDropRule.Common(TileItem.ItemType<Radio_Component>(), 8, 1, 7));
 		AddRule(ItemDropRule.Common(TileItem.Get<Modular_Light_Fixture>().Type, 7, 20, 40));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Transistor_Item>(), 7, 10, 25));
@@ -270,9 +270,9 @@ public class Ashen_Supplies : LootPool {
 		AddRule(ItemDropRule.Common(ItemID.Explosives, 2, 15, 30));
 		AddRule(ItemDropRule.Common(ItemID.FlareGun, 3));
 		AddRule(ItemDropRule.Common(ItemID.BlueFlare, 3, 35, 78));
-		AddRule(ItemDropRule.Common(ItemID.IronPickaxe, 7, 5, 8));
-		AddRule(ItemDropRule.Common(ItemID.IronHammer, 7, 5, 8));
-		AddRule(ItemDropRule.Common(ItemID.Minecart, 7, 1, 3));
+		AddRule(ItemDropRule.Common(ItemID.IronPickaxe, 4));
+		AddRule(ItemDropRule.Common(ItemID.IronHammer, 4));
+		AddRule(ItemDropRule.Common(ItemID.Minecart, 4));
 		AddRule(ItemDropRule.Common(ItemID.Wire, 7, 35, 125));
 		AddRule(ItemDropRule.Common(ItemID.OrangePaint, 7, 115, 250));
 		AddRule(ItemDropRule.Common(ItemID.Chain, 7, 80, 120));
@@ -288,7 +288,7 @@ public class Ashen_Medical : LootPool {
 	}*/
 	public override void SetStaticDefaults() {
 		//AddRule(new DropLootPoolRule<Rarer>());
-		AddRule(ItemDropRule.Common(ModContent.ItemType<Medical_Mask>(), 5, 1, 3));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Medical_Mask>(), 3));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Jumpsuit>(), 2));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Morphine>(), 1, 2, 16));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Blood_Pack>(), 2, 1, 11));
@@ -332,15 +332,15 @@ public class Ashen_Personal : LootPool {
 		AddRule(ItemDropRule.Common(ModContent.ItemType<First_Dream>(), 250));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Pincushion>(), 40));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Nineball>(), 25));
-		AddRule(ItemDropRule.Common(ModContent.ItemType<Stress_Ball>(), 2, 1, 2));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Stress_Ball>(), 3));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Jumpsuit>()));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Bang_Snap>(), 10, 35, 70));
-		AddRule(ItemDropRule.Common(ItemID.FamiliarShirt, 1, 1, 3));
-		AddRule(ItemDropRule.Common(ItemID.FamiliarPants, 1, 1, 4));
-		AddRule(ItemDropRule.Common(ItemID.Fedora, 5, 1, 2));
+		AddRule(ItemDropRule.Common(ItemID.FamiliarShirt));
+		AddRule(ItemDropRule.Common(ItemID.FamiliarPants));
+		AddRule(ItemDropRule.Common(ItemID.Fedora, 5));
 		AddRule(ItemDropRule.Common(ItemID.BallaHat, 10));
 		AddRule(ItemDropRule.Common(ItemID.EngineeringHelmet, 10));
-		AddRule(ItemDropRule.Common(ItemID.Beanie, 10, 1, 2));
+		AddRule(ItemDropRule.Common(ItemID.Beanie, 10));
 		AddRule(ItemDropRule.Common(ItemID.CatEars, 15));
 		AddRule(ItemDropRule.Common(ItemID.GangstaHat, 15));
 		AddRule(ItemDropRule.Common(ItemID.FuneralCoat, 20));
@@ -393,7 +393,7 @@ public class Ashen_Armory : LootPool {
 	public class Rarer : LootPool {
 		public override void SetStaticDefaults() {
 			Sequential = true;
-			AddRule(ItemDropRule.Common(ModContent.ItemType<Switchblade_Broadsword>(), 1, 1, 3));
+			AddRule(ItemDropRule.Common(ModContent.ItemType<Switchblade_Broadsword>()));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<Soldering_Iron>()));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<Defective_Mortar_Shell>()));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<Clunkaclusta>()));
@@ -401,9 +401,9 @@ public class Ashen_Armory : LootPool {
 	}
 	public override void SetStaticDefaults() {
 		AddRule(new DropLootPoolRule<Rarer>());
-		AddRule(ItemDropRule.Common(ModContent.ItemType<Tactical_SMG>(), 2, 1, 3));
-		AddRule(ItemDropRule.Common(ModContent.ItemType<Grease_Gun>(), 3, 1, 2));
-		AddRule(ItemDropRule.Common(ModContent.ItemType<DMR>(), 5, 1, 2));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Tactical_SMG>(), 2));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Grease_Gun>(), 3));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<DMR>(), 5));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Flak_Jacket>(), 3));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Flashbang>(), 2, 35, 185));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Link_Grenade>(), 1, 8, 150));
@@ -431,7 +431,7 @@ public class Ashen_Closet : LootPool {
 	public class Rarer : LootPool {
 		public override void SetStaticDefaults() {
 			Sequential = true;
-			AddRule(ItemDropRule.Common(ModContent.ItemType<SMART_Wrench>(), 1, 1, 2));
+			AddRule(ItemDropRule.Common(ModContent.ItemType<SMART_Wrench>()));
 		}
 	}
 	public override void SetStaticDefaults() {
@@ -484,7 +484,7 @@ public class Ashen_Lab : LootPool {
 		AddRule(ItemDropRule.Common(TileItem.ItemType<Gas_Generator>(), 5));
 		//AddRule(ItemDropRule.Common(TileItem.ItemType<Wave_Energy_Converter>(), 5));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Adjusto_Hook>(), 5));
-		AddRule(ItemDropRule.Common(ModContent.ItemType<Screwdriver>(), 2, 1, 3));
+		AddRule(ItemDropRule.Common(ModContent.ItemType<Screwdriver>(), 2));
 		AddRule(ItemDropRule.Common(ModContent.ItemType<Fire_Band>(), 3, 15, 30));
 		AddRule(ItemDropRule.Common(ItemID.Wire, 3, 15, 60));
 		AddRule(ItemDropRule.Common(ItemID.Cog, 3, 10, 40));
@@ -493,7 +493,7 @@ public class Ashen_Lab : LootPool {
 		public override void SetStaticDefaults() {
 			AddRule(ItemDropRule.Common(ModContent.ItemType<Distress_Beacon>(), 5));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<Sticky_Link_Grenade>(), 4, 25, 85));
-			AddRule(ItemDropRule.Common(ModContent.ItemType<Gas_Mask>(), 1, 1, 2));
+			AddRule(ItemDropRule.Common(ModContent.ItemType<Gas_Mask>()));
 			AddRule(ItemDropRule.Common(ItemID.SilverCoin, 1, 1, 5));
 			AddRule(ItemDropRule.Common(ItemID.EmptyBucket, 1, 3, 18));
 			AddRule(ItemDropRule.Common(ItemID.FlareGun, 8));
@@ -515,11 +515,11 @@ public class Ashen_Lab : LootPool {
 	}
 	public class Ashen_Replenish : LootPool {
 		public override void SetStaticDefaults() {
-			AddRule(ItemDropRule.Common(ModContent.ItemType<Gas_Mask>(), 2, 1, 2));
+			AddRule(ItemDropRule.Common(ModContent.ItemType<Gas_Mask>(), 2));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<PEE_Helmet>(), 2));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<PEE_Breastplate>(), 2));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<PEE_Greaves>(), 2));
-			AddRule(ItemDropRule.Common(ModContent.ItemType<Jumpsuit>(), 3, 1, 2));
+			AddRule(ItemDropRule.Common(ModContent.ItemType<Jumpsuit>(), 2));
 			AddRule(ItemDropRule.Common(ItemID.FlareGun, 8));
 			AddRule(ItemDropRule.Common(ItemID.BlueFlare, 8, 16, 48));
 			AddRule(ItemDropRule.Common(ItemID.Compass, 40));
@@ -533,7 +533,7 @@ public class Ashen_Lab : LootPool {
 	public class Ashen_ReplenishLore : LootPool {
 		public override void SetStaticDefaults() {
 			AddRule(ItemDropRule.Common(ModContent.ItemType<Worn_Paper_They_Found_Us>()).OncePerWorld());
-			AddRule(ItemDropRule.Common(ModContent.ItemType<Gas_Mask>(), 1, 1, 2));
+			AddRule(ItemDropRule.Common(ModContent.ItemType<Gas_Mask>()));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<PEE_Helmet>()));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<PEE_Breastplate>()));
 			AddRule(ItemDropRule.Common(ModContent.ItemType<PEE_Greaves>()));
@@ -542,7 +542,7 @@ public class Ashen_Lab : LootPool {
 			AddRule(ItemDropRule.Common(ItemID.Compass, 40));
 			AddRule(ItemDropRule.Common(ItemID.Grenade, 1, 25, 25));
 			AddRule(ItemDropRule.Common(ItemID.MusketBall, 3, 81, 81));
-			AddRule(ItemDropRule.Common(ItemID.Goggles, 2, 1, 2));
+			AddRule(ItemDropRule.Common(ItemID.Goggles));
 			AddRule(ItemDropRule.Common(ItemID.GoldCoin));
 		}
 	}
