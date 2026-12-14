@@ -15,7 +15,11 @@ namespace Origins.Projectiles {
 		NPC ownerNPC;
 		Vector2? ownerPosition;
 		public override bool InstancePerEntity => true;
-		public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => OriginsSets.Projectiles.IsEnemyOwned[entity.type] |= entity.hostile && !entity.trap;
+		public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) {
+			if (lateInstantiation) return OriginsSets.Projectiles.IsEnemyOwned[entity.type];
+			OriginsSets.Projectiles.IsEnemyOwned[entity.type] |= entity.hostile && !entity.trap;
+			return false;
+		}
 		public OwnerState TryGetOwnerPosition(out Vector2? ownerPosition) {
 			if (ownerNPC is not null) {
 				this.ownerPosition = ownerNPC.Center;
