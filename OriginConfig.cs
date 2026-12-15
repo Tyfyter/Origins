@@ -284,7 +284,9 @@ namespace Origins {
 				JsonConvert.PopulateObject(JsonDefaultValueAttribute?.Json ?? "{}", data, ConfigManager.serializerSettings);
 				Value = data;
 			}
-			SetupList();
+			try {
+				SetupList();
+			} catch (Exception) { }
 			Recalculate();
 		}
 
