@@ -38,6 +38,20 @@ namespace Origins.Core.Structures {
 			}, Parts: Initial(parameters));
 		}
 	}
+	public class PaintWall : SerializableTileDescriptor {
+		readonly TileDescriptor[] descriptors = new TileDescriptor[PaintID.IlluminantPaint];
+		public override void Load() {
+			AddSerializer(tile => tile.WallColor == PaintID.None ? null : $"PaintWall({PaintID.Search.GetName(tile.TileColor)})");
+		}
+		protected override TileDescriptor Create(string[] parameters, string originalText) {
+			if (!parameters[0].EndsWith("Paint")) parameters[0] += "Paint";
+			byte paintType = (byte)PaintID.Search.GetId(parameters[0]);
+			return descriptors[paintType] ??= new((_, _, i, j) => {
+				Tile tile = Main.tile[i, j];
+				tile.WallColor = paintType;
+			}, Parts: Initial(parameters));
+		}
+	}
 	public class PlaceWire : SerializableTileDescriptor {
 		public interface IIgnore;
 		public override void Load() {
