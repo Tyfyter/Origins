@@ -10,6 +10,7 @@ using System.Collections;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -172,7 +173,7 @@ public abstract class Structure {
 	public Rectangle[] Generate(int i, int j) {
 		if (exceptions.Count > 0) throw new AggregateException(exceptions);
 		PlaceChest.currentDefaultLootPool = null;
-		using ScopedOverride<string> _ = new(ref PlaceChest.currentDefaultLootPool, DefaultLootPool);
+		using ScopedOverride<string> d = new(ref PlaceChest.currentDefaultLootPool, DefaultLootPool);
 		FrozenDictionary<string, List<(ARoom room, char entrance)>[]> lookup = rooms.GenerateConnectionLookup();
 		WeightedRandom<ARoom> start = new(WorldGen.genRand);
 		for (int k = 0; k < rooms.Count; k++) {
@@ -184,7 +185,7 @@ public abstract class Structure {
 			int tries = 10;
 			do {
 				instance = new(this, new Point(i, j));
-				if (!instance.TryAdd(new(startRoom, new Point(i, j) - startRoom.GetOrigin(startRoom.StartPos)), out instance)) break;
+				if (!instance.TryAdd(new(startRoom, new Point(i, j) - startRoom.GetOrigin(startRoom.StartPos)), out instance, out _)) break;
 				instance = instance.Sprawl(lookup);
 			} while (!(canGenerate = instance.CanGenerate()) && --tries > 0);
 			if (canGenerate && instance.rooms.Length > 0) {
@@ -489,12 +490,12 @@ public class StructureInstance {
 		this.overlapTracker = overlapTracker ?? new();
 		socketTracker = requiredConnectionTracker ?? new();
 	}
-	public bool CanAdd(RoomInstance room) {
+	public bool CanAdd(RoomInstance room, out RoomInstance responsibleRoom) {
 		SocketTracker newSockets = socketTracker.Clone();
-		return room.CheckPosition(structure.Mod, rooms, overlapTracker, newSockets, false);
+		return room.CheckPosition(structure.Mod, rooms, overlapTracker, newSockets, out responsibleRoom, false);
 	}
-	public bool TryAdd(RoomInstance room, out StructureInstance result) {
-		if (!CheckOverlap(structure.Mod, room, out SocketTracker newSockets)) {
+	public bool TryAdd(RoomInstance room, out StructureInstance result, out RoomInstance responsibleRoom) {
+		if (!CheckOverlap(structure.Mod, room, out SocketTracker newSockets, out responsibleRoom)) {
 			result = this;
 			return false;
 		}
@@ -505,9 +506,9 @@ public class StructureInstance {
 		result = structureInstance;
 		return true;
 	}
-	public bool CheckOverlap(Mod mod, RoomInstance room, out SocketTracker newSockets) {
+	public bool CheckOverlap(Mod mod, RoomInstance room, out SocketTracker newSockets, out RoomInstance responsibleRoom) {
 		newSockets = socketTracker.Clone();
-		if (room.CheckPosition(mod, rooms, overlapTracker, newSockets)) return true;
+		if (room.CheckPosition(mod, rooms, overlapTracker, newSockets, out responsibleRoom)) return true;
 		overlapTracker.RemoveAtOrOver(rooms.Length);
 		return false;
 	}
@@ -521,8 +522,12 @@ public class StructureInstance {
 		currentlyGenerating = this;
 		Structure.SetProgressMessage($"{rooms[^1].Room.Identifier}\n{rooms.Length}: {socketTracker.sockets.Count}");
 		if (WorldGenPreviewer.CancelRequested) return this;
-		if (PickRoom(newRoomOptions, out RoomInstance room, out _)) {
-			if (!TryAdd(room, out StructureInstance newInstance)) goto reselect;
+		if (PickRoom(newRoomOptions, out RoomInstance room, out int socketIndex)) {
+			if (socketTracker.sockets[socketIndex].IsRoomFailed(this, room)) goto reselect;
+			if (!TryAdd(room, out StructureInstance newInstance, out RoomInstance responsibleRoom)) {
+				socketTracker.sockets[socketIndex].AddFailedRoom(room, responsibleRoom);
+				goto reselect;
+			}
 			currentlyGenerating = newInstance;
 			for (int i = newInstance.socketTracker.sockets.Count - 1; i >= 0; i--) {
 				SocketTracker.TrackedSocket trackedSocket = newInstance.socketTracker.sockets[i];
@@ -538,7 +543,7 @@ public class StructureInstance {
 		}
 		return this;
 	}
-	static bool PickRoom(WeightedRandom<(RoomInstance room, int index)> newRoomOptions, out RoomInstance room, out int index) {
+	static bool PickRoom(WeightedRandom<(RoomInstance room, int index)> newRoomOptions, out RoomInstance room, out int socketIndex) {
 		if (DebugConfig.Instance.FakeAshenRoomSelection) {
 			WorldGenPreviewer.fakeSelection = null;
 			WorldGenPreviewer.fakeSelectionCanceled = false;
@@ -553,20 +558,20 @@ public class StructureInstance {
 				if (WorldGenPreviewer.fakeSelectionDoRandom) {
 					WorldGenPreviewer.fakeSelectionDoRandom = false;
 					bool success = newRoomOptions.TryPop(out (RoomInstance room, int index) newRoom);
-					(room, index) = newRoom;
+					(room, socketIndex) = newRoom;
 					return success;
 				}
 				if (WorldGenPreviewer.fakeSelectionCanceled) {
 					room = default;
-					index = default;
+					socketIndex = default;
 					return false;
 				}
 			}
-			(room, index) = WorldGenPreviewer.fakeSelection;
+			(room, socketIndex) = WorldGenPreviewer.fakeSelection;
 			return true;
 		} else {
 			bool success = newRoomOptions.TryPop(out (RoomInstance room, int index) newRoom);
-			(room, index) = newRoom;
+			(room, socketIndex) = newRoom;
 			return success;
 		}
 	}
@@ -581,7 +586,8 @@ public class StructureInstance {
 			RoomInstance template = new(room, pos - room.GetOrigin(entrance));
 			foreach (Direction repeatDirection in room.GetRepetitionDirections(socket.Direction)) {
 				RoomInstance newInstance = template with { Repetitions = new(repeatDirection, room.RepetitionRange.Start.Value) };
-				if (CanAdd(newInstance)) return true;
+				if (trackedSocket.IsRoomFailed(this, newInstance)) continue;
+				if (CanAdd(newInstance, out _)) return true;
 			}
 		}
 		return false;
@@ -602,7 +608,8 @@ public class StructureInstance {
 				foreach (Direction repeatDirection in room.GetRepetitionDirections(direction)) {
 					for (int j = room.RepetitionRange.Start.Value; j <= room.RepetitionRange.End.Value; j++) {
 						RoomInstance newInstance = template with { Repetitions = new(repeatDirection, j) };
-						if (CanAdd(newInstance)) {
+						if (socketTracker.sockets[i].IsRoomFailed(this, newInstance)) continue;
+						if (CanAdd(newInstance, out _)) {
 							newRoomOptions.Add((newInstance, i), weight * socketWeight);
 							fail = false;
 						}
@@ -627,6 +634,7 @@ public class StructureInstance {
 		if (hasFailed) newRoomOptions.Clear();*/
 	}
 	public bool CanGenerate() {
+		return true;
 		if (socketTracker.RequiredCount > 0) return false;
 		if (!structure.IsValidLayout(this)) return false;
 		//if (!rooms.CanGenerate()) return false;
@@ -641,7 +649,7 @@ public class StructureInstance {
 		return boxes;
 	}
 }
-public record class RoomInstance(ARoom Room, Point Position, RepetitionData Repetitions = default) {
+public sealed record class RoomInstance(ARoom Room, Point Position, RepetitionData Repetitions = default) : IEquatable<RoomInstance> {
 	int minX, maxX, minY, maxY;
 	void ResetRange() {
 		minX = int.MaxValue;
@@ -725,7 +733,8 @@ public record class RoomInstance(ARoom Room, Point Position, RepetitionData Repe
 	}
 	static readonly FastFieldInfo<StructureMap, List<Rectangle>> _protectedStructures = "_protectedStructures";
 	static readonly List<Rectangle> protectedStructuresToCheck = [];
-	public bool CheckPosition(Mod mod, RoomInstance[] rooms, StructureOverlapTracker overlapTracker, SocketTracker socketTracker, bool addOverlap = true) {
+	public bool CheckPosition(Mod mod, RoomInstance[] rooms, StructureOverlapTracker overlapTracker, SocketTracker socketTracker, out RoomInstance responsibleRoom, bool addOverlap = true) {
+		responsibleRoom = default;
 		string[] map = Room.SplitMap;
 		Position.Deconstruct(out int i, out int j);
 		RepetitionData reps = Repetitions;
@@ -737,10 +746,12 @@ public record class RoomInstance(ARoom Room, Point Position, RepetitionData Repe
 			if (i + Room.Width >= Main.maxTilesX - 10 || j + Room.Height >= Main.maxTilesY - 10) return false;
 			for (int k = 0; k < rooms.Length; k++) {
 				if (rooms[k].Room == Room) {
+					responsibleRoom = rooms[k];
 					if (rooms[k].Position == new Point(i, j)) return false;
 					if (rooms[k].Position == Position - (new Point(i, j) - Position)) return false;
 				}
 			}
+			responsibleRoom = null;
 			protectedStructuresToCheck.Clear();
 			if (GenVars.structures is not null) {
 				structureRect.X = i;
@@ -754,15 +765,15 @@ public record class RoomInstance(ARoom Room, Point Position, RepetitionData Repe
 				for (int x = 0; x < map[y].Length; x++) {
 					char currentTile = map[y][x];
 					if (Room.SocketKey.TryGetValue(currentTile, out RoomSocket socket)) socketTracker.Add(socket, this, i + x, j + y, socket.Optional);
+					else if (socketTracker.IsImportant(i + x, j + y) && Room.Key[currentTile].Ignore) return false;
 					if (Room.Key[currentTile].Ignore) continue;
 					AddChangeToRange(i + x, j + y);
-					//else if (socketTracker.IsImportant(i + x, j + y)) return false;
 					Tile existing = Main.tile[i + x, j + y];
 					if (existing.HasTile && (!TileID.Sets.CanBeClearedDuringGeneration[existing.TileType] || !TileID.Sets.GeneralPlacementTiles[existing.TileType])) return false;
 					for (int k = 0; k < protectedStructuresToCheck.Count; k++) {
 						if (!protectedStructuresToCheck[k].Contains(i + x, j + y)) return false;
 					}
-					if (!overlapTracker.TryAdd(mod, rooms, i + x, j + y, this, addOverlap)) return false;
+					if (!overlapTracker.TryAdd(mod, rooms, i + x, j + y, this, out responsibleRoom, addOverlap)) return false;
 				}
 			}
 		} while (reps.Repeat(ref i, ref j, Room.Width, Room.Height));
@@ -781,6 +792,11 @@ public record class RoomInstance(ARoom Room, Point Position, RepetitionData Repe
 		} while (reps.Repeat(ref i, ref j, Room.Width, Room.Height));
 		return '\0';
 	}
+	public bool Equals(RoomInstance other) =>
+		Room == other.Room &&
+		Position == other.Position &&
+		Repetitions == other.Repetitions;
+	public override int GetHashCode() => HashCode.Combine(Room, Position, Repetitions);
 }
 public record struct RepetitionData(Direction Direction, int Count) {
 	public bool Repeat(ref int i, ref int j, int width, int height) {
@@ -839,7 +855,24 @@ public class SocketTracker {
 		requiredSockets = requiredSockets.ToList()
 	};
 	public record struct TrackedSocket(RoomSocket Socket, RoomInstance FromRoom, int I, int J) {
+		readonly Dictionary<RoomInstance, FailureData> failedRooms = [];
+		public readonly void AddFailedRoom(in RoomInstance room, in RoomInstance responsibleRoom) {
+			ref FailureData value = ref CollectionsMarshal.GetValueRefOrAddDefault(failedRooms, room, out _);
+			value.Rooms ??= [];
+			if (responsibleRoom is null) value.Other = true;
+			else value.Rooms.Add(responsibleRoom);
+		}
+		public readonly bool IsRoomFailed(StructureInstance structure, in RoomInstance room) {
+			ref FailureData value = ref CollectionsMarshal.GetValueRefOrNullRef(failedRooms, room);
+			if (Unsafe.IsNullRef(ref value)) return false;
+			if (value.Other) return true;
+			for (int i = 0; i < structure.rooms.Length; i++) {
+				if (value.Rooms.Contains(structure.rooms[i])) return true;
+			}
+			return false;
+		}
 		public readonly bool Matches(RoomSocket socket, int i, int j) => socket == Socket && i == I && j == J;
+		record struct FailureData(HashSet<RoomInstance> Rooms, bool Other);
 	}
 	public bool Contains(RoomSocket socket, int i, int j) {
 		for (int k = 0; k < sockets.Count; k++) {
@@ -853,7 +886,8 @@ public class StructureOverlapTracker {
 	public void Clear() {
 		Array.Clear(values);
 	}
-	public bool TryAdd(Mod mod, RoomInstance[] rooms, int i, int j, RoomInstance newRoom, bool addOverlap = true) {
+	public bool TryAdd(Mod mod, RoomInstance[] rooms, int i, int j, RoomInstance newRoom, out RoomInstance responsibleRoom, bool addOverlap = true) {
+		responsibleRoom = null;
 		if (!newRoom.GetTile(i, j).IsChar(out char newTile)) return true;
 		int depth = rooms.Length;
 		if (values[i, j] is null) {
@@ -870,7 +904,10 @@ public class StructureOverlapTracker {
 					break;
 				}
 				if (rooms[depths[k]].GetTile(i, j).IsChar(out char c)) {
-					if (!newDescriptor.CanOverlap(mod, rooms[depths[k]].Room.Key[c])) return false;
+					if (!newDescriptor.CanOverlap(mod, rooms[depths[k]].Room.Key[c])) {
+						responsibleRoom = rooms[depths[k]];
+						return false;
+					}
 				}
 			}
 		}
