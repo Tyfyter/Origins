@@ -23,8 +23,20 @@ using static Origins.Core.Structures.DeserializedStructure;
 
 namespace Origins.Core.Structures; 
 public abstract class SerializableTileDescriptor : SerializableDescriptor<SerializableTileDescriptor, TileDescriptor> {
+	static Accumulator<Tile, string> TileSerializer = null;
 	static Accumulator<Tile, string> Serializer = null;
 	protected internal static Mod CurrentlySerializingMod { get; internal set; }
+	protected static void AddBaseSerializer(Func<Tile, string> serializer) {
+		TileSerializer += (Tile tile, ref string data) => {
+			string newDesc = serializer(tile);
+			if (string.IsNullOrWhiteSpace(newDesc)) return;
+			if (data is null) {
+				data = newDesc;
+			} else {
+				data += "+" + newDesc;
+			}
+		};
+	}
 	protected static void AddSerializer(Func<Tile, string> serializer) {
 		Serializer += (Tile tile, ref string data) => {
 			string newDesc = serializer(tile);
@@ -50,7 +62,7 @@ public abstract class SerializableTileDescriptor : SerializableDescriptor<Serial
 		for (int i = 0; i < descriptors.Length; i++) descriptor += CreateSingle(mod, descriptors[i]);
 		return descriptor;
 	}
-	public static string Serialize(Tile tile) => Serializer.Accumulate(tile) ?? "Void";
+	public static string Serialize(Tile tile) => Serializer.Accumulate(tile, TileSerializer.Accumulate(tile)) ?? "Void";
 	protected TileDescriptorPart[] Initial(string[] parameters) => [new(this, parameters)];
 }
 public record class PostGenerateDescriptor(Action<PostGenerateParameters> Function, string[] Parts) : ISummable<PostGenerateDescriptor> {
