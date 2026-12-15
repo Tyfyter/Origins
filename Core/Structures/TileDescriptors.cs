@@ -134,6 +134,7 @@ namespace Origins.Core.Structures {
 			if (Main.tileFrameImportant[tile.TileType]) return typeof(PlaceFramedTile);
 			return typeof(PlaceTile);
 		}
+		protected static new void AddSerializer(Func<Tile, string> serializer) => AddBaseSerializer(serializer);
 		public override void Load() {
 			AddSerializer(tile => {
 				if (tile.HasTile && GetDescriptorType(tile) == typeof(PlaceTile)) {
@@ -508,7 +509,7 @@ namespace Origins.Core.Structures {
 	public class Void : SerializableTileDescriptor {
 		readonly TileDescriptor descriptor = new(null, null, Ignore: true);
 		public override void Load() {
-			AddSerializer(tile => Structure_Void_Marker.IsVoid(tile) ? nameof(Void) : null);
+			AddBaseSerializer(tile => Structure_Void_Marker.IsVoid(tile) ? nameof(Void) : null);
 		}
 		protected override TileDescriptor Create(string[] parameters, string originalText) => descriptor;
 		public override bool CanOverlap(string[] parameters, SerializableTileDescriptor otherSource, string[] otherParameters) => true;
@@ -522,12 +523,23 @@ namespace Origins.Core.Structures {
 		}, Parts: [new(null, [])]);
 		public override void Load() {
 			descriptor.Parts[0].Source = this;
-			AddSerializer(tile => tile.HasTile ? null : nameof(Empty));
+			AddBaseSerializer(tile => tile.HasTile ? null : nameof(Empty));
 		}
 		protected override TileDescriptor Create(string[] parameters, string originalText) => descriptor;
 		public override bool CanOverlap(string[] parameters, SerializableTileDescriptor otherSource, string[] otherParameters) {
 			if (otherSource is PlaceTile && otherParameters[0] == nameof(Door_Stopper)) return true;
 			return base.CanOverlap(parameters, otherSource, otherParameters);
 		}
+	}
+	public class Actuate : SerializableTileDescriptor {
+		static readonly TileDescriptor descriptor = new((_, _, i, j) => {
+			Tile tile = Main.tile[i, j];
+			tile.IsActuated = true;
+		}, Parts: [new(null, [])]);
+		public override void Load() {
+			descriptor.Parts[0].Source = this;
+			AddSerializer(tile => tile.IsActuated ? null : nameof(Actuate));
+		}
+		protected override TileDescriptor Create(string[] parameters, string originalText) => descriptor;
 	}
 }
