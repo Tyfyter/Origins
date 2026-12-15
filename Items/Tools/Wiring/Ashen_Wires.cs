@@ -281,7 +281,7 @@ namespace Origins.Items.Tools.Wiring {
 			data.IsTilePowered = value;
 			if (value) {
 				if (TileLoader.GetTile(tile.TileType) is IAshenPowerConduitTile conduitTile) {
-					Point position = new(i, j);
+					Point16 position = new(i, j);
 					if (conduitTile.ShouldCountAsPowerSource(position, 0)) PropegatePowerState(i, j, 0, value);
 					if (conduitTile.ShouldCountAsPowerSource(position, 1)) PropegatePowerState(i, j, 1, value);
 					if (conduitTile.ShouldCountAsPowerSource(position, 2)) PropegatePowerState(i, j, 2, value);
@@ -298,12 +298,12 @@ namespace Origins.Items.Tools.Wiring {
 			if (clearWireSkip) WiringMethods._wireSkip.Value.Clear();
 		}
 		public static void TryPropegateDepowered(int i, int j, int wireType) {
-			bool Counter(Point position) {
+			bool Counter(Point16 position) {
 				return Framing.GetTileSafely(position).Get<Ashen_Wire_Data>().GetWire(wireType);
 			}
 			bool powered = false;
-			bool Breaker(AreaAnalysis analysis) {
-				Point position = analysis.Counted[^1];
+			bool Breaker(AreaAnalysis16 analysis) {
+				Point16 position = analysis.Counted[^1];
 				Tile tile = Framing.GetTileSafely(position);
 				if (tile.Get<Logic_Gate_Data>().ShouldCountAsPowerSource(position, wireType)) powered = true;
 				ref Ashen_Wire_Data data = ref tile.Get<Ashen_Wire_Data>();
@@ -311,26 +311,26 @@ namespace Origins.Items.Tools.Wiring {
 				powered = data.IsTilePowered;
 				return false;
 			}
-			AreaAnalysis analysis = AreaAnalysis.March(i, j, AreaAnalysis.Orthogonals, Counter, Breaker);
-			IReadOnlyList<Point> tiles = analysis.Counted;
+			AreaAnalysis16 analysis = AreaAnalysis16.March(i, j, AreaAnalysis16.Orthogonals, Counter, Breaker);
+			IReadOnlyList<Point16> tiles = analysis.Counted;
 			for (int k = 0; k < tiles.Count; k++) {
 				if (!powered) SetPowered(tiles[k].X, tiles[k].Y, wireType, false);
 				if (TileLoader.GetTile(Framing.GetTileSafely(tiles[k]).TileType) is IAshenPowerConduitTile conduitTile) conduitTile.Poke(tiles[k], wireType);
 			}
 		}
 		public static void PropegatePowerState(int i, int j, int wireType, bool value) {
-			bool Counter(Point position) {
+			bool Counter(Point16 position) {
 				return Framing.GetTileSafely(position).Get<Ashen_Wire_Data>().GetWire(wireType);
 			}
-			bool Breaker(AreaAnalysis analysis) => false;
-			IReadOnlyList<Point> tiles = AreaAnalysis.March(i, j, AreaAnalysis.Orthogonals, Counter, Breaker).Counted;
+			bool Breaker(AreaAnalysis16 analysis) => false;
+			IReadOnlyList<Point16> tiles = AreaAnalysis16.March(i, j, AreaAnalysis16.Orthogonals, Counter, Breaker).Counted;
 			for (int k = 0; k < tiles.Count; k++) {
 				SetPowered(tiles[k].X, tiles[k].Y, wireType, value);
 				if (TileLoader.GetTile(Framing.GetTileSafely(tiles[k]).TileType) is IAshenPowerConduitTile conduitTile) conduitTile.Poke(tiles[k], wireType);
 			}
 		}
-		static readonly HashSet<Point> poked = [];
-		public static void PokeConnected(Point position, int exceptWire) {
+		static readonly HashSet<Point16> poked = [];
+		public static void PokeConnected(Point16 position, int exceptWire) {
 			if (!poked.Add(position)) return;
 			try {
 				for (int i = 0; i < 3; i++) {
@@ -340,11 +340,11 @@ namespace Origins.Items.Tools.Wiring {
 				poked.Remove(position);
 			}
 			static void PokeKind(int i, int j, int wireType) {
-				bool Counter(Point position) {
+				bool Counter(Point16 position) {
 					return Framing.GetTileSafely(position).Get<Ashen_Wire_Data>().GetWire(wireType);
 				}
-				static bool Breaker(AreaAnalysis analysis) => false;
-				IReadOnlyList<Point> tiles = AreaAnalysis.March(i, j, AreaAnalysis.Orthogonals, Counter, Breaker).Counted;
+				static bool Breaker(AreaAnalysis16 analysis) => false;
+				IReadOnlyList<Point16> tiles = AreaAnalysis16.March(i, j, AreaAnalysis16.Orthogonals, Counter, Breaker).Counted;
 				for (int k = 0; k < tiles.Count; k++) {
 					if (TileLoader.GetTile(Framing.GetTileSafely(tiles[k]).TileType) is IAshenPowerConduitTile conduitTile) conduitTile.Poke(tiles[k], wireType);
 				}
@@ -511,15 +511,15 @@ namespace Origins.Items.Tools.Wiring {
 		}
 	}
 	public interface IAshenPowerConduitTile {
-		static readonly FungibleSet<Point> walkedConduitOutputs = [];
-		public bool ShouldCountAsPowerSource(Point position, int forWireType);
-		public void Poke(Point position, int fromWireType) => Ashen_Wire_Data.PokeConnected(position, fromWireType);
-		public static bool FindValidPowerSource(Point position, int wireType) {
-			bool Counter(Point position) {
+		static readonly FungibleSet<Point16> walkedConduitOutputs = [];
+		public bool ShouldCountAsPowerSource(Point16 position, int forWireType);
+		public void Poke(Point16 position, int fromWireType) => Ashen_Wire_Data.PokeConnected(position, fromWireType);
+		public static bool FindValidPowerSource(Point16 position, int wireType) {
+			bool Counter(Point16 position) {
 				return Framing.GetTileSafely(position).Get<Ashen_Wire_Data>().GetWire(wireType);
 			}
-			bool Breaker(AreaAnalysis analysis) {
-				Point position = analysis.Counted[^1];
+			bool Breaker(AreaAnalysis16 analysis) {
+				Point16 position = analysis.Counted[^1];
 				Tile tile = Framing.GetTileSafely(position);
 				if (tile.Get<Logic_Gate_Data>().ShouldCountAsPowerSource(position, wireType, true)) return true;
 				if (walkedConduitOutputs[position] > 0) return false;
@@ -527,11 +527,11 @@ namespace Origins.Items.Tools.Wiring {
 				if (data.IsTilePowered && TileLoader.GetTile(tile.TileType) is IAshenPowerConduitTile conduitTile && !conduitTile.ShouldCountAsPowerSource(position, wireType)) return false;
 				return data.IsTilePowered;
 			}
-			return AreaAnalysis.March(position.X, position.Y, AreaAnalysis.Orthogonals, Counter, Breaker).Broke;
+			return AreaAnalysis16.March(position.X, position.Y, AreaAnalysis16.Orthogonals, Counter, Breaker).Broke;
 		}
 		protected readonly struct WalkedConduitOutput : IDisposable {
-			public readonly Point position;
-			public WalkedConduitOutput(Point position) {
+			public readonly Point16 position;
+			public WalkedConduitOutput(Point16 position) {
 				this.position = position;
 				walkedConduitOutputs[position]++;
 			}
@@ -539,7 +539,7 @@ namespace Origins.Items.Tools.Wiring {
 		}
 		protected readonly struct WalkedConduitOutputs : IDisposable {
 			public readonly WalkedConduitOutput[] positions;
-			public WalkedConduitOutputs(params Point[] positions) {
+			public WalkedConduitOutputs(params Point16[] positions) {
 				this.positions = new WalkedConduitOutput[positions.Length];
 				for (int i = 0; i < positions.Length; i++) this.positions[i] = new(positions[i]);
 			}

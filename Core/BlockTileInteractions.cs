@@ -3,6 +3,7 @@ using Origins.World;
 using System;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -52,9 +53,9 @@ public class BlockTileInteractions : ILoadable {
 		return true;
 	}
 	public void Unload() { }
-	static readonly HashSet<Point> reachablePoints = [];
+	static readonly HashSet<Point16> reachablePoints = [];
 	//Remove allocations for list & list items
-	static readonly List<Point> discardCounted = [];
+	static readonly List<Point16> discardCounted = [];
 	static int TileRangeX => Math.Min(Player.tileRangeX, 50);
 	static int TileRangeY => Math.Min(Player.tileRangeY, 50);
 	static bool IsReachable(int x, int y, SmartInteractScanSettings? settings = null) {
@@ -86,7 +87,7 @@ public class BlockTileInteractions : ILoadable {
 				range.LY = Utils.Clamp(range.LY, 10, Main.maxTilesY - 10);
 				range.HY = Utils.Clamp(range.HY, 10, Main.maxTilesY - 10);
 			}
-			AreaAnalysis.March((int)player.position.X / 16, (int)player.position.Y / 16, AreaAnalysis.Orthogonals, Count, Break, reachablePoints, discardCounted);
+			AreaAnalysis16.March((int)player.position.X / 16, (int)player.position.Y / 16, AreaAnalysis16.Orthogonals, Count, Break, reachablePoints, discardCounted);
 		}
 		pos.X = x;
 		pos.Y = y;
@@ -95,10 +96,10 @@ public class BlockTileInteractions : ILoadable {
 			TileUtils.GetMultiTileTopLeft(x, y, data, out pos.X, out pos.Y);
 			if (TileLoader.GetTile(tile.TileType) is IMultiTypeMultiTile multitile) pos += multitile.MainTileOffset;
 		}
-		return reachablePoints.Contains(pos);
+		return reachablePoints.Contains(new(pos));
 
-		static bool Break(AreaAnalysis analysis) => false;
-		static bool Count(Point position) {
+		static bool Break(AreaAnalysis16 analysis) => false;
+		static bool Count(Point16 position) {
 			if (position.X < range.LX || position.X > range.HX) return false;
 			if (position.Y < range.LY || position.Y > range.HY) return false;
 			Tile tile = Main.tile[position];
@@ -107,7 +108,7 @@ public class BlockTileInteractions : ILoadable {
 				if (Main.tileFrameImportant[tile.TileType] && TileObjectData.GetTileData(tile) is TileObjectData data) {
 					TileUtils.GetMultiTileTopLeft(position.X, position.Y, data, out pos.X, out pos.Y);
 					if (TileLoader.GetTile(tile.TileType) is IMultiTypeMultiTile multitile) pos += multitile.MainTileOffset;
-					reachablePoints.Add(pos);
+					reachablePoints.Add(new(pos));
 				}
 				return false;
 			}

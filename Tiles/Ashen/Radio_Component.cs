@@ -70,7 +70,7 @@ public class Radio_Component : OriginTile, IComplexMineDamageTile, IAshenWireTil
 	public override void HitWire(int i, int j) {
 		if (!Ashen_Wire_Data.HittingAshenWires && TileEntity.TryGet(i, j, out Radio_Component_TE te)) te.TriggerVanilla();
 	}
-	public void Poke(Point position, int fromWireType) {
+	public void Poke(Point16 position, int fromWireType) {
 		if (!TileEntity.TryGet(position.X, position.Y, out Radio_Component_TE te) || te.Mode != Mode.Receive) return;
 		te.GetReceiveWires(out int input, out _);
 		if (fromWireType == input) Ashen_Wire_Data.SetTilePowered(position.X, position.Y, false);// && !IsPowered(position.X, position.Y)
@@ -81,7 +81,7 @@ public class Radio_Component : OriginTile, IComplexMineDamageTile, IAshenWireTil
 		using IAshenPowerConduitTile.WalkedConduitOutput __ = new(new(i, j));
 		return Ashen_Wire_Data.GetPower(i, j, input) && IAshenPowerConduitTile.FindValidPowerSource(new(i, j), input);
 	}
-	public bool ShouldCountAsPowerSource(Point position, int forWireType) {
+	public bool ShouldCountAsPowerSource(Point16 position, int forWireType) {
 		if (!TileEntity.TryGet(position.X, position.Y, out Radio_Component_TE te) || te.Mode != Mode.Receive) return false;
 		using IAshenPowerConduitTile.WalkedConduitOutput _ = new(position);
 		te.GetReceiveWires(out int input, out int output);
@@ -95,16 +95,16 @@ public class Radio_Component : OriginTile, IComplexMineDamageTile, IAshenWireTil
 		tileFrameX = 0;
 		tileFrameY = 0;
 	}
-	public record class UI(Point Position) : AComponentUI(Position) {
-		public UI(int i, int j) : this(new Point(i, j)) { }
+	public record class UI(Point16 Position) : AComponentUI(Position) {
+		public UI(int i, int j) : this(new Point16(i, j)) { }
 		public override bool ShouldClose => base.ShouldClose || !GetTE(out _);
-		bool GetTE(out Radio_Component_TE tileEntity) => TileEntity.TryGet(new(Position), out tileEntity);
+		bool GetTE(out Radio_Component_TE tileEntity) => TileEntity.TryGet(Position, out tileEntity);
 		public override LocalizedText Title => Language.GetOrRegister("Mods.Origins.Items.Radio_Component_Item.DisplayName");
 		UIElement wireRoot;
 		Action deactivate;
 		public override Action Initialize(UIElement root) {
 			root.Append(new UIImageFramed(ComponentUI.Textures, new(486, 2, 240, 150)));
-			root.Append(new Radio_Element(new(Position), this) {
+			root.Append(new Radio_Element(Position, this) {
 				Left = new(2, 0),
 				Top = new(0, 1)
 			});

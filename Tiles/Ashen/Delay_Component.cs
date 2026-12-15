@@ -72,7 +72,7 @@ public class Delay_Component : OriginTile, IComplexMineDamageTile, IAshenWireTil
 	bool isProcessingDelayComponent = false;
 	public bool IsPowered(int i, int j) {
 		Tile tile = Main.tile[i, j];
-		Point pos = new(i, j);
+		Point16 pos = new(i, j);
 		bool inputPower = false;
 		if (tile.Get<Ashen_Wire_Data>().AnyPower) {
 			using ScopedOverride<bool> process = isProcessingDelayComponent.ScopedOverride(true);
@@ -83,8 +83,8 @@ public class Delay_Component : OriginTile, IComplexMineDamageTile, IAshenWireTil
 		}
 		return inputPower;
 	}
-	static readonly HashSet<Point> steppedForPower = [];
-	public bool ShouldCountAsPowerSource(Point position, int forWireType) {
+	static readonly HashSet<Point16> steppedForPower = [];
+	public bool ShouldCountAsPowerSource(Point16 position, int forWireType) {
 		if (!isProcessingDelayComponent) return true;
 		if (!steppedForPower.Add(position)) return false;
 		try {
@@ -93,7 +93,7 @@ public class Delay_Component : OriginTile, IComplexMineDamageTile, IAshenWireTil
 			steppedForPower.Remove(position);
 		}
 	}
-	public void Poke(Point position, int fromWireType) => UpdatePowerState(position.X, position.Y, IsPowered(position.X, position.Y));
+	public void Poke(Point16 position, int fromWireType) => UpdatePowerState(position.X, position.Y, IsPowered(position.X, position.Y));
 	public override void HitWire(int i, int j) {
 		if (!Ashen_Wire_Data.HittingAshenWires && TileEntity.TryGet(i, j, out Delay_Component_TE te)) te.TriggerVanilla();
 	}
@@ -112,14 +112,14 @@ public class Delay_Component : OriginTile, IComplexMineDamageTile, IAshenWireTil
 			drawData.glowSourceRect = new(0, 18 * te.Frame, 16, 16);
 		}
 	}
-	public record class UI(Point Position) : AComponentUI(Position) {
-		public UI(int i, int j) : this(new Point(i, j)) { }
+	public record class UI(Point16 Position) : AComponentUI(Position) {
+		public UI(int i, int j) : this(new Point16(i, j)) { }
 		public override bool ShouldClose => base.ShouldClose || !GetTE(out _);
-		bool GetTE(out Delay_Component_TE tileEntity) => TileEntity.TryGet(new(Position), out tileEntity);
+		bool GetTE(out Delay_Component_TE tileEntity) => TileEntity.TryGet(Position, out tileEntity);
 		public override LocalizedText Title => Language.GetOrRegister("Mods.Origins.Items.Delay_Component_Item.DisplayName");
 		public override Action Initialize(UIElement root) {
 			root.Append(new UIImageFramed(ComponentUI.Textures, new(728, 2, 240, 150)));
-			root.Append(new Delay_Element(new(Position)) {
+			root.Append(new Delay_Element(Position) {
 				Left = new(2, 0),
 				Top = new(0, 1)
 			});

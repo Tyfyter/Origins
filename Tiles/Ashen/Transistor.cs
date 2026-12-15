@@ -46,12 +46,10 @@ namespace Origins.Tiles.Ashen {
 		}
 		public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak) {
 			Tile tile = Main.tile[i, j];
-			Point pos = new(i, j);
-			Point direction = GetDirection(tile);
+			Point16 pos = new(i, j);
+			Point16 direction = GetDirection(tile);
 			bool IsInvalidConnecton(int offset) {
-				Point position = pos;
-				position.X += direction.X * offset;
-				position.Y += direction.Y * offset;
+				Point16 position = pos + new Point16(direction.X * offset, direction.Y * offset);
 				Tile other = Framing.GetTileSafely(position);
 				if (!other.HasTile) return true;
 				if (other.TileType != Type) return true;
@@ -96,7 +94,7 @@ namespace Origins.Tiles.Ashen {
 				case 1: {
 					tile.TileFrameY = (short)((tile.TileFrameY + 3 * 18) % (6 * 18));
 					Wiring.SkipWire(i, j);
-					UpdateTransistor(new Point(i, j) - GetDirection(tile));
+					UpdateTransistor(new Point16(i, j) - GetDirection(tile));
 					break;
 				}
 			}
@@ -115,7 +113,7 @@ namespace Origins.Tiles.Ashen {
 		public bool IsPowered(int i, int j) {
 			Tile tile = Main.tile[i, j];
 			if ((tile.TileFrameY / 18) % 3 != 0) return false;
-			Point pos = new(i, j);
+			Point16 pos = new(i, j);
 			bool inputPower = false;
 			if (tile.Get<Ashen_Wire_Data>().AnyPower) {
 				using IAshenPowerConduitTile.WalkedConduitOutput _ = new(pos);
@@ -125,9 +123,9 @@ namespace Origins.Tiles.Ashen {
 			}
 			return inputPower;
 		}
-		public static void UpdateTransistor(Point pos) {
+		public static void UpdateTransistor(Point16 pos) {
 			Tile input = Main.tile[pos];
-			Point dir = GetDirection(input);
+			Point16 dir = GetDirection(input);
 
 			pos += dir;
 			Tile @switch = Main.tile[pos];
@@ -146,7 +144,7 @@ namespace Origins.Tiles.Ashen {
 		static void NetSyncTile(int i, int j) {
 			NetMessage.SendData(MessageID.TileSquare, Main.myPlayer, -1, null, i, j, 1, 1);
 		}
-		public static Point GetDirection(Tile tile) {
+		public static Point16 GetDirection(Tile tile) {
 			switch (tile.TileFrameX / 18) {
 				case 0:
 				return new(0, 1);
@@ -187,7 +185,7 @@ namespace Origins.Tiles.Ashen {
 			}
 			(int i, int j) = first.Value;
 			UpdatePowerState(i, j, IsPowered(i, j));
-			UpdateTransistor(first.Value);
+			UpdateTransistor(new(first.Value));
 			return true;
 		}
 		public static bool TryGetPlacement(Point pos, out IEnumerable<(Point pos, Point frame)> placement) {
@@ -241,9 +239,9 @@ namespace Origins.Tiles.Ashen {
 			}
 		}
 
-		public bool ShouldCountAsPowerSource(Point position, int forWireType) {
+		public bool ShouldCountAsPowerSource(Point16 position, int forWireType) {
 			using IAshenPowerConduitTile.WalkedConduitOutput _ = new(position);
-			Point dir = GetDirection(Main.tile[position]);
+			Point16 dir = GetDirection(Main.tile[position]);
 			position -= dir + dir;
 			return IAshenPowerConduitTile.FindValidPowerSource(position, 0)
 				|| IAshenPowerConduitTile.FindValidPowerSource(position, 1)

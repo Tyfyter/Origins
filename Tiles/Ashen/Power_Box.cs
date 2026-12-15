@@ -80,7 +80,7 @@ namespace Origins.Tiles.Ashen {
 		public bool IsPowered(int i, int j) {
 			Tile tile = Main.tile[i, j];
 			bool inputPower = false;
-			Point pos = default;
+			Point16 pos = default;
 			TileObjectData data = TileObjectData.GetTileData(Main.tile[i, j]);
 			TileUtils.GetMultiTileTopLeft(i, j, data, out int left, out int top);
 			for (int y = 0; !inputPower && y < data.Height; y++) {
@@ -92,9 +92,8 @@ namespace Origins.Tiles.Ashen {
 				inputPower = false;
 				using IAshenPowerConduitTile.WalkedConduitOutputs _ = new(left, top, data.Width, data.Height);
 				for (int y = 0; !inputPower && y < data.Height; y++) {
-					pos.Y = top + y;
 					for (int x = 0; !inputPower && x < data.Width; x++) {
-						pos.X = left + x;
+						pos = new(left + x, top + y);
 						inputPower = IAshenPowerConduitTile.FindValidPowerSource(pos, 0)
 								|| IAshenPowerConduitTile.FindValidPowerSource(pos, 1)
 								|| IAshenPowerConduitTile.FindValidPowerSource(pos, 2);
@@ -197,18 +196,16 @@ namespace Origins.Tiles.Ashen {
 				}
 			}
 		}
-		public bool ShouldCountAsPowerSource(Point position, int forWireType) {
-			Point pos = default;
+		public bool ShouldCountAsPowerSource(Point16 position, int forWireType) {
 			TileObjectData data = TileObjectData.GetTileData(Main.tile[position]);
 			TileUtils.GetMultiTileTopLeft(position.X, position.Y, data, out int left, out int top);
 			bool powered = false;
 			using IAshenPowerConduitTile.WalkedConduitOutputs _ = new(left, top, data.Width, data.Height);
 			for (int y = 0; !powered && y < data.Height; y++) {
-				pos.Y = top + y;
 				for (int x = 0; !powered && x < data.Width; x++) {
-					pos.X = left + x;
+					Point16 pos = new(left + x, top + y);
 					for (int i = 0; !powered && i < 3; i++) {
-						powered = IAshenPowerConduitTile.FindValidPowerSource(pos, i);
+						powered = IAshenPowerConduitTile.FindValidPowerSource(default, i);
 					}
 				}
 			}

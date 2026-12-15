@@ -122,8 +122,8 @@ public class Logic_Gate(Logic_Gate_Data.LogicGateTruthTable truthTable, string n
 
 		return false;
 	}
-	public record class UI(Point Position) : AComponentUI(Position) {
-		public UI(int i, int j) : this(new Point(i, j)) { }
+	public record class UI(Point16 Position) : AComponentUI(Position) {
+		public UI(int i, int j) : this(new Point16(i, j)) { }
 		public override bool ShouldClose => base.ShouldClose || Main.tile[Position].Get<Logic_Gate_Data>().TruthTable.IsEmpty;
 		public ref Logic_Gate_Data Data => ref Main.tile[Position].Get<Logic_Gate_Data>();
 		public override LocalizedText Title => Get(Data.TruthTable).DisplayName;
@@ -218,11 +218,11 @@ public struct Logic_Gate_Data : ITileData, IBroken {
 		if (value) bits |= mask;
 		else bits &= (byte)~mask;
 	}
-	public readonly bool ShouldCountAsPowerSource(Point position, int forWireType, bool skipWalked = false) {
+	public readonly bool ShouldCountAsPowerSource(Point16 position, int forWireType, bool skipWalked = false) {
 		if (skipWalked && walkedLogicOutputs[position] > 0) return false;
 		return OutputWire == forWireType && PowersWire(position, out _);
 	}
-	public readonly bool PowersWire(Point position, out int output) {
+	public readonly bool PowersWire(Point16 position, out int output) {
 		Wires.GetWires(out int a, out int b, out output);
 		if (TruthTable.IsEmpty) return false;
 		using WalkedLogicOutput _ = new(position);
@@ -231,7 +231,7 @@ public struct Logic_Gate_Data : ITileData, IBroken {
 			IAshenPowerConduitTile.FindValidPowerSource(position, b)
 		];
 	}
-	public void PostUpdate(Point position, int oldOutput) {
+	public void PostUpdate(Point16 position, int oldOutput) {
 		bool isPowered = PowersWire(position, out int newOutput);
 		if (newOutput != oldOutput) {
 			if (Powered) ChangeWires(position, oldOutput, false);
@@ -240,7 +240,7 @@ public struct Logic_Gate_Data : ITileData, IBroken {
 			ChangeWires(position, newOutput, isPowered);
 		}
 		Powered = isPowered;
-		static void ChangeWires(Point position, int kind, bool powered) {
+		static void ChangeWires(Point16 position, int kind, bool powered) {
 			if (kind == 3) {
 				Terraria.Wiring.TripWire(position.X, position.Y, 1, 1);
 				return;
@@ -253,7 +253,7 @@ public struct Logic_Gate_Data : ITileData, IBroken {
 		}
 	}
 	public delegate void LogicGateUpdate(Tile tile);
-	public static void Update(Point position, LogicGateUpdate update) {
+	public static void Update(Point16 position, LogicGateUpdate update) {
 		Tile tile = Main.tile[position];
 		ref Logic_Gate_Data data = ref tile.Get<Logic_Gate_Data>();
 		data.Wires.GetWires(out _, out _, out int oldOutput);
@@ -261,8 +261,8 @@ public struct Logic_Gate_Data : ITileData, IBroken {
 		data.PostUpdate(position, oldOutput);
 
 	}
-	public static void SetTruthTable(Point position, LogicGateTruthTable table) => Update(position, tile => tile.Get<Logic_Gate_Data>().TruthTable = table);
-	public static void SetWires(Point position, LogicGateWires wires) => Update(position, tile => tile.Get<Logic_Gate_Data>().Wires = wires);
+	public static void SetTruthTable(Point16 position, LogicGateTruthTable table) => Update(position, tile => tile.Get<Logic_Gate_Data>().TruthTable = table);
+	public static void SetWires(Point16 position, LogicGateWires wires) => Update(position, tile => tile.Get<Logic_Gate_Data>().Wires = wires);
 	internal static Asset<Texture2D> texture;
 	static void IL_Main_DrawWires(ILContext il) {
 		ILCursor c = new(il);
@@ -404,14 +404,14 @@ public struct Logic_Gate_Data : ITileData, IBroken {
 		public static implicit operator LogicGateWires(int value) => new((byte)(value << 4));
 	}
 	public readonly ref struct WalkedLogicOutput : IDisposable {
-		public readonly Point position;
-		public WalkedLogicOutput(Point position) {
+		public readonly Point16 position;
+		public WalkedLogicOutput(Point16 position) {
 			this.position = position;
 			walkedLogicOutputs[position]++;
 		}
 		public void Dispose() => walkedLogicOutputs[position]--;
 	}
-	static readonly FungibleSet<Point> walkedLogicOutputs = [];
+	static readonly FungibleSet<Point16> walkedLogicOutputs = [];
 }
 public class Logic_Component_Mode : WireMode, PlaceWire.IIgnore, IBroken {
 	static string IBroken.BrokenReason => "Needs PegaLib update for GetItemType and Visible";
@@ -483,9 +483,9 @@ public class Logic_Gate_System : ModSystem {
 		Action Initialize(UIElement root);
 		public bool Equals(IComponentUI other);
 	}
-	public abstract record class AComponentUI(Point Position) : IComponentUI {
-		public AComponentUI(int i, int j) : this(new Point(i, j)) { }
-		public virtual bool ShouldClose => !LocalPlayerIsInInteractionRange(Position);
+	public abstract record class AComponentUI(Point16 Position) : IComponentUI {
+		public AComponentUI(int i, int j) : this(new Point16(i, j)) { }
+		public virtual bool ShouldClose => !LocalPlayerIsInInteractionRange(Position.ToPoint());
 		public virtual Vector2 StartPosition => Position.ToWorldCoordinates(autoAddY: 16).ToScreenPosition();
 		public abstract LocalizedText Title { get; }
 		public abstract Action Initialize(UIElement root);

@@ -76,7 +76,7 @@ namespace Origins.Tiles.Ashen {
 		}
 		public bool IsPowered(int i, int j) {
 			Tile tile = Main.tile[i, j];
-			Point pos = new(i, j);
+			Point16 pos = new(i, j);
 			bool inputPower = false;
 			if (tile.Get<Ashen_Wire_Data>().AnyPower) {
 				using IAshenPowerConduitTile.WalkedConduitOutput _ = new(pos);
@@ -138,10 +138,10 @@ namespace Origins.Tiles.Ashen {
 						}
 					}
 					bool inputPower = tile.TileFrameX != 0 && tile.TileFrameY != 0;
-					using (IAshenPowerConduitTile.WalkedConduitOutput _ = new(Pos.ToPoint())) {
-						if (inputPower) inputPower = IAshenPowerConduitTile.FindValidPowerSource(Pos.ToPoint(), 0)
-								|| IAshenPowerConduitTile.FindValidPowerSource(Pos.ToPoint(), 1)
-								|| IAshenPowerConduitTile.FindValidPowerSource(Pos.ToPoint(), 2);
+					using (IAshenPowerConduitTile.WalkedConduitOutput _ = new(Pos)) {
+						if (inputPower) inputPower = IAshenPowerConduitTile.FindValidPowerSource(Pos, 0)
+								|| IAshenPowerConduitTile.FindValidPowerSource(Pos, 1)
+								|| IAshenPowerConduitTile.FindValidPowerSource(Pos, 2);
 					}
 					Ashen_Wire_Data.SetTilePowered(Pos.X, Pos.Y, inputPower);
 					NetMessage.SendData(MessageID.TileSquare, Main.myPlayer, -1, null, Pos.X, Pos.Y, 1, 1);
@@ -213,7 +213,7 @@ namespace Origins.Tiles.Ashen {
 				}
 			}
 		}
-		public bool ShouldCountAsPowerSource(Point position, int forWireType) {
+		public bool ShouldCountAsPowerSource(Point16 position, int forWireType) {
 			using IAshenPowerConduitTile.WalkedConduitOutput _ = new(position);
 			bool powered = false;
 			for (int i = 0; !powered && i < 3; i++) {
