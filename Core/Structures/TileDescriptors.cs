@@ -518,6 +518,7 @@ namespace Origins.Core.Structures {
 			if (Structure.ignoreEmpty.Contains(new(i, j))) return;
 			Tile tile = Main.tile[i, j];
 			tile.HasTile = false;
+			tile.LiquidAmount = 0;
 		}, Parts: [new(null, [])]);
 		public override void Load() {
 			descriptor.Parts[0].Source = this;
