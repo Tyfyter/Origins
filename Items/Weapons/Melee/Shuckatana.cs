@@ -111,7 +111,7 @@ namespace Origins.Items.Weapons.Melee {
 		public override string Texture => typeof(Shuckatana).GetDefaultTMLName();
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 7;
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClass.Melee;
@@ -192,7 +192,7 @@ namespace Origins.Items.Weapons.Melee {
 		public override string Texture => typeof(Shuckatana).GetDefaultTMLName();
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 7;
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClass.Melee;
@@ -251,7 +251,7 @@ namespace Origins.Items.Weapons.Melee {
 			Main.projFrames[Type] = 4;
 			ProjectileID.Sets.TrailingMode[Type] = 2;
 			ProjectileID.Sets.TrailCacheLength[Type] = 6;
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClass.Melee;

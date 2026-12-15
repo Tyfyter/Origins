@@ -330,6 +330,7 @@ namespace Origins {
 		public int goldenLotusProj = -1;
 		public bool resizingGlove = false;
 		public float resizingGloveScale = 1f;
+		[AutoReset] public HashSet<DamageClass> resizingGloveAffectedClasses = [];
 		public bool WishingGlass {
 			get => wishingGlassEquipTime > 0;
 			set => wishingGlassEquipTime = value.Mul(2);
@@ -447,7 +448,6 @@ namespace Origins {
 		public bool demoJacket;
 		public int demoJacketActiveTime = 0;
 		[AutoReset] public Item demoJacketItem;
-
 		#endregion
 
 		#region explosive stats

@@ -112,7 +112,7 @@ namespace Origins.Items.Weapons.Melee {
 		public static int PerfectFrames => 15;
 		static AutoLoadingTexture frontTexture = typeof(The_Bird_Swing).GetDefaultTMLName() + "_Front";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			Main.projFrames[Type] = 5;
 		}
 		public static List<int> reflectors = [];

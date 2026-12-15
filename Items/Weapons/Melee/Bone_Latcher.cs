@@ -45,7 +45,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class Bone_Latcher_P : ModProjectile, IWhipProjectile, ITangelaHaver {
 		public override void SetStaticDefaults() {
 			ProjectileID.Sets.IsAWhip[Type] = true;
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.DefaultToWhip();

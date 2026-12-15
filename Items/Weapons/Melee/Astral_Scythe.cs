@@ -135,7 +135,7 @@ namespace Origins.Items.Weapons.Melee {
 		public static int ExtraHitboxes => 1;
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 3;
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PiercingStarlight);
@@ -265,7 +265,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class Astral_Scythe_Blade : ModProjectile, IPreDrawSceneProjectile, ITriggerSCBackground {
 		public override string Texture => "Origins/Gores/NPCs/Shimmer_Construct_Piece10";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PiercingStarlight);

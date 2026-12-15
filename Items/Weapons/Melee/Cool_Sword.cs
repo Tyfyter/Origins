@@ -55,7 +55,7 @@ namespace Origins.Items.Weapons.Melee {
 		public override string Texture => typeof(Cool_Sword_Slash).GetDefaultTMLName();
 		public static int ExtraHitboxes => 5;
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PiercingStarlight);

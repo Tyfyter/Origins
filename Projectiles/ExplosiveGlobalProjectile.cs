@@ -111,13 +111,7 @@ namespace Origins.Projectiles {
 				if (foundTarget) projectile.velocity = (projectile.velocity + new Vector2(force, 0).RotatedBy(targetAngle)).SafeNormalize(Vector2.Zero) * projectile.velocity.Length();
 			}
 			if (magicTripwire && Origins.MagicTripwireRange[projectile.type] > 0) {
-				int magicTripwireRange = Origins.MagicTripwireRange[projectile.type];
-				Rectangle magicTripwireHitbox = new(
-					(int)projectile.Center.X - magicTripwireRange,
-					(int)projectile.Center.Y - magicTripwireRange,
-					magicTripwireRange * 2,
-					magicTripwireRange * 2
-				);
+				Rectangle magicTripwireHitbox = OriginGlobalProj.GetTripwireRange(projectile);
 				bool tripped = false;
 				for (int i = 0; i < Main.maxNPCs && !tripped; i++) {
 					NPC npc = Main.npc[i];
@@ -155,24 +149,24 @@ namespace Origins.Projectiles {
 		}
 		public override void OnSpawn(Projectile projectile, IEntitySource source) {
 			Player player = Main.player[projectile.owner];
-			OriginPlayer originPlayer = player.GetModPlayer<OriginPlayer>();
-			if (originPlayer.novaSet && Origins.HomingEffectivenessMultiplier[projectile.type] != 0) {
+			OriginPlayer oP = player.GetModPlayer<OriginPlayer>();
+			if (oP.novaSet && Origins.HomingEffectivenessMultiplier[projectile.type] != 0) {
 				isHoming = true;
 			}
-			if (OriginsSets.Projectiles.ApplyLifetimeModifiers[projectile.type] && originPlayer.explosiveFuseTime != StatModifier.Default) {
-				projectile.timeLeft = (int)originPlayer.explosiveFuseTime.ApplyTo(projectile.timeLeft);
+			if (OriginsSets.Projectiles.ApplyLifetimeModifiers[projectile.type] && oP.explosiveFuseTime != StatModifier.Default) {
+				projectile.timeLeft = (int)oP.explosiveFuseTime.ApplyTo(projectile.timeLeft);
 			}
-			if (originPlayer.magicTripwire) {
+			if (oP.magicTripwire) {
 				magicTripwire = true;
 			}
-			if (originPlayer.pincushion) {
+			if (oP.pincushion) {
 				noTileSplode = true;
 			}
-			if (originPlayer.scrapCompactor) {
+			if (oP.scrapCompactor) {
 				scrapCompactor = true;
-				bloodRobot = originPlayer.bloodRobot;
+				bloodRobot = oP.bloodRobot;
 			}
-			if (originPlayer.amberSet) {
+			if (oP.amberSet) {
 				hasAmber = true;
 				if (!IsExploding(projectile)) {
 					Amber_Debuff_Shard.SpawnDusts(projectile);

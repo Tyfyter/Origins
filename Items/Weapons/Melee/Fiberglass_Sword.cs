@@ -44,7 +44,7 @@ namespace Origins.Items.Weapons.Melee {
 		public ushort Element => Elements.Fiberglass;
 		public override string Texture => typeof(Fiberglass_Sword).GetDefaultTMLName();
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			OriginsSets.Projectiles.Fiberglass[Type] = true;
 		}
 		public override void SetDefaults() {

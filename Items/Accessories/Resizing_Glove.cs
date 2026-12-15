@@ -1,5 +1,4 @@
-﻿using Origins.Core;
-using Origins.Dev;
+﻿using Origins.Dev;
 using PegasusLib.Networking;
 using System;
 using System.IO;
@@ -20,12 +19,12 @@ namespace Origins.Items.Accessories {
 		static void On_Player_ItemCheck_StartActualUse(On_Player.orig_ItemCheck_StartActualUse orig, Player self, Item sItem) {
 			if (self.IsLocallyOwned()) {
 				OriginPlayer originPlayer = self.OriginPlayer();
-				if (originPlayer.resizingGlove) {
+				if (originPlayer.resizingGlove && sItem.CountsAsClass(originPlayer.resizingGloveAffectedClasses)) {
 					const float strength = 2f;
 					new Resizing_Glove_Action(self, Math.Clamp(Main.rand.NextFloat(1 / strength, float.BitIncrement(strength)), 0.75f, 2)).Perform();
 				}
+				orig(self, sItem);
 			}
-			orig(self, sItem);
 		}
 		public override void SetDefaults() {
 			Item.DefaultToAccessory(22, 26);
@@ -34,6 +33,7 @@ namespace Origins.Items.Accessories {
 		}
 		public override void UpdateEquip(Player player) {
 			player.OriginPlayer().resizingGlove = true;
+			player.OriginPlayer().resizingGloveAffectedClasses.UnionWith([DamageClass.Melee, DamageClass.SummonMeleeSpeed]);
 			player.autoReuseGlove = true;
 		}
 	}

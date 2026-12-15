@@ -52,7 +52,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class Felnum_Boar_Spear_P : ModProjectile {
 		AutoLoadingAsset<Texture2D> glowTexture = typeof(Felnum_Boar_Spear_P).GetDefaultTMLName() + "_Glow";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Spear);

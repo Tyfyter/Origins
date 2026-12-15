@@ -118,7 +118,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class The_Foot_Flail : ModProjectile {
 		public AutoLoadingAsset<Texture2D> ChainTexture = typeof(The_Foot).GetDefaultTMLName() + "_Chain";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			OriginsSets.Projectiles.NoMultishot[Type] = true;
 		}
 		public override void SetDefaults() {

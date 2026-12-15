@@ -59,7 +59,7 @@ namespace Origins.Items.Weapons.Melee {
 		static new AutoCastingAsset<Texture2D> GlowTexture;
 		public override LocalizedText DisplayName => Mod.GetLocalization($"Items.{nameof(Soldering_Iron)}.DisplayName");
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			Main.projFrames[Type] = 7;
 			if (!Main.dedServ) {
 				GlowTexture = ModContent.Request<Texture2D>(base.GlowTexture);

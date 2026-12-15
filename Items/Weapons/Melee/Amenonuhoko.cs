@@ -49,7 +49,7 @@ namespace Origins.Items.Weapons.Melee {
 	}
 	public class Amenonuhoko_P : ModProjectile {
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.Spear);

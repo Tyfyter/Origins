@@ -178,7 +178,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class Soul_Snatcher_P : ModProjectile {
 		public static AutoLoadingAsset<Texture2D> empoweredTexture = typeof(Soul_Snatcher).GetDefaultTMLName() + "_Empowered";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			ProjectileID.Sets.NoMeleeSpeedVelocityScaling[Type] = true;
 			empoweredTexture.LoadAsset();
 		}
@@ -289,7 +289,7 @@ namespace Origins.Items.Weapons.Melee {
 		public static AutoLoadingAsset<Texture2D> launchTexture = typeof(Soul_Snatcher).GetDefaultTMLName() + "_Launch";
 		public override string Texture => typeof(Soul_Snatcher_P).GetDefaultTMLName();
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			empoweredTexture.LoadAsset();
 			launchTexture.LoadAsset();
 		}

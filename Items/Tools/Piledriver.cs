@@ -74,7 +74,7 @@ namespace Origins.Items.Tools {
 	}
 	public class Piledriver_P : ModProjectile {
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.TitaniumDrill);

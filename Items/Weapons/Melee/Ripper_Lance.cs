@@ -48,7 +48,7 @@ namespace Origins.Items.Weapons.Melee {
 		public override string Texture => "Origins/Items/Weapons/Melee/Ripper_Lance_P";
 		static new AutoCastingAsset<Texture2D> GlowTexture;
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			if (!Main.dedServ) {
 				GlowTexture = ModContent.Request<Texture2D>(base.GlowTexture);
 			}

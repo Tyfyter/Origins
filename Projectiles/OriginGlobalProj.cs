@@ -253,20 +253,23 @@ namespace Origins.Projectiles {
 				Strange_Computer.projectiles.Add(projectile.whoAmI);
 			}
 		}
+		public static Rectangle GetTripwireRange(Projectile projectile, int defaultRange = 0) {
+			int magicTripwireRange = (int)(Origins.MagicTripwireRange[projectile.type] * projectile.GetGlobalProjectile<ResizingGlobalProjectile>().ScaleModifier);
+			if (magicTripwireRange == 0) magicTripwireRange = defaultRange;
+			return new(
+				(int)projectile.Center.X - magicTripwireRange,
+				(int)projectile.Center.Y - magicTripwireRange,
+				magicTripwireRange * 2,
+				magicTripwireRange * 2
+			);
+		}
 		public override void PostAI(Projectile projectile) {
 			if (projectile.minion) weakShimmer = Main.player.GetIfInRange(projectile.owner)?.OriginPlayer()?.weakShimmer ?? false;
 			if (projectile.aiStyle is ProjAIStyleID.Explosive or ProjAIStyleID.Bobber or ProjAIStyleID.GolfBall)
 				projectile.damage = projectile.originalDamage;
 			if (!OriginPlayer.ShouldApplyFelnumEffectOnShoot(projectile)) felnumBonus = Main.player[projectile.owner].OriginPlayer().felnumShock;
 			if (shouldUnmiss) {
-				int magicTripwireRange = Origins.MagicTripwireRange[projectile.type];
-				if (magicTripwireRange == 0) magicTripwireRange = 48;
-				Rectangle magicTripwireHitbox = new(
-					(int)projectile.Center.X - magicTripwireRange,
-					(int)projectile.Center.Y - magicTripwireRange,
-					magicTripwireRange * 2,
-					magicTripwireRange * 2
-				);
+				Rectangle magicTripwireHitbox = GetTripwireRange(projectile, 48);
 				int tripper = -1;
 				foreach (NPC npc in Main.ActiveNPCs) {
 					if (!alreadyUnmissed[npc.whoAmI] && npc.CanBeChasedBy() && magicTripwireHitbox.Intersects(npc.Hitbox)) {
@@ -784,6 +787,8 @@ namespace Origins.Projectiles {
 					Main.spriteBatch.DrawLightningArcBetween(controlPoints[0] - Main.screenPosition, controlPoints[1] - Main.screenPosition, Main.rand.NextFloat(-4, 4));
 				}
 			}
+			/*GetTripwireRange(projectile, 48).DrawDebugOutlineSprite(Color.White);
+			GetTripwireRange(projectile).DrawDebugOutlineSprite(Color.Red);*/
 		}
 		public void PrepareToDrawProjectile(Projectile projectile) {
 			if (unmissAnimation > 0) {

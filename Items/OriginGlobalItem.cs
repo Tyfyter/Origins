@@ -180,10 +180,12 @@ namespace Origins.Items {
 			if (Origins.itemGlowmasks.IndexInRange(item.type) && Origins.itemGlowmasks?[item.type] is not 0 and not -1 and not null) item.glowMask = Origins.itemGlowmasks[item.type];
 		}
 		public override void ModifyItemScale(Item item, Player player, ref float scale) {
-			OriginPlayer originPlayer = player.OriginPlayer();
+			OriginPlayer oP = player.OriginPlayer();
 			if (item.CountsAsClass(DamageClass.Melee) || item.CountsAsClass(DamageClass.SummonMeleeSpeed)) {
-				scale *= originPlayer.meleeScaleMultiplier;
-				if (originPlayer.resizingGlove) scale *= originPlayer.resizingGloveScale;
+				scale *= oP.meleeScaleMultiplier;
+			}
+			if (oP.resizingGlove && item.CountsAsClass(oP.resizingGloveAffectedClasses)) {
+				scale *= oP.resizingGloveScale;
 			}
 		}
 		public override bool CanUseItem(Item item, Player player) {

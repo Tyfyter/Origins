@@ -54,7 +54,7 @@ namespace Origins.Items.Weapons.Melee {
 		public List<PolarVec2> nodes;
 		PolarVec2 GetSwingStartOffset => new(0, Projectile.ai[1] - Projectile.direction * 0.35f);
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.DamageType = DamageClass.Melee;

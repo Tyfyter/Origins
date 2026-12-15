@@ -8939,3 +8939,16 @@ Industrial_Grade_Arm: {
 		{$Hazard_Charm.Tooltip}
 		'''
 }
+
+Prankster_Glove: {
+	DisplayName: Prankster's Glove
+	Tooltip:
+		'''
+		Explosives will detonate near enemies
+		Explosives and Swung melee weapons will be a random size every use
+		Smaller sizes will speed up attack speed
+		Enables auto swing for melee weapons
+		'''
+}
+
+Madmans_Hand.DisplayName: Madman's Hand

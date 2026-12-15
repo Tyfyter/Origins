@@ -45,7 +45,7 @@ namespace Origins.Items.Accessories {
 	public class Forbidden_Voice_P : ModProjectile {
 		public override string Texture => "Origins/Items/Accessories/Forbidden_Voice";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PurificationPowder);

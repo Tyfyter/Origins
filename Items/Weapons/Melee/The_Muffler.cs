@@ -63,7 +63,7 @@ namespace Origins.Items.Weapons.Melee {
 		const int exhaust_frames = 12;
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 14;
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.ChlorophyteJackhammer);

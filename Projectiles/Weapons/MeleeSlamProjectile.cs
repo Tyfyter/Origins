@@ -28,7 +28,7 @@ namespace Origins.Projectiles.Weapons {
 			return MathHelper.Lerp(MathF.Pow(swingFactor, 2f), MathF.Pow(swingFactor, 0.5f), swingFactor * swingFactor);
 		}
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			ProjectileID.Sets.NoMeleeSpeedVelocityScaling[Type] = true;
 		}
 		public override void SetDefaults() {

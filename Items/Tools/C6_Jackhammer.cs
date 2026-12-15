@@ -58,7 +58,7 @@ namespace Origins.Items.Tools {
 	public class C6_Jackhammer_P : ModProjectile {
 		public override void SetStaticDefaults() {
 			Main.projFrames[Type] = 3;
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.ChlorophyteJackhammer);

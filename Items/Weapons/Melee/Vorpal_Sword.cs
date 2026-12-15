@@ -188,7 +188,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class Vorpal_Sword_Slash : ModProjectile {
 		public override string Texture => "Origins/Items/Weapons/Melee/Vorpal_Sword";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PiercingStarlight);

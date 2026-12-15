@@ -55,7 +55,7 @@ namespace Origins.Items.Weapons.Magic {
 		public override string Texture => "Origins/Items/Weapons/Magic/Eaterboros_Hilt";
 		static AutoLoadingAsset<Texture2D> eaterTexture = "Origins/Items/Weapons/Magic/Eaterboros_Segment_Attached";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PiercingStarlight);
@@ -221,7 +221,7 @@ namespace Origins.Items.Weapons.Magic {
 	public class Eaterboros_Segment_Free : ModProjectile {
 		static int frameIndex = 0;
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 			Main.projFrames[Type] = 4;
 		}
 		public override void SetDefaults() {
@@ -308,7 +308,7 @@ namespace Origins.Items.Weapons.Magic {
 	public class Eaterboros_Shoot : ModProjectile {
 		public override string Texture => "Origins/Items/Weapons/Magic/Eaterboros_Hilt";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PiercingStarlight);

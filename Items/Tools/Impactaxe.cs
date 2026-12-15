@@ -57,7 +57,7 @@ namespace Origins.Items.Tools {
 	public class Impactaxe_Smash : ModProjectile {
 		public override string Texture => "Origins/Items/Tools/Impactaxe";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PiercingStarlight);

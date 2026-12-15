@@ -5114,6 +5114,13 @@ namespace Origins {
 			if (item.DamageType == DamageClass.Default) item.DamageType = defaultOverride ?? DamageClasses.Explosive;
 			else if (!item.DamageType.CountsAsClass(DamageClasses.Explosive)) item.DamageType = DamageClasses.ExplosiveVersion[item.DamageType];
 		}
+		[Pure]
+		public static bool CountsAsClass(this Item item, IEnumerable<DamageClass> damageClasses) {
+			foreach(DamageClass damage in damageClasses) {
+				if (item.CountsAsClass(damage)) return true;
+			}
+			return false;
+		}
 	}
 	public static class NPCExtensions {
 		public static void CopyBanner<TOther>(this ModNPC self) where TOther : ModNPC {
@@ -6636,6 +6643,13 @@ namespace Origins {
 		}
 		public static void SetExplosiveData<TExplosive>(this GlobalProjectile self, DamageClass damageClass, int tripwireRange = 0, int tripwireStyle = 0, float homingMulti = 1, int homingMode = 0, TurretTargetPriority priority = TurretTargetPriority.low, bool noMultishot = false) where TExplosive : ModProjectile {
 			self.SetExplosiveData(ModContent.ProjectileType<TExplosive>(), damageClass, tripwireRange, tripwireStyle, homingMulti, homingMode, priority, noMultishot);
+		}
+		[Pure]
+		public static bool CountsAsClass(this Projectile projectile, IEnumerable<DamageClass> damageClasses) {
+			foreach (DamageClass damage in damageClasses) {
+				if (projectile.CountsAsClass(damage)) return true;
+			}
+			return false;
 		}
 	}
 	public static class ContentExtensions {

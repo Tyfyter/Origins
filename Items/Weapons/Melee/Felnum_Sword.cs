@@ -60,7 +60,7 @@ namespace Origins.Items.Weapons.Melee {
 		public override string Texture => "Origins/Items/Weapons/Melee/Felnum_Sword";
 		float HitboxRotation => Projectile.rotation + MathHelper.PiOver4 * -0.5f * Projectile.ai[1] * Main.player[Projectile.owner].gravDir;
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.PiercingStarlight);

@@ -106,7 +106,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class Switchblade_Shortsword_P : ModProjectile {
 		public override string Texture => "Origins/Items/Weapons/Melee/Switchblade_Shortsword";
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.GladiusStab);

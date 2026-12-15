@@ -45,7 +45,7 @@ namespace Origins.Items.Weapons.Melee {
 	public class Chambersite_Phasesaber_P : ModProjectile {
 		public override string Texture => typeof(Chambersite_Phasesaber).GetDefaultTMLName();
 		public override void SetStaticDefaults() {
-			MeleeGlobalProjectile.ApplyScaleToProjectile[Type] = true;
+			ResizingGlobalProjectile.ApplyScaleToProjectile[Type] = true;
 		}
 		public override void SetDefaults() {
 			Projectile.CloneDefaults(ProjectileID.ThornChakram);
