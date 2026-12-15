@@ -720,7 +720,7 @@ ACCESSORIES:
 (X) Looking Glass
 (^) Lousy Liver
 (^) Lover's Leap
-(#, ^2) Madman's Hand !!!
+(☻) Madman's Hand !!!
 (^) Magic Glove
 (^) Magic Pain Glove
 (^) Magic Tripwire
@@ -754,7 +754,7 @@ ACCESSORIES:
 (^) Potato Battery
 (^) Power Lotus
 (^) Powerflower
-(#, ^2) Prankster's Glove !!!
+(♦) Prankster's Glove !!!
 (^) Primordial Soup
 (^) Priority Mail
 (^) Protomind
