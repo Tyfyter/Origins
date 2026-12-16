@@ -6524,6 +6524,10 @@
 			"Weight": "OverRoomCount(75,0.000001)"
 		},
 		{
+			"Conditions": "MaxSockets(1)",
+			"Weight": "UnderRoomCount(50,0)"
+		},
+		{
 			"Conditions": "MinSockets(2)",
 			"Weight": "UnderYOffset(-1,0)"
 		}

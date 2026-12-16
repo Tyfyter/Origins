@@ -286,7 +286,10 @@ namespace Origins {
 			}
 			try {
 				SetupList();
-			} catch (Exception) { }
+			} catch (Exception) {
+				separatePagePanel = null;
+				RemoveAllChildren();
+			}
 			Recalculate();
 		}
 
@@ -324,7 +327,7 @@ namespace Origins {
 #if DEBUG
 		[TooltipKey("$Mods.Origins.Configs.DebugConfig.ForceEnableDebugItems.DebugBuildTooltip")]
 #else
-		[ReloadRequired]
+		[TooltipKey("$Mods.Origins.FormattedVanilla.ReloadRequired")]
 #endif
 		public bool ForceEnableDebugItems = false;
 

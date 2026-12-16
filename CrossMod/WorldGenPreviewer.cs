@@ -80,11 +80,13 @@ class WorldGenPreviewer : IModIntegration {
 			);
 		}
 		bool hoveringAny = false;
-		bool backspace = Keyboard.GetState().IsKeyDown(Keys.Back);
-		bool random = Keyboard.GetState().IsKeyDown(Keys.R);
-		bool up = Keyboard.GetState().IsKeyDown(Keys.PageUp);
-		bool down = Keyboard.GetState().IsKeyDown(Keys.PageDown);
-		bool hideMap = Keyboard.GetState().IsKeyDown(Keys.H);
+		KeyboardState keyboardState = Keyboard.GetState();
+		bool backspace = keyboardState.IsKeyDown(Keys.Back);
+		bool random = keyboardState.IsKeyDown(Keys.R);
+		bool up = keyboardState.IsKeyDown(Keys.PageUp);
+		bool down = keyboardState.IsKeyDown(Keys.PageDown);
+		bool hideMap = keyboardState.IsKeyDown(Keys.H);
+		bool logOptions = keyboardState.IsKeyDown(Keys.O);
 		for (int i = 0; i < socketTracker.sockets.Count; i++) {
 			SocketTracker.TrackedSocket item = socketTracker.sockets[i];
 			float colorMult = i == selectedSocket ? 1 : 0.6f;
@@ -228,8 +230,13 @@ class WorldGenPreviewer : IModIntegration {
 		if (backspace && !oldBackspace) {
 			fakeSelectionCanceled = true;
 		}
-		if (random && !oldRandom) {
+		if (random && (!oldRandom || keyboardState.PressingShift())) {
 			fakeSelectionDoRandom = true;
+		}
+		if (logOptions && !oldLogOptions) {
+			string[] lines = string.Join('\n', fakeSelectionOptions.Select(o => $"{socketTracker.sockets[o.Key].Socket.Key}_{socketTracker.sockets[o.Key].Socket.Direction}:[\n{
+				string.Join(",\n", o.Value.Select(r => $"\t{r.Room.Identifier} ({r.Room.SocketKey.Count})"))}\n]")).Split('\n');
+			foreach (string line in lines) Origins.instance.Logger.Info(line);
 		}
 		if (hideMap && !oldHideMap) shouldHideMap = !shouldHideMap;
 		if (!hoveringAny && Main.mouseLeft && !oldMouseLeft) {
@@ -241,6 +248,7 @@ class WorldGenPreviewer : IModIntegration {
 		oldUp = up;
 		oldDown = down;
 		oldHideMap = hideMap;
+		oldLogOptions = logOptions;
 	}
 	static readonly TextSnippet[] snippet = [new()];
 	static bool oldMouseLeft;
@@ -250,6 +258,7 @@ class WorldGenPreviewer : IModIntegration {
 	static bool oldDown;
 	static bool oldHideMap;
 	static bool shouldHideMap;
+	static bool oldLogOptions;
 	static int selectedSocket = -1;
 	static int scroll = 0;
 	static Emissary<T> Const<T>(T value) => Emissary<T>.Const(value);

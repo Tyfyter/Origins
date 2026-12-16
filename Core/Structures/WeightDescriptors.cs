@@ -44,6 +44,15 @@ public class OverRoomCount : WeightDescriptor.Kind {
 	public static Accumulator<WeightParameters, float> Create(int threshold, float multiplier) => (WeightParameters parameters, ref float output) =>
 	output *= parameters.Structure.rooms.Length > threshold ? multiplier : 1;
 }
+public class UnderRoomCount : WeightDescriptor.Kind {
+	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
+		Param<IntParameter>("Threshold"),
+		Param<FloatParameter>("Multiplier"),
+	];
+	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(int.Parse(parameters[0]), float.Parse(parameters[1]));
+	public static Accumulator<WeightParameters, float> Create(int threshold, float multiplier) => (WeightParameters parameters, ref float output) =>
+	output *= parameters.Structure.rooms.Length < threshold ? multiplier : 1;
+}
 public class OverXOffset : WeightDescriptor.Kind {
 	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
 		Param<IntParameter>("Offset"),

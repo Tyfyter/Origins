@@ -541,7 +541,7 @@ namespace Origins.Core.Structures {
 		}
 		protected override TileDescriptor Create(string[] parameters, string originalText) => descriptor;
 		public override bool CanOverlap(string[] parameters, SerializableTileDescriptor otherSource, string[] otherParameters) {
-			if (otherSource is PlaceTile && otherParameters[0] == nameof(Door_Stopper)) return true;
+			if (otherSource is PlaceTile) return otherParameters[0] == nameof(Door_Stopper);
 			return base.CanOverlap(parameters, otherSource, otherParameters);
 		}
 	}
