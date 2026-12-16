@@ -634,7 +634,6 @@ public class StructureInstance {
 		if (hasFailed) newRoomOptions.Clear();*/
 	}
 	public bool CanGenerate() {
-		return true;
 		if (socketTracker.RequiredCount > 0) return false;
 		if (!structure.IsValidLayout(this)) return false;
 		//if (!rooms.CanGenerate()) return false;
