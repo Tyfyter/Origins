@@ -5,6 +5,10 @@ using static Origins.Core.Structures.ARoom;
 
 namespace Origins.Core.Structures;
 public class WithoutRoom : WeightDescriptor.Kind {
+	public override void Load() {
+		base.Load();
+		WeightModifier.AddNamed("NoDuplicates", "WithoutRoom({Identifier})");
+	}
 	public override IEnumerable<DescriptorParameter.Instance> Parameters => [
 		Param<RoomParameter>("Room")
 	];

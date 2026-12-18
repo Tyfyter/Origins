@@ -40,8 +40,10 @@ public class NamedCompositeFormat<T> : IMoveToPegFlag {
 		for (int i = 0; i < parameters.Length; i++) current[i] = string.Format(delimiterFormat, parameters[i].Name);
 		return string.Format(CultureInfo.InvariantCulture, format, current);
 	}
+	public override string ToString() => Unformatted();
 	record struct Parameter(string Name, Func<T, object> Evaluator) {
 		public Parameter(string name) : this(name, CreateEvaluator(name)) { }
+		public override readonly string ToString() => $"{typeof(T).Name}.{Name}";
 	}
 	static readonly Instr doNothing = (Action<ILGenerator>)(gen => { });
 	static Func<T, object> CreateEvaluator(string name) {

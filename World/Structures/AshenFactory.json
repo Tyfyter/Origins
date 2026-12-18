@@ -6569,9 +6569,8 @@
 			"Weight": "0"
 		},
 		{
-			"Identifier": "NoDuplicates",
 			"Conditions": "#Required",
-			"Weight": "WithoutRoom({Identifier})"
+			"Weight": "$NoDuplicates"
 		}
 	],
 	"DefaultLootPool": "Origins/Ashen_Pot"

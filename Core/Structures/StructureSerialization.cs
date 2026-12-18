@@ -274,7 +274,7 @@ public abstract class SerializableDescriptor<TSelf, T> : ModType where TSelf : S
 	}
 	protected abstract T Create(string[] parameters, string originalText);
 	public static bool TryParse(Mod mod, string data, out string modName, out string name, out string[] parameters) {
-		modName = mod.Name;
+		modName = mod?.Name ?? "Origins";
 		int nameStart = 0;
 		int nameEnd = data.Length;
 		for (int i = 0; i < data.Length; i++) {
@@ -560,9 +560,15 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 	}
 }
 public class WeightModifier {
-	internal static readonly Dictionary<string, WeightModifier> named = [];
+	static readonly Dictionary<string, WeightModifier> named = [];
+	internal static void AddNamed(string identifier, string weight) {
+		named.Add(identifier, Import(null, new() {
+			Identifier = identifier,
+			Weight = weight
+		}));
+	}
 	[ThreadStatic]
-	static RecursionCheckedSet<string> recursionBlocker;
+	static RecursionCheckedSet<WeightModifier> recursionBlocker;
 	public string Identifier { get; init; }
 	RoomFilterDescriptor[] conditions;
 	WeightDescriptor weight;
@@ -570,7 +576,7 @@ public class WeightModifier {
 	private WeightModifier() { }
 	public WeightDescriptor GetWeight(Structure structure, ARoom room) {
 		recursionBlocker ??= new();
-		using IDisposable recursionBlock = recursionBlocker.TryAdd(Identifier) ?? throw new OroborosException($"Weight Modifier {Identifier} loops infinitely for room {room}");
+		using IDisposable recursionBlock = recursionBlocker.TryAdd(this) ?? throw new OroborosException($"{(Identifier is null ? "Unnamed " : "")}Weight Modifier{(Identifier is null ? "" : $" {Identifier}")} loops infinitely for room {room}");
 		WeightDescriptor weight = this.weight;
 		if (formattableWeight is not null) {
 			weight += WeightDescriptor.Create(structure.Mod, formattableWeight.Format(room), structure, room);
@@ -578,6 +584,7 @@ public class WeightModifier {
 		return weight with { Parts = [$"${Identifier}"] };
 	}
 	public void Apply(Structure structure, ARoom room, ref Accumulator<WeightParameters, float> weight) {
+		if (conditions is null) return;
 		for (int i = 0; i < conditions.Length; i++) {
 			if (conditions[i].Matches(room, structure)) {
 				weight += GetWeight(structure, room).Accumulator;
@@ -588,9 +595,9 @@ public class WeightModifier {
 	public static WeightModifier Import(Mod mod, WeightModifierDescriptor descriptor) {
 		WeightModifier modifier = new() {
 			Identifier = descriptor.Identifier,
-			conditions = descriptor.Conditions.Select(d => RoomFilterDescriptor.Create(mod, d)).ToArray()
+			conditions = descriptor.Conditions?.Select(d => RoomFilterDescriptor.Create(mod, d)).ToArray()
 		};
-		if (descriptor.Weight.Contains('{')) {
+		if (descriptor.Weight.Contains('$') || descriptor.Weight.Contains('{')) {
 			modifier.formattableWeight = new(descriptor.Weight);
 			string test = modifier.formattableWeight.Unformatted();
 		} else {
@@ -600,7 +607,7 @@ public class WeightModifier {
 	}
 	public WeightModifierDescriptor Export() => new() {
 		Identifier = Identifier,
-		Conditions = conditions.Select(c => c.Serialize()).ToArray(),
+		Conditions = conditions?.Select(c => c.Serialize()).ToArray(),
 		Weight = formattableWeight?.Unformatted() ?? (weight?.ToString())
 	};
 	public static WeightModifier GetNamedModifier(DeserializedStructure structure, string name) {
