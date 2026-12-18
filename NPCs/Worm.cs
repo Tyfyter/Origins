@@ -1,3 +1,4 @@
+using Origins.Core.Exceptions;
 using Origins.Reflection;
 using PegasusLib.Networking;
 using System;
@@ -200,7 +201,7 @@ namespace Origins.NPCs {
 				Current = startSegment;
 			}
 			public readonly WormIterator GetEnumerator() => this;
-			static string PrintLoop(Worm worm) {
+			internal static string PrintLoop(Worm worm) {
 				StringBuilder builder = new();
 				Worm current = worm;
 				do {
@@ -213,9 +214,6 @@ namespace Origins.NPCs {
 			readonly void IDisposable.Dispose() { }
 			readonly IEnumerator<Worm> IEnumerable<Worm>.GetEnumerator() => this;
 			readonly IEnumerator IEnumerable.GetEnumerator() => this;
-
-			[Serializable]
-			public class OroborosException(Worm segment) : Exception($"Infinitely looping worm: {PrintLoop(segment)}") { }
 		}
 		public sealed override void SendExtraAI(BinaryWriter writer) {
 			writer.Write((byte)(NPC.realLife == -1 ? byte.MaxValue : NPC.realLife));
