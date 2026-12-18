@@ -4,14 +4,17 @@ using Mono.Cecil;
 using MonoMod.Cil;
 using Origins.Core.Structures;
 using ReLogic.Graphics;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.Map;
 using Terraria.ModLoader;
 using Terraria.ModLoader.UI;
 using Terraria.UI.Chat;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Origins.CrossMod;
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0044:Add readonly modifier", Justification = "<Pending>")]
@@ -63,6 +66,7 @@ class WorldGenPreviewer : IModIntegration {
 				Color.Black
 			);
 		}
+		int hoveredRoom = -1;
 		for (int i = 0; i < rooms.Length; i++) {
 			Rectangle item = rooms[i].GetBoundingBox();
 
@@ -78,8 +82,9 @@ class WorldGenPreviewer : IModIntegration {
 				rect,
 				i == rooms.Length - 1 ? new(153, 69, 0, 153) : orange
 			);
+			if (rect.Contains(Main.MouseScreen)) hoveredRoom = i;
 		}
-		bool hoveringAny = false;
+		bool hoveringAnySocket = false;
 		KeyboardState keyboardState = Keyboard.GetState();
 		bool backspace = keyboardState.IsKeyDown(Keys.Back);
 		bool random = keyboardState.IsKeyDown(Keys.R);
@@ -136,18 +141,19 @@ class WorldGenPreviewer : IModIntegration {
 					default,
 					Vector2.One
 				);
-				hoveringAny = true;
+				hoveringAnySocket = true;
 				if (Main.mouseLeft && !oldMouseLeft) {
 					selectedSocket = selectedSocket == i ? -1 : i; 
 				}
 			}
 		}
-		if (selectedSocket != -1 && (fakeSelectionOptions?.TryGetValue(selectedSocket, out RoomInstance[] options) ?? false)) {
+		if (selectedSocket != -1 && (fakeSelectionOptions?.TryGetValue(selectedSocket, out (RoomInstance room, double weight)[] options) ?? false)) {
 			Vector2 pos = new(16, 16);
 			for (int i = 0; i < options.Length; i++) {
 				if (i < scroll) continue;
-				snippet[0].Text = options[i].Room.Identifier;
-				if (options[i].Repetitions.Count != 0) snippet[0].Text += $" x{options[i].Repetitions.Count} ({options[i].Repetitions.Direction})";
+				RoomInstance room = options[i].room;
+				snippet[0].Text = room.Room.Identifier;
+				if (room.Repetitions.Count != 0) snippet[0].Text += $" x{room.Repetitions.Count} ({room.Repetitions.Direction})";
 				ChatManager.DrawColorCodedStringWithShadow(
 					spriteBatch,
 					FontAssets.ItemStack.Value,
@@ -161,11 +167,11 @@ class WorldGenPreviewer : IModIntegration {
 				if (hoveredSnippet != -1) {
 					UICommon.TooltipMouseText(snippet[0].Text);
 					if (Main.mouseLeft && !oldMouseLeft) {
-						fakeSelection = new(options[i], selectedSocket);
+						fakeSelection = new(room, selectedSocket);
 						selectedSocket = -1;
 						break;
 					}
-					Rectangle item = options[i].GetBoundingBox();
+					Rectangle item = room.GetBoundingBox();
 
 					rect.X = (int)((item.X - offscreenXMin) * Main.mapFullscreenScale + panX);
 					rect.Y = (int)((item.Y - offscreenYMin) * Main.mapFullscreenScale + panY);
@@ -181,7 +187,7 @@ class WorldGenPreviewer : IModIntegration {
 					);
 					for (int x = 0; x < item.Width; x++) {
 						for (int y = 0; y < item.Height; y++) {
-							if (options[i].Room.SocketKey.TryGetValue(options[i].Room.SplitMap[y][x], out RoomSocket socket)) {
+							if (room.Room.SocketKey.TryGetValue(room.Room.SplitMap[y][x], out RoomSocket socket)) {
 
 								rect.X = (int)((item.X + x - offscreenXMin) * Main.mapFullscreenScale + panX);
 								rect.Y = (int)((item.Y + y - offscreenYMin) * Main.mapFullscreenScale + panY);
@@ -198,7 +204,7 @@ class WorldGenPreviewer : IModIntegration {
 							}
 						}
 					}
-					hoveringAny = true;
+					hoveringAnySocket = true;
 				}
 				pos.Y += 32;
 				if (pos.Y > Main.screenHeight) {
@@ -227,6 +233,9 @@ class WorldGenPreviewer : IModIntegration {
 			}
 			Max(ref scroll, 0);
 		} else scroll = 0;
+		if (!hoveringAnySocket && hoveredRoom != -1) {
+			UICommon.TooltipMouseText($"{rooms[hoveredRoom].Room.Identifier} {{{rooms[hoveredRoom].Position}}}");
+		}
 		if (backspace && !oldBackspace) {
 			fakeSelectionCanceled = true;
 		}
@@ -234,12 +243,15 @@ class WorldGenPreviewer : IModIntegration {
 			fakeSelectionDoRandom = true;
 		}
 		if (logOptions && !oldLogOptions) {
-			string[] lines = string.Join('\n', fakeSelectionOptions.Select(o => $"{socketTracker.sockets[o.Key].Socket.Key}_{socketTracker.sockets[o.Key].Socket.Direction}:[\n{
-				string.Join(",\n", o.Value.Select(r => $"\t{r.Room.Identifier} ({r.Room.SocketKey.Count})"))}\n]")).Split('\n');
+			foreach (int item in fakeSelectionOptions.Keys) {
+				if (!socketTracker.sockets.IndexInRange(item)) ;
+			}
+			string[] lines = string.Join('\n', fakeSelectionOptions.Select(o => $"{socketTracker.sockets[o.Key].Socket.Key}_{socketTracker.sockets[o.Key].Socket.Direction} at {{{socketTracker.sockets[o.Key].I},{socketTracker.sockets[o.Key].J}}}:[\n{
+				string.Join(",\n", o.Value.Select(r => $"\t{r.room.Room.Identifier}x{r.weight} ({r.room.Room.SocketKey.Count})"))}\n]")).Split('\n');
 			foreach (string line in lines) Origins.instance.Logger.Info(line);
 		}
 		if (hideMap && !oldHideMap) shouldHideMap = !shouldHideMap;
-		if (!hoveringAny && Main.mouseLeft && !oldMouseLeft) {
+		if (!hoveringAnySocket && Main.mouseLeft && !oldMouseLeft) {
 			selectedSocket = -1;
 		}
 		oldMouseLeft = Main.mouseLeft;
@@ -263,9 +275,36 @@ class WorldGenPreviewer : IModIntegration {
 	static int scroll = 0;
 	static Emissary<T> Const<T>(T value) => Emissary<T>.Const(value);
 	internal static Dictionary<Point, (Rectangle rect, Color color)[]> failed = [];
-	internal static volatile Dictionary<int, RoomInstance[]> fakeSelectionOptions;
+	internal static volatile Dictionary<int, (RoomInstance room, double weight)[]> fakeSelectionOptions;
 	internal static volatile FakeSelection fakeSelection;
 	internal static volatile bool fakeSelectionCanceled;
 	internal static volatile bool fakeSelectionDoRandom;
 	internal record class FakeSelection(RoomInstance Room, int Socket);
+}
+class StructureMapOverlay : ModMapLayer {
+	public static RoomInstance[] rooms;
+	public override void Draw(ref MapOverlayDrawContext context, ref string text) {
+		if (rooms is null) return;
+		Rectangle rect = default;
+		Color orange = Color.OrangeRed * 0.6f;
+		for (int i = 0; i < rooms.Length; i++) {
+			Rectangle item = rooms[i].GetBoundingBox();
+
+			rect.X = (int)((item.X - context.MapOffset.X) * context.MapScale + context.MapPosition.X);
+			rect.Y = (int)((item.Y - context.MapOffset.Y) * context.MapScale + context.MapPosition.Y);
+			rect.Width = (int)(item.Width * context.MapScale);
+			rect.Height = (int)(item.Height * context.MapScale);
+
+			// offscreenMin offsets the draw by 10 pixels
+			bool hovered = rect.Contains(Main.MouseScreen);
+			Main.spriteBatch.Draw(
+				TextureAssets.MagicPixel.Value,
+				rect,
+				hovered ? Color.OrangeRed : orange
+			);
+			if (hovered) {
+				UICommon.TooltipMouseText($"{rooms[i].Room.Identifier} {{{rooms[i].Position}}}");
+			}
+		}
+	}
 }

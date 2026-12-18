@@ -2219,7 +2219,7 @@ namespace Origins {
 			for (int i = 0; i < o.Length; i++) o[i] = new T();
 			return o;
 		}
-		public static bool Contains<TSource>(this IEnumerable<TSource> source, IEnumerable<TSource> value) {
+		public static bool ContainsAny<TSource>(this IEnumerable<TSource> source, IEnumerable<TSource> value) {
 			foreach (TSource element in value) {
 				if (source.Contains(element)) return true;
 			}

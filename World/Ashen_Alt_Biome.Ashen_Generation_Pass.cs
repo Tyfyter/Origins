@@ -236,7 +236,8 @@ public partial class Ashen_Alt_Biome {
 		for (int i = 0; i < 4; i++) if (rand.AnyWeight) GenerateStructure(oilRigs, rand.Get(), rand, heights);
 		for (int i = 0; i < 4; i++) if (rand.AnyWeight) GenerateStructure(radioTowers, rand.Get(), rand, heights);
 		static void GenerateStructure(Structure structure, int x, RangeRandom rand, Span<int> heights) {
-			foreach (Rectangle item in structure.Generate(x, heights[x - rand.Start]) ?? []) {
+			foreach (RoomInstance room in structure.Generate(x, heights[x - rand.Start]) ?? []) {
+				Rectangle item = room.GetBoundingBox();
 				rand.Multiply(item.X, item.Right + 1, 0);
 			}
 		}

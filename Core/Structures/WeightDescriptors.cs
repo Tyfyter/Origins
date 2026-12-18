@@ -18,7 +18,7 @@ public class WithoutTag : WeightDescriptor.Kind {
 	];
 	protected override Accumulator<WeightParameters, float> Create(string[] parameters) => Create(parameters.ToHashSet());
 	public static Accumulator<WeightParameters, float> Create(HashSet<string> requiredTags) => (WeightParameters parameters, ref float output) => 
-	output *= (!parameters.Structure.rooms.Any(r => r.Room.Tags.Any(requiredTags.Contains))).ToInt();
+	output *= (!parameters.Structure.rooms.Any(r => requiredTags.ContainsAny(r.Room.Tags))).ToInt();
 }
 public class OptionalOnly : WeightDescriptor.Kind {
 	public override IEnumerable<DescriptorParameter.Instance> Parameters => [];

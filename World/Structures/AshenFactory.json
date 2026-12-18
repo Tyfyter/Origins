@@ -228,7 +228,11 @@
 					"Direction": "Left"
 				}
 			},
-			"Tags": []
+			"Weight": "10*WithoutTag(Refinery)*UnderRoomCount(35,0)",
+			"Tags": [
+				"Required",
+				"Refinery"
+			]
 		},
 		"Refinery_Room_Left_1": {
 			"Map": [
@@ -340,7 +344,11 @@
 					"Direction": "Right"
 				}
 			},
-			"Tags": []
+			"Weight": "10*WithoutTag(Refinery)*UnderRoomCount(35,0)",
+			"Tags": [
+				"Required",
+				"Refinery"
+			]
 		},
 		"Refinery_Room_Right_2": {
 			"Map": [
@@ -450,7 +458,11 @@
 					"Direction": "Left"
 				}
 			},
-			"Tags": []
+			"Weight": "10*WithoutTag(Refinery)*UnderRoomCount(35,0)",
+			"Tags": [
+				"Required",
+				"Refinery"
+			]
 		},
 		"Oil_Room_Left": {
 			"Map": [
@@ -6516,11 +6528,11 @@
 		"⊛": "PlaceSpecialTile(Origins/Door_Stopper,0,1)+PlaceWall(Origins/Fortified_Steel_Wall1_Placed_Unsafe)",
 		"Ô": "PlaceTile(Origins/Fortified_Steel_Block2)+PlaceWire(Red_Wire_Mode)"
 	},
-	"ValidLayoutCheck": "MinRoomCount(50)",
+	"ValidLayoutCheck": "MinRoomCount(50)+RequireTag(Refinery)",
 	"BreakCondition": "MaxRoomCount(1000)",
 	"WeightModifiers": [
 		{
-			"Conditions": "MinSockets(2)&!#required",
+			"Conditions": "MinSockets(2)&!#Required",
 			"Weight": "OverRoomCount(75,0.000001)"
 		},
 		{
@@ -6529,7 +6541,7 @@
 		},
 		{
 			"Conditions": "MinSockets(2)",
-			"Weight": "UnderYOffset(-1,0)"
+			"Weight": "UnderYOffset(0,0)"
 		}
 	],
 	"DefaultLootPool": "Origins/Ashen_Pot"
