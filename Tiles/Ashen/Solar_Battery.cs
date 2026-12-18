@@ -29,8 +29,8 @@ public class Solar_Battery : ModTile {
 			item.value += Item.buyPrice(gold: 1);
 		}).WithOnAddRecipes(item => {
 			Recipe.Create(item.type)
-			.AddIngredient(ItemID.Cog, 5)
-			.AddRecipeGroup(ALRecipeGroups.SilverBars)
+			.AddIngredient(ItemID.Glass, 10)
+			.AddRecipeGroup(ALRecipeGroups.IronBars, 4)
 			.AddIngredient<Scrap>(18)
 			.AddTile<Metal_Presser>()
 			.Register();

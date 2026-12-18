@@ -59,6 +59,7 @@ namespace Origins.Items.Weapons.Ranged {
 			Item.UseSound = Origins.Sounds.HeavyCannon.WithPitch(2f);
 			Item.value = Item.sellPrice(gold: 6);
 			Item.rare = ItemRarityID.Lime;
+			Item.autoReuse = true;
 		}
 		public override void UpdateInventory(Player player) {
 			OriginPlayer originPlayer = player.OriginPlayer();

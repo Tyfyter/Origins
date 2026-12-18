@@ -84,7 +84,7 @@ namespace Origins.Items.Accessories {
 			.AddIngredient<Adhesive_Wrap>(3)
 			.AddIngredient<Rubber>(3)
 			.AddIngredient<Silicon_Bar>(8)
-			.AddTile<Medicine_Fabricator>()
+			.AddTile(TileID.Anvils)
 			.Register();
 	}
 	internal class Gas_Mask_Overlay() : Overlay(EffectPriority.High, RenderLayers.All), ILoadable {
