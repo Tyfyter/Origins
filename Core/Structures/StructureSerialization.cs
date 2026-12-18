@@ -542,23 +542,35 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 	}
 }
 public class WeightModifier {
-	public RoomFilterDescriptor[] conditions;
-	public WeightDescriptor weight;
+	RoomFilterDescriptor[] conditions;
+	WeightDescriptor weight;
+	NamedCompositeFormat<ARoom> formattableWeight;
 	public void Apply(Structure structure, ARoom room, ref Accumulator<WeightParameters, float> weight) {
 		for (int i = 0; i < conditions.Length; i++) {
 			if (conditions[i].Matches(room, structure)) {
-				weight += this.weight.Accumulator;
+				if (formattableWeight is not null) {
+					weight += WeightDescriptor.Create(structure.Mod, formattableWeight.Format(room)).Accumulator;
+				}
+				weight += this.weight?.Accumulator;
 				return;
 			}
 		}
 	}
-	public static WeightModifier Import(Mod mod, WeightModifierDescriptor descriptor) => new() {
-		conditions = descriptor.Conditions.Select(d => RoomFilterDescriptor.Create(mod, d)).ToArray(),
-		weight = WeightDescriptor.Create(mod, descriptor.Weight)
-	};
+	public static WeightModifier Import(Mod mod, WeightModifierDescriptor descriptor) {
+		WeightModifier modifier = new() {
+			conditions = descriptor.Conditions.Select(d => RoomFilterDescriptor.Create(mod, d)).ToArray()
+		};
+		if (descriptor.Weight.Contains('{')) {
+			modifier.formattableWeight = new(descriptor.Weight);
+			string test = modifier.formattableWeight.Unformatted();
+		} else {
+			modifier.weight = WeightDescriptor.Create(mod, descriptor.Weight);
+		}
+		return modifier;
+	}
 	public WeightModifierDescriptor Export() => new() {
 		Conditions = conditions.Select(c => c.Serialize()).ToArray(),
-		Weight = weight?.ToString()
+		Weight = formattableWeight?.Unformatted() ?? (weight?.ToString())
 	};
 }
 public delegate void Accumulator<TIn, TOut>(TIn input, ref TOut output);

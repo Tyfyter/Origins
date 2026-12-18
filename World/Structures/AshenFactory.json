@@ -561,7 +561,9 @@
 					"Direction": "Down"
 				}
 			},
-			"Tags": []
+			"Tags": [
+				"Risky"
+			]
 		},
 		"Security_Checkpoint": {
 			"Map": [
@@ -4235,7 +4237,9 @@
 					"Direction": "Right"
 				}
 			},
-			"Tags": []
+			"Tags": [
+				"Risky"
+			]
 		},
 		"Oil_Shaft_Bottom": {
 			"Map": [
@@ -4312,7 +4316,9 @@
 					"Direction": "Right"
 				}
 			},
-			"Tags": []
+			"Tags": [
+				"Risky"
+			]
 		},
 		"Oil_Shaft": {
 			"Map": [
@@ -4389,7 +4395,9 @@
 					"Direction": "Right"
 				}
 			},
-			"Tags": []
+			"Tags": [
+				"Risky"
+			]
 		},
 		"Crane": {
 			"Map": [
@@ -5121,7 +5129,9 @@
 					"Direction": "Right"
 				}
 			},
-			"Tags": []
+			"Tags": [
+				"Risky"
+			]
 		},
 		"Vertical_Connector_Bottom": {
 			"Map": [
@@ -5160,7 +5170,9 @@
 					"Direction": "Right"
 				}
 			},
-			"Tags": []
+			"Tags": [
+				"Risky"
+			]
 		},
 		"Mine_Loading_Bay_Right": {
 			"Map": [
@@ -6542,6 +6554,14 @@
 		{
 			"Conditions": "MinSockets(2)",
 			"Weight": "UnderYOffset(0,0)"
+		},
+		{
+			"Conditions": "#Risky",
+			"Weight": "0"
+		},
+		{
+			"Conditions": "#Required",
+			"Weight": "WithoutRoom({Identifier})"
 		}
 	],
 	"DefaultLootPool": "Origins/Ashen_Pot"
