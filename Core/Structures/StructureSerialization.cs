@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Newtonsoft.Json;
+using Origins.Core.Exceptions;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Frozen;
@@ -132,16 +133,21 @@ public record class WeightDescriptor(Accumulator<WeightParameters, float> Accumu
 	}
 	public override string ToString() => string.Join('*', Parts ?? []);
 	public static WeightDescriptor operator +(WeightDescriptor a, WeightDescriptor b) => (a is null || b is null) ? (a ?? b) : new(a.Accumulator + b.Accumulator, CombineParts(a, b));
-	public static WeightDescriptor Create(Mod mod, string data) => Kind.Create(mod, data);
+	public static WeightDescriptor Create(Mod mod, string data, Structure structure = null, ARoom room = null) => Kind.Create(mod, data, structure as DeserializedStructure, room);
 	public abstract class Kind : SerializableDescriptor<Kind, WeightDescriptor> {
 		protected sealed override WeightDescriptor Create(string[] parameters, string originalText) => new(Create(parameters), [originalText]);
 		protected abstract Accumulator<WeightParameters, float> Create(string[] parameters);
 		public virtual IEnumerable<DescriptorParameter.Instance> Parameters => [];
-		public static new WeightDescriptor Create(Mod mod, string data) {
+		//public static new WeightDescriptor Create(Mod mod, string data) => Create(mod, data, null, null);
+		public static WeightDescriptor Create(Mod mod, string data, DeserializedStructure structure = null, ARoom room = null) {
 			if (string.IsNullOrWhiteSpace(data)) return null;
 			string[] descriptors = data.Split('*', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 			WeightDescriptor descriptor = null;
 			for (int i = 0; i < descriptors.Length; i++) {
+				if (descriptors[i].StartsWith('$')) {
+					descriptor += WeightModifier.GetNamedModifier(structure, descriptors[i][1..]).GetWeight(structure, room);
+					continue;
+				}
 				if (float.TryParse(descriptors[i], out float constant)) {
 					descriptor += new WeightDescriptor((WeightParameters _, ref float output) => output *= constant, [descriptors[i]]);
 				} else {
@@ -338,8 +344,8 @@ public class DeserializedRoom : ARoom {
 		RepetitionRange = descriptor.RepetitionRange;
 		StartPos = descriptor.StartPos;
 		postGenerate = PostGenerateDescriptor.Create(mod, descriptor.PostGenerate);
-		weight = WeightDescriptor.Create(mod, descriptor.Weight);
 		Tags = (descriptor.Tags ?? []).ToHashSet();
+		weight = WeightDescriptor.Create(mod, descriptor.Weight, structure, this);
 		structureWeightModifiers = structure?.ModifyWeight(this);
 	}
 	public override RoomDescriptor Serialize(StructorDescriptor forStructure) => new() {
@@ -360,6 +366,7 @@ public class DeserializedRoom : ARoom {
 	public override float GetWeight(WeightParameters parameters) => structureWeightModifiers.Accumulate(parameters, weight.Accumulate(parameters, 1));
 	public override string ExportPostGenerate() => postGenerate?.ToString();
 	public override string ExportWeight() => weight?.ToString();
+	public override string ToString() => Identifier;
 	internal class CharEqualityComparer : EqualityComparer<char> {
 		public override bool Equals(char x, char y) => x == y;
 		public override int GetHashCode([DisallowNull] char obj) => obj.GetHashCode();
@@ -386,6 +393,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 	CheckDescriptor isValidLayout;
 	WeightModifier[] weightModifiers;
 	bool allowMisalignedSockets;
+	protected internal readonly Dictionary<string, WeightModifier> namedWeightModifiers = [];
 	public override bool AllowMisalignedSockets => allowMisalignedSockets;
 	public override void Load() {
 		using ScopedOverride<Mod> cLM = new(ref currentlyLoadingMod, Mod);
@@ -394,7 +402,12 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		if (descriptor.BreakCondition is not null) breakCondition = BreakDescriptor.Create(Mod, descriptor.BreakCondition);
 		if (descriptor.ValidLayoutCheck is not null) isValidLayout = CheckDescriptor.Create(Mod, descriptor.ValidLayoutCheck);
 		if (!string.IsNullOrWhiteSpace(descriptor.DefaultLootPool)) defaultLootPool = descriptor.DefaultLootPool;
-		if (descriptor.WeightModifiers is not null) weightModifiers = descriptor.WeightModifiers.Select(d => WeightModifier.Import(Mod, d)).ToArray();
+		if (descriptor.WeightModifiers is not null) {
+			weightModifiers = descriptor.WeightModifiers.Select(d => WeightModifier.Import(Mod, d)).ToArray();
+			for (int j = 0; j < weightModifiers.Length; j++) {
+				if (weightModifiers[j].Identifier is not null) namedWeightModifiers.Add(weightModifiers[j].Identifier, weightModifiers[j]);
+			}
+		}
 		allowMisalignedSockets = descriptor.AllowMisalignedSockets;
 
 		descriptor.TileDescriptors ??= [];
@@ -505,6 +518,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 		}
 	}
 	public class WeightModifierDescriptor {
+		public string Identifier;
 		[JsonConverter(typeof(StringsConverter))]
 		public string[] Conditions;
 		public string Weight;
@@ -546,22 +560,34 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 	}
 }
 public class WeightModifier {
+	internal static readonly Dictionary<string, WeightModifier> named = [];
+	[ThreadStatic]
+	static RecursionCheckedSet<string> recursionBlocker;
+	public string Identifier { get; init; }
 	RoomFilterDescriptor[] conditions;
 	WeightDescriptor weight;
 	NamedCompositeFormat<ARoom> formattableWeight;
+	private WeightModifier() { }
+	public WeightDescriptor GetWeight(Structure structure, ARoom room) {
+		recursionBlocker ??= new();
+		using IDisposable recursionBlock = recursionBlocker.TryAdd(Identifier) ?? throw new OroborosException($"Weight Modifier {Identifier} loops infinitely for room {room}");
+		WeightDescriptor weight = this.weight;
+		if (formattableWeight is not null) {
+			weight += WeightDescriptor.Create(structure.Mod, formattableWeight.Format(room), structure, room);
+		}
+		return weight with { Parts = [$"${Identifier}"] };
+	}
 	public void Apply(Structure structure, ARoom room, ref Accumulator<WeightParameters, float> weight) {
 		for (int i = 0; i < conditions.Length; i++) {
 			if (conditions[i].Matches(room, structure)) {
-				if (formattableWeight is not null) {
-					weight += WeightDescriptor.Create(structure.Mod, formattableWeight.Format(room)).Accumulator;
-				}
-				weight += this.weight?.Accumulator;
+				weight += GetWeight(structure, room).Accumulator;
 				return;
 			}
 		}
 	}
 	public static WeightModifier Import(Mod mod, WeightModifierDescriptor descriptor) {
 		WeightModifier modifier = new() {
+			Identifier = descriptor.Identifier,
 			conditions = descriptor.Conditions.Select(d => RoomFilterDescriptor.Create(mod, d)).ToArray()
 		};
 		if (descriptor.Weight.Contains('{')) {
@@ -573,9 +599,14 @@ public class WeightModifier {
 		return modifier;
 	}
 	public WeightModifierDescriptor Export() => new() {
+		Identifier = Identifier,
 		Conditions = conditions.Select(c => c.Serialize()).ToArray(),
 		Weight = formattableWeight?.Unformatted() ?? (weight?.ToString())
 	};
+	public static WeightModifier GetNamedModifier(DeserializedStructure structure, string name) {
+		if (structure?.namedWeightModifiers.TryGetValue(name, out WeightModifier modifier) ?? false) return modifier;
+		return named[name];
+	}
 }
 public delegate void Accumulator<TIn, TOut>(TIn input, ref TOut output);
 public interface IAccumulator<TIn, TOut> {

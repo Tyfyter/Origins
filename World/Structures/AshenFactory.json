@@ -2117,7 +2117,9 @@
 					"Direction": "Left"
 				}
 			},
-			"Tags": []
+			"Tags": [
+				"Mother_Unit_Chamber"
+			]
 		},
 		"Mother_Unit_Chamber_Right": {
 			"Map": [
@@ -2200,7 +2202,9 @@
 					"Direction": "Right"
 				}
 			},
-			"Tags": []
+			"Tags": [
+				"Mother_Unit_Chamber"
+			]
 		},
 		"Admin_Room_Right": {
 			"Map": [
@@ -4185,6 +4189,7 @@
 				"↢": "Empty+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)",
 				"↣": "Empty+PlaceWall(Origins/Fortified_Steel_Wall3_Placed_Unsafe)"
 			},
+			"Weight": "$NoDuplicates",
 			"SocketKey": {
 				"←": {
 					"Key": "Secret",
@@ -4489,7 +4494,9 @@
 				}
 			},
 			"StartPos": "S",
-			"Tags": []
+			"Tags": [
+				"Entrance"
+			]
 		},
 		"Cargo_Bay_1": {
 			"Map": [
@@ -4560,7 +4567,8 @@
 			},
 			"Weight": "WithoutTag(Cargo_Bay)",
 			"Tags": [
-				"Cargo_Bay"
+				"Cargo_Bay",
+				"Entrance"
 			]
 		},
 		"Cargo_Bay_2": {
@@ -4648,7 +4656,8 @@
 			},
 			"Weight": "WithoutTag(Cargo_Bay)",
 			"Tags": [
-				"Cargo_Bay"
+				"Cargo_Bay",
+				"Entrance"
 			]
 		},
 		"CED_Shaft_Bottom_1": {
@@ -6552,14 +6561,15 @@
 			"Weight": "UnderRoomCount(50,0)"
 		},
 		{
-			"Conditions": "MinSockets(2)",
-			"Weight": "UnderYOffset(0,0)"
+			"Conditions": "MinSockets(2)&!#Entrance",
+			"Weight": "UnderYOffset({Height},0)"
 		},
 		{
 			"Conditions": "#Risky",
 			"Weight": "0"
 		},
 		{
+			"Identifier": "NoDuplicates",
 			"Conditions": "#Required",
 			"Weight": "WithoutRoom({Identifier})"
 		}
