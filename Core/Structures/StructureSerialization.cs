@@ -369,6 +369,9 @@ public class DeserializedRoom : ARoom {
 }
 [Autoload(false)]
 public class DeserializedStructure(Mod mod, string fileName, string data) : Structure(mod) {
+	[ThreadStatic]
+	static Mod currentlyLoadingMod;
+	public static Mod CurrentlyLoadingMod => currentlyLoadingMod;
 	public override string Name => fileName;
 	public IReadOnlyDictionary<char, string> globalTileDescriptors;
 	public override string DefaultLootPool => defaultLootPool;
@@ -385,6 +388,7 @@ public class DeserializedStructure(Mod mod, string fileName, string data) : Stru
 	bool allowMisalignedSockets;
 	public override bool AllowMisalignedSockets => allowMisalignedSockets;
 	public override void Load() {
+		using ScopedOverride<Mod> cLM = new(ref currentlyLoadingMod, Mod);
 		StructorDescriptor descriptor = new();
 		if (!string.IsNullOrWhiteSpace(data)) JsonConvert.PopulateObject(data, descriptor, DeserializedStructure.SerializerSettings);
 		if (descriptor.BreakCondition is not null) breakCondition = BreakDescriptor.Create(Mod, descriptor.BreakCondition);

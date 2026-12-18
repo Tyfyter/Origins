@@ -521,7 +521,7 @@ public class SlopeTile : SerializableTileDescriptor {
 	}
 }
 public class Void : SerializableTileDescriptor {
-	readonly TileDescriptor descriptor = new(null, null, Ignore: true);
+	public static readonly TileDescriptor descriptor = new(null, null, Ignore: true);
 	public override void Load() {
 		AddBaseSerializer(tile => Structure_Void_Marker.IsVoid(tile) ? nameof(Void) : null);
 	}
@@ -529,7 +529,7 @@ public class Void : SerializableTileDescriptor {
 	public override bool CanOverlap(string[] parameters, SerializableTileDescriptor otherSource, string[] otherParameters) => true;
 }
 public class Empty : SerializableTileDescriptor {
-	static readonly TileDescriptor descriptor = new((_, _, i, j) => {
+	public static readonly TileDescriptor descriptor = new((_, _, i, j) => {
 		if (Structure.ignoreEmpty.Contains(new(i, j))) return;
 		Tile tile = Main.tile[i, j];
 		tile.HasTile = false;
@@ -555,4 +555,31 @@ public class Actuate : SerializableTileDescriptor {
 		AddSerializer(tile => tile.IsActuated ? null : nameof(Actuate));
 	}
 	protected override TileDescriptor Create(string[] parameters, string originalText) => descriptor;
+}
+
+public class SocketConditionalOptions : SerializableTileDescriptor {
+	protected override TileDescriptor Create(string[] parameters, string originalText) {
+		Accumulator<HashSet<char>, bool> condition = null;
+		bool isInverted = false;
+		for (int i = 0; i < parameters[0].Length; i++) {
+			char socket = parameters[0][i];
+			switch (socket) {
+				case '!':
+				isInverted ^= true;
+				break;
+				default:
+				condition += (HashSet<char> connectedSockets, ref bool canGenerate) => {
+					if (!canGenerate) return;
+					canGenerate = connectedSockets.Contains(socket) == isInverted;
+				};
+				break;
+			}
+		}
+		TileDescriptor onMet = TileDescriptor.Deserialize(DeserializedStructure.CurrentlyLoadingMod, parameters[1].Replace('…', ','));
+		TileDescriptor onNotMet = parameters.Length > 2 ? TileDescriptor.Deserialize(DeserializedStructure.CurrentlyLoadingMod, parameters[2].Replace('…', ',')) : Void.descriptor;
+		return new((instance, connectedSockets, i, j) => {
+			if (condition.Accumulate(connectedSockets, true)) onMet.DoAction(instance, connectedSockets, i, j);
+			else onNotMet.DoAction(instance, connectedSockets, i, j);
+		}, Parts: Initial(parameters));
+	}
 }
