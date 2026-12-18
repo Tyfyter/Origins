@@ -1,4 +1,6 @@
-﻿using Origins.NPCs.Ashen;
+﻿using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Utils;
+using Origins.NPCs.Ashen;
 using Origins.World;
 using Origins.World.BiomeData;
 using PegasusLib.Networking;
@@ -33,6 +35,11 @@ public class High_Powered_Green_Laser : ModItem {
 		Item.autoReuse = false;
 		Item.channel = true;
 		Item.consumable = false;
+	}
+	public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData) {
+		drawData.rotation += (drawInfo.itemEffect.Has(SpriteEffects.FlipVertically) ^ drawInfo.itemEffect.Has(SpriteEffects.FlipHorizontally)).ToDirectionInt() * 2.6f;
+		drawData.origin = drawInfo.itemEffect.ApplyToOrigin(new(28, -4), drawData.sourceRect ?? drawData.texture.Bounds);
+		return base.ModifyItemDraw(ref drawInfo, ref drawData, ref coloredDrawData, ref glowMaskDrawData);
 	}
 }
 public class High_Powered_Green_Laser_P : ModProjectile {
