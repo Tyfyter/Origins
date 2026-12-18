@@ -183,6 +183,7 @@ namespace Origins.Tiles {
 		}
 		public override void SetStaticDefaults() {
 			base.SetStaticDefaults();
+			TileID.Sets.IsAMechanism[Type] = true;
 			DustType = furnitureSet.DustType;
 			furnitureSet.SetupTile(this);
 		}

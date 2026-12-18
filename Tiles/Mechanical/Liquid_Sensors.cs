@@ -40,6 +40,7 @@ namespace Origins.Tiles.Mechanical {
 			sensor.OnLoad(this);
 		}
 		public override void SetStaticDefaults() {
+			TileID.Sets.IsATrigger[Type] = true;
 			TileID.Sets.AllowsSaveCompressionBatching[Type] = true;
 			TileID.Sets.DoesntGetReplacedWithTileReplacement[Type] = true;
 			Main.tileFrameImportant[Type] = true;

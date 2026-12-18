@@ -47,6 +47,7 @@ public class Large_Auto_Assembler : ModTile, IAshenWireTile {
 		Main.tileFrameImportant[Type] = true;
 		Main.tileNoAttach[Type] = true;
 		Main.tileLighted[Type] = true;
+		TileID.Sets.IsAMechanism[Type] = true;
 		TileID.Sets.DrawTileInSolidLayer[Type] = true;
 		TileID.Sets.CanBeClearedDuringGeneration[Type] = false;
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);

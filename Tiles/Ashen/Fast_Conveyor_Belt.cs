@@ -50,6 +50,7 @@ public class Fast_Conveyor_Belt : ModTile {
 		Main.tileSolid[Type] = true;
 		Main.tileMerge[Type][TileID.ConveyorBeltLeft] = true;
 		Main.tileMerge[TileID.ConveyorBeltLeft][Type] = true;
+		TileID.Sets.IsAMechanism[Type] = true;
 		TileID.Sets.ConveyorDirection[Type] = 2;
 		TileID.Sets.HasSlopeFrames[Type] = true;
 		TileID.Sets.IsSkippedForNPCSpawningGroundTypeCheck[Type] = true;
@@ -85,6 +86,7 @@ public class Fast_Conveyor_Belt_CC : ModTile {
 		Main.tileSolid[Type] = true;
 		Main.tileMerge[Type][TileID.ConveyorBeltRight] = true;
 		Main.tileMerge[TileID.ConveyorBeltRight][Type] = true;
+		TileID.Sets.IsAMechanism[Type] = true;
 		TileID.Sets.ConveyorDirection[Type] = -2;
 		TileID.Sets.HasSlopeFrames[Type] = true;
 		TileID.Sets.IsSkippedForNPCSpawningGroundTypeCheck[Type] = true;

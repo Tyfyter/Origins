@@ -45,6 +45,7 @@ public class Ancient_Industrial_Door : OriginTile, IComplexMineDamageTile, IGlow
 		Main.tileNoAttach[Type] = true;
 		Catwalk.OverrideTileNoAttach[Type] = false;
 		Main.tileLavaDeath[Type] = false;
+		TileID.Sets.IsAMechanism[Type] = true;
 		TileID.Sets.DrawsWalls[Type] = true;
 		TileID.Sets.HasOutlines[Type] = true;
 		TileID.Sets.DrawTileInSolidLayer[Type] = true;

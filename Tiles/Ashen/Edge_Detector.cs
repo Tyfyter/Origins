@@ -30,6 +30,7 @@ namespace Origins.Tiles.Ashen {
 			Main.tileSolid[Type] = false;
 			Main.tileBlockLight[Type] = false;
 			Main.tileMergeDirt[Type] = false;
+			TileID.Sets.IsATrigger[Type] = true;
 			TileID.Sets.DrawTileInSolidLayer[Type] = true;
 			TileID.Sets.CanPlaceNextToNonSolidTile[Type] = true;
 			TileID.Sets.CanBeClearedDuringGeneration[Type] = false;

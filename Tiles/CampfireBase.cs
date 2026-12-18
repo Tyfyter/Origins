@@ -25,6 +25,7 @@ namespace Origins.Tiles {
 			Main.tileFrameImportant[Type] = true;
 			Main.tileWaterDeath[Type] = true;
 			Main.tileLavaDeath[Type] = true;
+			TileID.Sets.IsAMechanism[Type] = true;
 			TileID.Sets.HasOutlines[Type] = true;
 			TileID.Sets.InteractibleByNPCs[Type] = true;
 			TileID.Sets.Campfire[Type] = true;

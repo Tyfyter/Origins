@@ -39,6 +39,7 @@ namespace Origins.Tiles.Ashen {
 			Main.tileLighted[Type] = true;
 			Main.tileFrameImportant[Type] = true;
 			Main.tileLavaDeath[Type] = false;
+			TileID.Sets.IsAMechanism[Type] = true;
 			TileID.Sets.DrawsWalls[Type] = true;
 			TileID.Sets.HasOutlines[Type] = true;
 			TileID.Sets.CanBeClearedDuringGeneration[Type] = false;

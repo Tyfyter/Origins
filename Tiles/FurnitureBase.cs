@@ -419,6 +419,7 @@ namespace Origins.Tiles {
 		public override void SetStaticDefaults() {
 			base.SetStaticDefaults();
 			Main.tileLighted[Type] = true;
+			TileID.Sets.IsAMechanism[Type] = true;
 			flameTexture = Texture + "_Flame";
 			AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
 		}
@@ -804,6 +805,7 @@ namespace Origins.Tiles {
 		public virtual void OnLoad() { }
 		public override void SetStaticDefaults() {
 			Main.tileFrameImportant[Type] = true;
+			TileID.Sets.IsATrigger[Type] = true;
 			TileID.Sets.FramesOnKillWall[Type] = true;
 			TileID.Sets.AvoidedByNPCs[Type] = true;
 			TileID.Sets.DisableSmartCursor[Type] = true;

@@ -47,6 +47,8 @@ public class Delay_Component : OriginTile, IComplexMineDamageTile, IAshenWireTil
 		Main.tileNoFail[Type] = true;
 		Main.tileSolid[Type] = false;
 		Main.tileSolidTop[Type] = false;
+		TileID.Sets.IsATrigger[Type] = true;
+		TileID.Sets.IsAMechanism[Type] = true;
 		TileID.Sets.HasOutlines[Type] = true;
 		TileID.Sets.FramesOnKillWall[Type] = true;
 		TileID.Sets.CanBeClearedDuringGeneration[Type] = false;

@@ -25,6 +25,8 @@ namespace Origins.Tiles.Other {
 			TileID.Sets.CanBeSloped[Type] = false;
 			Main.tileNoAttach[Type] = true;
 			Main.tileLavaDeath[Type] = true;
+			TileID.Sets.IsATrigger[Type] = true;
+			TileID.Sets.IsAMechanism[Type] = true;
 			TileID.Sets.HasOutlines[Type] = false;
 			TileID.Sets.DisableSmartCursor[Type] = true;
 			TileID.Sets.PressurePlate[Type] = 0;

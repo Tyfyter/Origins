@@ -14,6 +14,7 @@ namespace Origins.Tiles.Other {
         public override void SetStaticDefaults() {
 			Main.tileSolid[Type] = true;
 			Main.tileLighted[Type] = true;
+			TileID.Sets.IsAMechanism[Type] = true;
 			AddMapEntry(new Color(55, 204, 212));
 			DustType = DustID.GemEmerald;//TODO: Chambersite gem dust
 		}
@@ -36,6 +37,7 @@ namespace Origins.Tiles.Other {
 			Main.tileMerge[Type] = Main.tileMerge[TileID.DiamondGemsparkOff].ToArray();
 			Main.tileMerge[Type][TileID.DiamondGemsparkOff] = true;
 			Main.tileMerge[Type][TileType<Chambersite_Gemspark>()] = true;
+			TileID.Sets.IsAMechanism[Type] = true;
 			AddMapEntry(new Color(17, 74, 77));
 			mergeID = TileID.EmeraldGemsparkOff;
 			DustType = DustID.GemSapphire;//TODO: Chambersite gem dust
