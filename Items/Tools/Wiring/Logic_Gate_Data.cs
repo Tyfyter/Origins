@@ -84,10 +84,13 @@ public class Logic_Gate(Logic_Gate_Data.LogicGateTruthTable truthTable, string n
 			mod.AddContent(new Logic_Gate(0b101, "Diode"));
 			//mod.AddContent(new Logic_Gate(0b010, "NIMPLIED"));
 			FixNIMPLY();
+			On_WorldGen.IsItATrap += static (orig, tile) => IsVanillaWireGate(tile) || orig(tile);
+			On_WorldGen.IsItATrigger += static (orig, tile) => IsVanillaWireGate(tile) || orig(tile);
 			return false;
 		}
 		return gates.TryAdd(TruthTable, this);
 	}
+	static bool IsVanillaWireGate(Tile tile) => tile.Get<Logic_Gate_Data>() is { TruthTable.IsEmpty: false, OutputWire: 3 };
 	static void FixNIMPLY() {
 		if (Main.dedServ) return;
 		DynamicSpriteFont font = FontAssets.MouseText.Value;
