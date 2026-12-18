@@ -2118,6 +2118,7 @@
 				}
 			},
 			"Tags": [
+				"Required",
 				"Mother_Unit_Chamber"
 			]
 		},
@@ -2203,6 +2204,7 @@
 				}
 			},
 			"Tags": [
+				"Required",
 				"Mother_Unit_Chamber"
 			]
 		},

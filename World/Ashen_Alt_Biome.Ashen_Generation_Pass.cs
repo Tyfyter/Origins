@@ -105,7 +105,6 @@ public partial class Ashen_Alt_Biome {
 			OriginSystem.Instance.hasAshen = true;
 			scrapyards.Add(range);
 		}
-
 		public override void PostGenerateEvil() { }
 	}
 
@@ -124,7 +123,10 @@ public partial class Ashen_Alt_Biome {
 				Point factoryLoc = new(factoryRect.X + factoryRect.Width / 2, factoryRect.Y);
 				while (!Main.tile[factoryLoc.X, factoryLoc.Y].HasFullSolidTile()) factoryLoc.Y++;
 				DeserializedStructure.Load("Origins/World/Structures/AshenFactory").Generate(factoryLoc.X, factoryLoc.Y);
-				ScrapyardPass3(Ashen_Generation_Pass.scrapyards[rand.Pop()]);
+				for (int i = 0; i < Ashen_Generation_Pass.scrapyards.Count; i++) {
+					ScrapyardPass3(Ashen_Generation_Pass.scrapyards[i]);
+				}
+				//ScrapyardPass3(Ashen_Generation_Pass.scrapyards[rand.Pop()]);
 			}));
 		}
 		static void ScrapyardPass2(Rectangle scrapyard) {
