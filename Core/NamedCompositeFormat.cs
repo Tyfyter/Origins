@@ -1,5 +1,6 @@
 ﻿using PegasusLib.DynamicCode;
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
@@ -40,7 +41,15 @@ public class NamedCompositeFormat<T> : IMoveToPegFlag {
 		for (int i = 0; i < parameters.Length; i++) current[i] = string.Format(delimiterFormat, parameters[i].Name);
 		return string.Format(CultureInfo.InvariantCulture, format, current);
 	}
-	public override string ToString() => Unformatted();
+	public override string ToString() {
+		object[] current = ArrayPool<object>.Shared.Rent(parameters.Length);
+		try {
+			for (int i = 0; i < parameters.Length; i++) current[i] = $"{{{parameters[i].Name}}}";
+			return string.Format(CultureInfo.InvariantCulture, format, current);
+		} finally {
+			ArrayPool<object>.Shared.Return(current, true);
+		}
+	}
 	record struct Parameter(string Name, Func<T, object> Evaluator) {
 		public Parameter(string name) : this(name, CreateEvaluator(name)) { }
 		public override readonly string ToString() => $"{typeof(T).Name}.{Name}";
