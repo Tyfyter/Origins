@@ -13,12 +13,12 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Generation;
 using Terraria.ID;
+using Terraria.IO;
 using Terraria.Localization;
 using Terraria.WorldBuilding;
 using static Origins.OriginExtensions;
 using static Terraria.ModLoader.ModContent;
 using static Terraria.WorldGen;
-using static tModPorter.ProgressUpdate;
 
 namespace Origins.World.BiomeData; 
 public partial class Ashen_Alt_Biome {
@@ -116,18 +116,7 @@ public partial class Ashen_Alt_Biome {
 			}));
 		}
 		if (originalPass.Name == "Smooth World") {
-			passes.Add(new PassLegacy("Paving Paradise", (progress, _) => {
-				Structure.currentProgress = progress;
-				RangeRandom rand = new(genRand, 0, Ashen_Generation_Pass.scrapyards.Count);
-				Rectangle factoryRect = Ashen_Generation_Pass.scrapyards[rand.Pop()];
-				Point factoryLoc = new(factoryRect.X + factoryRect.Width / 2, factoryRect.Y);
-				while (!Main.tile[factoryLoc.X, factoryLoc.Y].HasFullSolidTile()) factoryLoc.Y++;
-				DeserializedStructure.Load("Origins/World/Structures/AshenFactory").Generate(factoryLoc.X, factoryLoc.Y);
-				for (int i = 0; i < Ashen_Generation_Pass.scrapyards.Count; i++) {
-					ScrapyardPass3(Ashen_Generation_Pass.scrapyards[i]);
-				}
-				//ScrapyardPass3(Ashen_Generation_Pass.scrapyards[rand.Pop()]);
-			}));
+			passes.Add(new PassLegacy("Paving Paradise", GenerateAshenStructures));
 		}
 		static void ScrapyardPass2(Rectangle scrapyard) {
 			ushort sludgeType = (ushort)TileType<Murky_Sludge>();
@@ -204,11 +193,81 @@ public partial class Ashen_Alt_Biome {
 				new Hanging_Scrap_Action(new(x, y), new(HangingScrap.GetRandom(genRand), (Half)Main.rand.NextFloat(float.Tau))).Perform();
 			}
 		}
+	}
+	void GenerateAshenStructures(GenerationProgress progress, GameConfiguration configuration) {
+		Structure.currentProgress = progress;
+		(int index, float distance)[] distances = new (int index, float distance)[Ashen_Generation_Pass.scrapyards.Count];
+		int underPreferredOutpostDist = 0;
+		int jungleMinX = 0;
+		int jungleMaxX = 0;
+		for (int i = 5; i < Main.maxTilesX - 5; i++) {
+			for (int j = 0; j < Main.worldSurface + 20.0; j++) {
+				if (Main.tile[i, j].HasTile && Main.tile[i, j].TileType == TileID.JungleGrass) {
+					jungleMinX = i;
+					goto breakMin;
+				}
+			}
+		}
+		breakMin:
+		for (int i = Main.maxTilesX - 5; i > 5; i--) {
+			for (int j = 0; j < Main.worldSurface + 20.0; j++) {
+				if (Main.tile[i, j].HasTile && Main.tile[i, j].TileType == TileID.JungleGrass) {
+					jungleMaxX = i;
+					goto breakMax;
+				}
+			}
+		}
+		breakMax:
+		for (int i = 0; i < Ashen_Generation_Pass.scrapyards.Count; i++) {
+			CoordinateRange chect = Ashen_Generation_Pass.scrapyards[i].RangeX();
+			float distance = chect.Distance(new(jungleMinX + 50, jungleMaxX - 50));
+			Min(ref distance, chect.Distance(CoordinateRange.FromCenter(Main.spawnTileX, 100)));
+			Min(ref distance, chect.Distance(CoordinateRange.FromStart(GenVars.dungeonX, GenVars.dungeonSide * -100)));
+			distances[i] = (i, distance);
+			if (distance < 100) underPreferredOutpostDist++;
+		}
+		distances.Sort(static (a, b) => a.distance.CompareTo(b.distance));
+		RangeRandom rand = new(genRand, 0, Ashen_Generation_Pass.scrapyards.Count);
+		int factoryIndex = distances[^1].index;
+		int outpostIndex = -1;
+		rand.Multiply(factoryIndex, factoryIndex + 1, 0);
+		if (underPreferredOutpostDist < Ashen_Generation_Pass.scrapyards.Count - 1) {
+			for (int i = 0; i < underPreferredOutpostDist; i++) {
+				int index = distances[i].index;
+				rand.Multiply(index, index + 1, 0);
+			}
+			outpostIndex = rand.Pop();
+		} else {
+			outpostIndex = distances[^2].index;
+		}
+		Rectangle outpostRect = Ashen_Generation_Pass.scrapyards[factoryIndex];
+		Point outpostLoc = new(outpostRect.X + outpostRect.Width / 2, outpostRect.Y);
+		while (!Main.tile[outpostLoc.X, outpostLoc.Y].HasFullSolidTile()) outpostLoc.Y++;
+		DeserializedStructure.Load("Origins/World/Structures/AshenOutposts").Generate(outpostLoc.X, outpostLoc.Y);
+
+		Rectangle factoryRect = Ashen_Generation_Pass.scrapyards[factoryIndex];
+		(int factoryRangeStart, int[] deviation) = factoryRect.GetTerrainDeviation(34);
+		RangeRandom factoryStart = new(genRand, factoryRangeStart, factoryRangeStart + deviation.Length);
+		for (int i = 0; i < underPreferredOutpostDist; i++) {
+			rand.Multiply(factoryRangeStart + i, factoryRangeStart + i + 1, 1.0 / (deviation[i] + 1));
+		}
+		DeserializedStructure factory = DeserializedStructure.Load("Origins/World/Structures/AshenFactory");
+		bool generated;
+		do {
+			Point factoryLoc = new(factoryStart.Pop(), factoryRect.Y);
+			while (!Main.tile[factoryLoc.X, factoryLoc.Y].HasFullSolidTile()) factoryLoc.Y++;
+			generated = factory.Generate(factoryLoc.X, factoryLoc.Y) is not null;
+		} while (!generated);
+
+		for (int i = 0; i < Ashen_Generation_Pass.scrapyards.Count; i++) {
+			ScrapyardPass3(Ashen_Generation_Pass.scrapyards[i]);
+		}
 		void ScrapyardPass3(Rectangle scrapyard) {
 			RangeRandom rand = new(genRand, scrapyard.Left + 7, scrapyard.Right - 6);
 			Span<int> heights = stackalloc int[rand.End - rand.Start];
 			this.ScrapyardPass3(scrapyard, rand, heights);
 		}
+		//ScrapyardPass3(Ashen_Generation_Pass.scrapyards[rand.Pop()]);
 	}
 	void ScrapyardPass3(Rectangle scrapyard, RangeRandom rand, Span<int> heights) {
 		foreach (RectangleIterator.Value pos in scrapyard.IterateOver(TileOrder.ColMajor)) {
