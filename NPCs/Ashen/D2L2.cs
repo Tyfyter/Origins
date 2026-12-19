@@ -1,6 +1,14 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Origins.Core.Animation;
 using Origins.Graphics;
+using Origins.Items.Accessories;
+using Origins.Items.Armor.Ashen;
+using Origins.Items.Materials;
+using Origins.Items.Other.Consumables.Food;
+using Origins.Items.Other.Consumables.Medicine;
+using Origins.Items.Weapons.Ammo;
+using Origins.Items.Weapons.Demolitionist;
+using Origins.LootConditions;
 using Origins.World;
 using Origins.World.BiomeData;
 using System;
@@ -10,6 +18,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Origins.Core.Animation.KeyframeData;
@@ -65,6 +74,19 @@ public class D2L2 : ModNPC, IAshenEnemy {
 		SpawnModBiomes = [
 			GetInstance<Ashen_Biome>().Type,
 		];
+	}
+	public override void ModifyNPCLoot(NPCLoot npcLoot) {
+		npcLoot.Add(ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<Phoenum>(), 1, 5, 11));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Morphine>(), 1, 4, 18));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Exo_Legs>()));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Tank_Rifle>(), 3));
+		npcLoot.Add(new CommonDrop(ModContent.ItemType<Armor_Piercing_Bullet>(), 1, 280, 520));
+		npcLoot.Add(new CommonDrop(ModContent.ItemType<Biocomponent10>(), 1, 11, 48));
+		npcLoot.Add(ScavengerBonus.Scrap(amountDroppedMinimum: 25, amountDroppedMaximum: 130));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BBQ_Skewer>(), 8));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Helmet>(), 40));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Breastplate>(), 40));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Greaves>(), 40));
 	}
 	public override void OnSpawn(IEntitySource source) {
 		AnimationSpeed = 1;
@@ -171,8 +193,6 @@ public class D2L2 : ModNPC, IAshenEnemy {
 		bool reversed = AnimationSpeed < 0;
 		(reversed ? animation.reverseEvents : animation.events).Update(this, oldTime, AnimationTime, reversed);
 		animation.Update(this);
-	}
-	public override void ModifyNPCLoot(NPCLoot npcLoot) {
 	}
 	public override void HitEffect(NPC.HitInfo hit) {
 		base.HitEffect(hit);

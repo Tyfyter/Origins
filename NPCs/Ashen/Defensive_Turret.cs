@@ -1,6 +1,10 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Origins.Dusts;
 using Origins.Gores;
+using Origins.Items.Armor.Ashen;
+using Origins.Items.Materials;
+using Origins.Items.Other.Consumables.Food;
+using Origins.LootConditions;
 using Origins.Projectiles;
 using Origins.World.BiomeData;
 using System;
@@ -8,6 +12,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
@@ -88,6 +93,14 @@ namespace Origins.NPCs.Ashen {
 			SpawnModBiomes = [
 				GetInstance<Ashen_Biome>().Type,
 			];
+		}
+		public override void ModifyNPCLoot(NPCLoot npcLoot) {
+			npcLoot.Add(new CommonDrop(ItemType<Biocomponent10>(), 1, 3, 10));
+			npcLoot.Add(ScavengerBonus.Scrap(amountDroppedMinimum: 5, amountDroppedMaximum: 16));
+			npcLoot.Add(ItemDropRule.Common(ItemType<BBQ_Skewer>(), 19));
+			npcLoot.Add(ItemDropRule.Common(ItemType<Ashen2_Helmet>(), 525));
+			npcLoot.Add(ItemDropRule.Common(ItemType<Ashen2_Breastplate>(), 525));
+			npcLoot.Add(ItemDropRule.Common(ItemType<Ashen2_Greaves>(), 525));
 		}
 		public override bool PreAI() {
 			NPC.velocity = default;
@@ -216,8 +229,6 @@ namespace Origins.NPCs.Ashen {
 		}
 		public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers) {
 			modifiers.Knockback = StatModifier.Default;// purely visual
-		}
-		public override void ModifyNPCLoot(NPCLoot npcLoot) {
 		}
 		public override void HitEffect(NPC.HitInfo hit) {
 			Vector2 velocity = hit.GetKnockbackFromHit();

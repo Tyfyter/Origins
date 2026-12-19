@@ -1,6 +1,14 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using Origins.Buffs;
 using Origins.Gores;
+using Origins.Items.Accessories;
+using Origins.Items.Armor.Ashen;
+using Origins.Items.Materials;
+using Origins.Items.Other.Consumables.Food;
+using Origins.Items.Other.Consumables.Medicine;
+using Origins.Items.Weapons.Ammo;
+using Origins.Items.Weapons.Demolitionist;
+using Origins.LootConditions;
 using Origins.Projectiles;
 using Origins.World;
 using Origins.World.BiomeData;
@@ -10,6 +18,7 @@ using System.IO;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -64,6 +73,17 @@ public class HA_24 : Glowing_Mod_NPC, IAshenEnemy {
 		NPC.ai[1] = 0;
 	}
 	public override void ModifyNPCLoot(NPCLoot npcLoot) {
+		npcLoot.Add(ItemDropRule.ByCondition(new Conditions.IsHardmode(), ModContent.ItemType<Phoenum>(), 1, 5, 11));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Morphine>(), 1, 4, 18));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Exo_Weapon_Mount>()));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Tank_Rifle>(), 3));
+		npcLoot.Add(new CommonDrop(ModContent.ItemType<Armor_Piercing_Bullet>(), 1, 230, 400));
+		npcLoot.Add(new CommonDrop(ModContent.ItemType<Biocomponent10>(), 1, 11, 48));
+		npcLoot.Add(ScavengerBonus.Scrap(amountDroppedMinimum: 25, amountDroppedMaximum: 130));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BBQ_Skewer>(), 8));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Helmet>(), 40));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Breastplate>(), 40));
+		npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Greaves>(), 40));
 	}
 	public override void AI() {
 		NPC.noGravity = false;

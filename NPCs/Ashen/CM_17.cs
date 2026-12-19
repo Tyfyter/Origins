@@ -5,8 +5,14 @@ using Origins.Dev;
 using Origins.Gores;
 using Origins.Graphics;
 using Origins.Items.Accessories;
+using Origins.Items.Armor.Ashen;
 using Origins.Items.Materials;
+using Origins.Items.Other.Consumables.Food;
+using Origins.Items.Other.Consumables.Medicine;
+using Origins.Items.Weapons.Ammo;
+using Origins.Items.Weapons.Demolitionist;
 using Origins.Journal;
+using Origins.LootConditions;
 using Origins.World;
 using Origins.World.BiomeData;
 using PegasusLib.Graphics;
@@ -72,6 +78,19 @@ namespace Origins.NPCs.Ashen {
 			SpawnModBiomes = [
 				GetInstance<Underground_Ashen_Biome>().Type,
 			];
+		}
+		public override void ModifyNPCLoot(NPCLoot npcLoot) {
+			npcLoot.Add(ItemDropRule.ByCondition(new Journal_Entry_Condition(Journal_Registry.GetJournalEntryByTextKey(GetInstance<Worn_Paper_Smog_Test>().PaperName)), ItemType<Worn_Paper_Smog_Test>(), 5));
+			npcLoot.Add(ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemType<Phoenum>(), 1, 5, 11));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Morphine>(), 1, 4, 18));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Exo_Arm>()));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Tank_Rifle>(), 3));
+			npcLoot.Add(new CommonDrop(ModContent.ItemType<Biocomponent10>(), 1, 11, 48));
+			npcLoot.Add(ScavengerBonus.Scrap(amountDroppedMinimum: 25, amountDroppedMaximum: 130));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BBQ_Skewer>(), 8));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Helmet>(), 40));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Breastplate>(), 40));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Ashen2_Greaves>(), 40));
 		}
 		public override bool? CanFallThroughPlatforms() => NPC.targetRect.Bottom > NPC.position.Y + NPC.height + NPC.velocity.Y;
 		public static int TimeToSpawnWatchlings => (int)(1.5f * 60);
@@ -295,11 +314,6 @@ namespace Origins.NPCs.Ashen {
 			NPC.DoFrames(10, 0..6, Math.Abs(NPC.velocity.X));
 			if (Math.Abs(NPC.velocity.X) < 0.3f) NPC.frame.Y = 0;
 			if (!NPC.collideY && !NPC.IsABestiaryIconDummy && Math.Abs(NPC.velocity.Y) != 0) NPC.DoFrames(1, 5..6);
-		}
-		public override void ModifyNPCLoot(NPCLoot npcLoot) {
-			npcLoot.Add(ItemDropRule.ByCondition(new Conditions.IsHardmode(), ItemType<Phoenum>(), 1, 1, 3));
-			npcLoot.Add(new CommonDrop(ItemType<Exo_Legs>(), 300, 1, 1, 11));
-			npcLoot.Add(ItemDropRule.ByCondition(new Journal_Entry_Condition(Journal_Registry.GetJournalEntryByTextKey(GetInstance<Worn_Paper_Smog_Test>().PaperName)), ItemType<Worn_Paper_Smog_Test>(), 40));
 		}
 		public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
 			drawColor = NPC.GetNPCColorTintedByBuffs(drawColor);
