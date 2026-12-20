@@ -89,7 +89,7 @@ namespace Origins.Items.Weapons.Ammo {
 		public static Color OuterColor => Color.White;
 		public CanisterData GetCanisterData => IRocketItem.GetCanisterData<Homing_Rocket_I>();
 		public override void Load() {
-			Mod.AddExtraRockets<Homing_Rocket_I>(this, InnerColor);
+			if (ModLoader.HasMod("ThoriumMod")) Mod.AddExtraRockets<Homing_Rocket_I>(this, InnerColor);
 		}
 		public override void SetStaticDefaults() {
 			Item.ResearchUnlockCount = 99;
@@ -123,7 +123,7 @@ namespace Origins.Items.Weapons.Ammo {
 		public static Color OuterColor => Color.White;
 		public CanisterData GetCanisterData => IRocketItem.GetCanisterData<Homing_Rocket_II>();
 		public override void Load() {
-			Mod.AddExtraRockets<Homing_Rocket_II>(this, InnerColor);
+			if (ModLoader.HasMod("ThoriumMod")) Mod.AddExtraRockets<Homing_Rocket_II>(this, InnerColor);
 		}
 		public override void SetStaticDefaults() {
 			Item.ResearchUnlockCount = 99;

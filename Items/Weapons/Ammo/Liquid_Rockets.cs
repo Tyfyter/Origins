@@ -35,7 +35,7 @@ namespace Origins.Items.Weapons.Ammo {
 			Mod.AddContent(new BaseLiquidGrenade(this));
 			Mod.AddContent(new BaseLiquidMine(this));
 			Mod.AddContent(new BaseLiquidSnowmanRocket(this));
-			Mod.AddExtraRockets(this);
+			if (ModLoader.HasMod("ThoriumMod")) Mod.AddExtraRockets(this);
 		}
 		public override void SetStaticDefaults() {
 			AmmoID.Sets.IsSpecialist[Type] = true;
