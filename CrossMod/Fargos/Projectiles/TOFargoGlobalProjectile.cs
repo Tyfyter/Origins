@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Projectiles.Explosives;
+﻿using Fargowiltas.Content.Projectiles.Explosives;
 using MonoMod.Cil;
 using System;
 using System.Collections.Generic;
@@ -23,7 +23,7 @@ namespace Origins.CrossMod.Fargos.Projectiles {
 		[NoJIT]
 		public static void FargosProjectile(GlobalProjectile self) {
 			self.SetExplosiveData<ShurikenProj>(DamageClasses.ThrownExplosive, 12, 1, 0, priority: ProjectileExtensions.TurretTargetPriority.none);
-			Origins.ExplosiveBaseDamage.Add(ModContent.ProjectileType<ShurikenProj>(), 23);
+			Origins.ExplosiveBaseDamage.Add(ModContent.ProjectileType<ShurikenProj>(), 7);
 
 			MonoModHooks.Modify(typeof(ShurikenProj).GetMethod(nameof(ModProjectile.OnKill)), iL => {
 				ILCursor c = new(iL);

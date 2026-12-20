@@ -3,8 +3,11 @@ RecipeBrowserAnyArmor: Anything
 
 Fargos: {
 	StatSheet: {
-		ExplosiveDamage: Explosive Damage: {0}%
-		ExplosiveCritical: Explosive Critical: {0}%
+		Explosive: {
+			Name: Explosive
+			Damage: Explosive Damage: {0}%
+			Critical: Explosive Critical: {0}%
+		}
 	}
 
 	Items: {

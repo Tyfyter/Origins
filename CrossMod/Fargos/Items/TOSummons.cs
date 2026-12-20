@@ -1,5 +1,5 @@
-﻿using Fargowiltas.Items.Summons.Deviantt;
-using Fargowiltas.Projectiles;
+﻿using Fargowiltas.Content.Items.Summons.Deviantt;
+using Fargowiltas.Content.Projectiles;
 using Origins.Items.Other.Consumables;
 using Origins.NPCs;
 using Origins.NPCs.Ashen;

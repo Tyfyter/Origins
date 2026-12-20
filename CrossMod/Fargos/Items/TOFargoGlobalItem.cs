@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Items.Explosives;
+﻿using Fargowiltas.Content.Items.Explosives;
 using System;
 using Terraria;
 using Terraria.ModLoader;

@@ -1,7 +1,6 @@
 ﻿using Terraria.ModLoader;
 using Terraria;
 using Terraria.ID;
-using static Fargowiltas.FargoSets;
 
 namespace Origins.Music {
 	public abstract class BossMusicSceneEffect : ModSceneEffect {

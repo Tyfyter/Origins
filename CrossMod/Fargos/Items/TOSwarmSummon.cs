@@ -1,4 +1,4 @@
-﻿using Fargowiltas.Items.Summons.SwarmSummons;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons;
 using Origins.CrossMod.Fargos.NPCs;
 using Origins.Items.Other.Consumables;
 using Origins.NPCs;

@@ -1,13 +1,11 @@
 ﻿using AltLibrary.Common.Conditions;
-using Fargowiltas.Items.Summons.Deviantt;
-using Fargowiltas.NPCs;
+using Fargowiltas.Content.Items.Summons.Deviantt;
+using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using Origins.CrossMod.Fargos.Items;
 using Origins.Items.Weapons.Ammo;
-using Origins.Tiles;
 using Origins.Tiles.Ashen;
-using Origins.Tiles.Brine;
 using Origins.Tiles.Defiled;
-using Origins.Tiles.Other;
 using Origins.Tiles.Riven;
 using Origins.World;
 using Origins.World.BiomeData;
@@ -23,38 +21,19 @@ namespace Origins.CrossMod.Fargos.NPCs {
 		public override void ModifyShop(NPCShop shop) {
 			if (Fargowiltas.Common.Configs.FargoServerConfig.Instance.NPCSales) {
 				switch (shop.NpcType) {
-					case NPCID.Demolitionist: {
-						shop.InsertBefore<Silicon_Ore_Item>(ItemID.Meteorite, Condition.Hardmode);
-						shop.InsertAfter<Lost_Ore_Item>(ItemID.CrimtaneOre, Condition.DownedPlantera);
-						shop.InsertAfter<Encrusted_Ore_Item>(ItemID.CrimtaneOre, Condition.DownedPlantera);
-						shop.InsertAfter<Sanguinite_Ore_Item>(ItemID.CrimtaneOre, Condition.DownedPlantera);
-						shop.InsertAfter<Felnum_Ore_Item>(ItemID.CrimtaneOre, Condition.DownedPlantera);
-						shop.InsertAfter<Aetherite_Ore_Item>(ItemID.CrimtaneOre, Condition.DownedPlantera);
-						shop.InsertAfter<Carburite_Item>(ItemID.CrimtaneOre, Condition.DownedPlantera);
-						shop.InsertAfter<Eitrite_Ore_Item>(ItemID.TitaniumOre, Condition.DownedMoonLord);
-						break;
-					}
-
 					case NPCID.Steampunker: {
-						shop.Add<Gray_Solution>(ShopConditions.GetWorldEvilCondition<Defiled_Wastelands_Alt_Biome>());
-						shop.Add<Teal_Solution>(ShopConditions.GetWorldEvilCondition<Riven_Hive_Alt_Biome>());
-						shop.Add<Orange_Solution>(ShopConditions.GetWorldEvilCondition<Ashen_Alt_Biome>());
-						break;
-					}
-
-					case NPCID.Dryad: {
-						if (shop.NpcType == NPCID.Dryad && shop.TryGetEntry(ItemID.StrangePlant4, out NPCShop.Entry plant)) {
-							shop.InsertAfter(plant, new(TileItem.Get<Stardust_Strange_Plant>().Type) { shopCustomPrice = Item.buyPrice(gold: 5) }, Condition.Hardmode);
-						}
+						shop.Add<Gray_Solution>(ShopConditions.GetWorldEvilCondition<Defiled_Wastelands_Alt_Biome>().Not(), Condition.InGraveyard);
+						shop.Add<Teal_Solution>(ShopConditions.GetWorldEvilCondition<Riven_Hive_Alt_Biome>().Not(), Condition.InGraveyard);
+						shop.Add<Orange_Solution>(ShopConditions.GetWorldEvilCondition<Ashen_Alt_Biome>().Not(), Condition.InGraveyard);
 						break;
 					}
 				}
 			}
 
 			if (shop.NpcType == ModContent.NPCType<LumberJack>() && shop.TryGetEntry(ItemID.Shadewood, out NPCShop.Entry shadewood)) {
-				shop.InsertAfter(shadewood, new(ModContent.ItemType<Endowood_Item>()) { shopCustomPrice = Item.buyPrice(copper: 15) });
-				shop.InsertAfter(shadewood, new(ModContent.ItemType<Marrowick_Item>()) { shopCustomPrice = Item.buyPrice(copper: 15) });
-				shop.InsertAfter(shadewood, new(ModContent.ItemType<Artifiber_Item>()) { shopCustomPrice = Item.buyPrice(copper: 15) });
+				shop.InsertAfter(shadewood, new(ModContent.ItemType<Endowood_Item>()) { shopCustomPrice = Item.buyPrice(copper: 15) }, LumberJack.OwnsRegionalWood(ModContent.ItemType<Endowood_Item>()));
+				shop.InsertAfter(shadewood, new(ModContent.ItemType<Marrowick_Item>()) { shopCustomPrice = Item.buyPrice(copper: 15) }, LumberJack.OwnsRegionalWood(ModContent.ItemType<Marrowick_Item>()));
+				shop.InsertAfter(shadewood, new(ModContent.ItemType<Artifiber_Item>()) { shopCustomPrice = Item.buyPrice(copper: 15) }, LumberJack.OwnsRegionalWood(ModContent.ItemType<Artifiber_Item>()));
 			}
 
 			if (shop.NpcType == ModContent.NPCType<Deviantt>()) {

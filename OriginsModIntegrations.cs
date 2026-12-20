@@ -1,6 +1,7 @@
 ﻿using AltLibrary.Common.AltBiomes;
 using AltLibrary.Common.Systems;
-using Fargowiltas.Items.Tiles;
+using Fargowiltas.Common.Configs;
+using Fargowiltas.Content.Items.Tiles;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoMod.Cil;
@@ -258,12 +259,16 @@ namespace Origins {
 				FargosMutant.Call("AddEvilAltar", Defiled_Altar.ID);
 				FargosMutant.Call("AddEvilAltar", Riven_Altar.ID);
 
-				FargosMutant.Call("AddStat", (int)ItemID.Bomb,
-					() => Language.GetTextValue("Mods.Origins.CrossMod.Fargos.StatSheet.ExplosiveDamage",
-					Math.Round(Main.LocalPlayer.GetTotalDamage(DamageClasses.Explosive).Additive * Main.LocalPlayer.GetTotalDamage(DamageClasses.Explosive).Multiplicative * 100f - 100f)));
-				FargosMutant.Call("AddStat", (int)ItemID.Bomb,
-					() => Language.GetTextValue("Mods.Origins.CrossMod.Fargos.StatSheet.ExplosiveCritical",
-					(int)Main.LocalPlayer.GetTotalCritChance(DamageClasses.Explosive)));
+				const string path_key = "Mods.Origins.CrossMod.Fargos.StatSheet.Explosive.";
+				FargosMutant.Call("AddStatCategory", "Origins/Explosive", path_key + "Name", "Terraria/Images/Item_" + ItemID.Bomb, null);
+				FargosMutant.Call("AddStat", "Origins/Explosive", "Damage",
+					(Func<object>)(() => Math.Round(Main.LocalPlayer.GetTotalDamage(DamageClasses.Explosive).Additive * Main.LocalPlayer.GetTotalDamage(DamageClasses.Explosive).Multiplicative * 100f - 100f)),
+					() => path_key + "Damage",
+					nameof(Origins));
+				FargosMutant.Call("AddStat", "Origins/Explosive", "CritChance",
+					(Func<object>)(() => (int)Main.LocalPlayer.GetTotalCritChance(DamageClasses.Explosive)),
+					() => path_key + "ExplosiveCritical",
+					nameof(Origins));
 
 				FargosMutant.Call("AddPermaUpgrade", ContentSamples.ItemsByType[ItemType<Mojo_Injection>()], () => Main.LocalPlayer.OriginPlayer().mojoInjection);
 				FargosMutant.Call("AddPermaUpgrade", ContentSamples.ItemsByType[ItemType<Crown_Jewel>()], () => Main.LocalPlayer.OriginPlayer().crownJewel);
@@ -827,155 +832,173 @@ namespace Origins {
 		}
 		[JITWhenModsEnabled(nameof(Fargowiltas))]
 		static void SetFargosStaticDefaults() {
-			OriginsSets.NPCs.TargetDummies[NPCType<Fargowiltas.NPCs.SuperDummy>()] = true;
+			OriginsSets.NPCs.TargetDummies[NPCType<Fargowiltas.Content.NPCs.SuperDummyNPC>()] = true;
 
 			Paintings[ItemType<EchPainting>()] = true;
 			Paintings[ItemType<WiresPainting>()] = true;
 		}
 		[JITWhenModsEnabled(nameof(Fargowiltas))]
 		static void AddFargosRecipes() {
-			#region Keys
-			Recipe.Create(ItemType<Ashen_Key>())
-				.AddRecipeGroup("Origins:AnyAshenBanner", 10)
-				.AddCondition(Condition.Hardmode)
-				.AddTile(TileID.Solidifier)
-				.DisableDecraft()
-				.Register();
-			Recipe.Create(ItemType<Brine_Key>())
-			   .AddRecipeGroup("Origins:AnyBrineBanner", 10)
-			   .AddCondition(Condition.Hardmode)
-			   .AddTile(TileID.Solidifier)
-			   .DisableDecraft()
-			   .Register();
-			Recipe.Create(ItemType<Defiled_Key>())
-				.AddRecipeGroup("Origins:AnyDefiledBanner", 10)
-				.AddCondition(Condition.Hardmode)
-				.AddTile(TileID.Solidifier)
-				.DisableDecraft()
-				.Register();
-			Recipe.Create(ItemType<Riven_Key>())
-				.AddRecipeGroup("Origins:AnyRivenBanner", 10)
-				.AddCondition(Condition.Hardmode)
-				.AddTile(TileID.Solidifier)
-				.DisableDecraft()
-				.Register();
+			#region Banners
+			if (FargoServerConfig.Instance.BannerRecipes) {
+				Recipe.Create(ItemType<Ashen_Key>())
+					.AddRecipeGroup("Origins:AnyAshenBanner", 10)
+					.AddCondition(Condition.Hardmode)
+					.AddTile(TileID.Solidifier)
+					.DisableDecraft()
+					.Register();
+				Recipe.Create(ItemType<Brine_Key>())
+				   .AddRecipeGroup("Origins:AnyBrineBanner", 10)
+				   .AddCondition(Condition.Hardmode)
+				   .AddTile(TileID.Solidifier)
+				   .DisableDecraft()
+				   .Register();
+				Recipe.Create(ItemType<Defiled_Key>())
+					.AddRecipeGroup("Origins:AnyDefiledBanner", 10)
+					.AddCondition(Condition.Hardmode)
+					.AddTile(TileID.Solidifier)
+					.DisableDecraft()
+					.Register();
+				Recipe.Create(ItemType<Riven_Key>())
+					.AddRecipeGroup("Origins:AnyRivenBanner", 10)
+					.AddCondition(Condition.Hardmode)
+					.AddTile(TileID.Solidifier)
+					.DisableDecraft()
+					.Register();
 
-			Recipe.Create(ItemType<Star_Soldier_Summon_Item>())
-				.AddIngredient(ItemType<Ashen_Key>())
-				.AddCondition(Condition.DownedPlantera)
-				.AddTile(TileID.MythrilAnvil)
-				.DisableDecraft()
-				.Register();
-			Recipe.Create(ItemType<The_Foot>())
-				.AddIngredient(ItemType<Brine_Key>())
-				.AddCondition(Condition.DownedPlantera)
-				.AddTile(TileID.MythrilAnvil)
-				.DisableDecraft()
-				.Register();
-			Recipe.Create(ItemType<Missing_File>())
-				.AddIngredient(ItemType<Defiled_Key>())
-				.AddCondition(Condition.DownedPlantera)
-				.AddTile(TileID.MythrilAnvil)
-				.DisableDecraft()
-				.Register();
-			Recipe.Create(ItemType<Plasma_Cutter>())
-				.AddIngredient(ItemType<Riven_Key>())
-				.AddCondition(Condition.DownedPlantera)
-				.AddTile(TileID.MythrilAnvil)
-				.DisableDecraft()
-				.Register();
+				Recipe.Create(ItemID.MeatGrinder)
+					.AddRecipeGroup("Origins:AnyAshenBanner", 5)
+					.AddCondition(Condition.Hardmode)
+					.AddTile(TileID.Solidifier)
+					.DisableDecraft()
+					.Register();
+				Recipe.Create(ItemID.MeatGrinder)
+					.AddRecipeGroup("Origins:AnyDefiledBanner", 5)
+					.AddCondition(Condition.Hardmode)
+					.AddTile(TileID.Solidifier)
+					.DisableDecraft()
+					.Register();
+				Recipe.Create(ItemID.MeatGrinder)
+					.AddRecipeGroup("Origins:AnyRivenBanner", 5)
+					.AddCondition(Condition.Hardmode)
+					.AddTile(TileID.Solidifier)
+					.DisableDecraft()
+					.Register();
+			}
 			#endregion
-			#region Misc Banner
-			Recipe.Create(ItemID.MeatGrinder)
-				.AddRecipeGroup("Origins:AnyAshenBanner", 5)
-				.AddCondition(Condition.Hardmode)
-				.AddTile(TileID.Solidifier)
-				.DisableDecraft()
+			#region Container/Grab Bag Recipes
+			if (FargoServerConfig.Instance.ContainerRecipes) {
+				#region Keys
+				Recipe.Create(ItemType<Star_Soldier_Summon_Item>())
+					.AddIngredient(ItemID.Ectoplasm, 20)
+					.AddIngredient(ItemType<Ashen_Key>())
+					.AddCondition(Condition.DownedPlantera)
+					.AddTile(TileID.MythrilAnvil)
+					.DisableDecraft()
+					.Register();
+				Recipe.Create(ItemType<The_Foot>())
+					.AddIngredient(ItemID.Ectoplasm, 20)
+					.AddIngredient(ItemType<Brine_Key>())
+					.AddCondition(Condition.DownedPlantera)
+					.AddTile(TileID.MythrilAnvil)
+					.DisableDecraft()
+					.Register();
+				Recipe.Create(ItemType<Missing_File>())
+					.AddIngredient(ItemID.Ectoplasm, 20)
+					.AddIngredient(ItemType<Defiled_Key>())
+					.AddCondition(Condition.DownedPlantera)
+					.AddTile(TileID.MythrilAnvil)
+					.DisableDecraft()
+					.Register();
+				Recipe.Create(ItemType<Plasma_Cutter>())
+					.AddIngredient(ItemID.Ectoplasm, 20)
+					.AddIngredient(ItemType<Riven_Key>())
+					.AddCondition(Condition.DownedPlantera)
+					.AddTile(TileID.MythrilAnvil)
+					.DisableDecraft()
+					.Register();
+				Recipe.Create(ItemType<The_Calibrator>())
+					.AddIngredient(ItemID.HallowedKey)
+					.AddIngredient(ItemID.Ectoplasm, 20)
+					.AddCondition(Condition.DownedPlantera)
+					.AddTile(TileID.MythrilAnvil)
+					.DisableDecraft()
+					.Register();
+				#endregion
+				#region Crates
+				CrateRecipe(ItemType<Cyah_Nara>(), crate: ItemID.WoodenCrate, crateHard: ItemID.WoodenCrateHard, crateAmount: 3);
+				CrateRecipe(ItemType<Bang_Snap>(), 50, ItemID.WoodenCrate, ItemID.WoodenCrateHard);
+				CrateRecipe(ItemType<Woodsprite_Staff>(), crate: ItemID.WoodenCrate, crateHard: ItemID.WoodenCrateHard, crateAmount: 3);
+
+				CrateRecipe(ItemType<Boiler>(), crate: ItemID.LavaCrate, crateHard: ItemID.LavaCrateHard, extraItem: ItemID.ShadowKey);
+				CrateRecipe(ItemType<Firespit>(), crate: ItemID.LavaCrate, crateHard: ItemID.LavaCrateHard, extraItem: ItemID.ShadowKey);
+				CrateRecipe(ItemType<Dragons_Breath>(), crate: ItemID.LavaCrate, crateHard: ItemID.LavaCrateHard, crateAmount: 3, extraItem: ItemID.ShadowKey);
+				CrateRecipe(ItemType<Hand_Grenade_Launcher>(), crate: ItemID.LavaCrate, crateHard: ItemID.LavaCrateHard, extraItem: ItemID.ShadowKey);
+
+				CrateRecipe(ItemType<Cryostrike>(), crate: ItemID.FrozenCrate, crateHard: ItemID.FrozenCrateHard);
+
+				CrateRecipe(ItemType<Bomb_Charm>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard);
+				CrateRecipe(ItemType<Beginners_Tome>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard, crateAmount: 3);
+				CrateRecipe(ItemType<Nitro_Crate>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard, crateAmount: 3);
+				CrateRecipe(ItemType<Broken_Terratotem>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard);
+				CrateRecipe(ItemType<Magic_Tripwire>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard, crateAmount: 3);
+				CrateRecipe(ItemType<Trap_Charm>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard, crateAmount: 3);
+
+				CrateRecipe(ItemType<Tones_Of_Agony>(), crate: ItemID.DungeonFishingCrate, crateHard: ItemID.DungeonFishingCrateHard, extraItem: ItemID.GoldenKey);
+				CrateRecipe(ItemType<Asylum_Whistle>(), crate: ItemID.DungeonFishingCrate, crateHard: ItemID.DungeonFishingCrateHard, crateAmount: 3, extraItem: ItemID.GoldenKey);
+				CrateRecipe(ItemType<Bomb_Launcher>(), crate: ItemID.DungeonFishingCrate, crateHard: ItemID.DungeonFishingCrateHard, extraItem: ItemID.GoldenKey);
+				CrateRecipe(ItemType<Bomb_Handling_Device>(), crate: ItemID.DungeonFishingCrate, crateHard: ItemID.DungeonFishingCrateHard, extraItem: ItemID.GoldenKey);
+
+				CrateRecipe(ItemType<Desert_Crown>(), crate: ItemID.OasisCrate, crateHard: ItemID.OasisCrateHard);
+
+				CrateRecipe(ItemType<Messy_Leech>(), crate: ItemID.JungleFishingCrate, crateHard: ItemID.JungleFishingCrateHard);
+
+				CrateRecipe(ItemType<Stone_Mask>(), crate: ItemID.OceanCrate, crateHard: ItemID.OceanCrateHard);
+
+				CrateRecipe(GetInstance<Brine_Crates>(), ItemType<Huff_Puffer_Bait>(), crateAmount: 3);
+
+				CrateRecipe(ItemType<Knee_Slapper>(), crateHard: GetInstance<Defiled_Crates>().GetItem(HardmodeVariant.Hardmode).Type, crateAmount: 3);
+				CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Manasynk>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Kruncher>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Dim_Starlight>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Monolith_Rod>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Krakram>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Suspicious_Looking_Pebble>(), crateAmount: 3);
+
+				CrateRecipe(ItemType<Scabcoral_Lyre>(), crateHard: GetInstance<Riven_Crates>().GetItem(HardmodeVariant.Hardmode).Type, crateAmount: 3);
+				CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Ocotoral_Bud>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Riven_Splitter>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Amebolize_Incantation>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Splitsplash>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Riverang>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Amoeba_Toy>(), crateAmount: 3);
+				CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Primordial_Soup>(), crateAmount: 3);
+				#endregion
+				Recipe.Create(ItemType<Surveysprout_Item>(), 3)
+				.AddIngredient(ItemID.HerbBag)
+				.AddTile(TileID.WorkBenches)
 				.Register();
-			Recipe.Create(ItemID.MeatGrinder)
-				.AddRecipeGroup("Origins:AnyDefiledBanner", 5)
-				.AddCondition(Condition.Hardmode)
-				.AddTile(TileID.Solidifier)
-				.DisableDecraft()
+				Recipe.Create(ItemType<Wilting_Rose_Item>(), 3)
+				.AddIngredient(ItemID.HerbBag)
+				.AddTile(TileID.WorkBenches)
 				.Register();
-			Recipe.Create(ItemID.MeatGrinder)
-				.AddRecipeGroup("Origins:AnyRivenBanner", 5)
-				.AddCondition(Condition.Hardmode)
-				.AddTile(TileID.Solidifier)
-				.DisableDecraft()
+				Recipe.Create(ItemType<Wrycoral_Item>(), 3)
+				.AddIngredient(ItemID.HerbBag)
+				.AddTile(TileID.WorkBenches)
 				.Register();
-			#endregion
-			#region Crate Recipes
-			CrateRecipe(ItemType<Cyah_Nara>(), crate: ItemID.WoodenCrate, crateHard: ItemID.WoodenCrateHard, crateAmount: 3);
-			CrateRecipe(ItemType<Bang_Snap>(), 50, ItemID.WoodenCrate, ItemID.WoodenCrateHard);
-			CrateRecipe(ItemType<Woodsprite_Staff>(), crate: ItemID.WoodenCrate, crateHard: ItemID.WoodenCrateHard, crateAmount: 3);
-
-			CrateRecipe(ItemType<Boiler>(), crate: ItemID.LavaCrate, crateHard: ItemID.LavaCrateHard, extraItem: ItemID.ShadowKey);
-			CrateRecipe(ItemType<Firespit>(), crate: ItemID.LavaCrate, crateHard: ItemID.LavaCrateHard, extraItem: ItemID.ShadowKey);
-			CrateRecipe(ItemType<Dragons_Breath>(), crate: ItemID.LavaCrate, crateHard: ItemID.LavaCrateHard, crateAmount: 3, extraItem: ItemID.ShadowKey);
-			CrateRecipe(ItemType<Hand_Grenade_Launcher>(), crate: ItemID.LavaCrate, crateHard: ItemID.LavaCrateHard, extraItem: ItemID.ShadowKey);
-
-			CrateRecipe(ItemType<Cryostrike>(), crate: ItemID.FrozenCrate, crateHard: ItemID.FrozenCrateHard);
-
-			CrateRecipe(ItemType<Bomb_Charm>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard);
-			CrateRecipe(ItemType<Beginners_Tome>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard, crateAmount: 3);
-			CrateRecipe(ItemType<Nitro_Crate>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard, crateAmount: 3);
-			CrateRecipe(ItemType<Broken_Terratotem>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard);
-			CrateRecipe(ItemType<Magic_Tripwire>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard, crateAmount: 3);
-			CrateRecipe(ItemType<Trap_Charm>(), crate: ItemID.GoldenCrate, crateHard: ItemID.GoldenCrateHard, crateAmount: 3);
-
-			CrateRecipe(ItemType<Tones_Of_Agony>(), crate: ItemID.DungeonFishingCrate, crateHard: ItemID.DungeonFishingCrateHard, extraItem: ItemID.GoldenKey);
-			CrateRecipe(ItemType<Asylum_Whistle>(), crate: ItemID.DungeonFishingCrate, crateHard: ItemID.DungeonFishingCrateHard, crateAmount: 3, extraItem: ItemID.GoldenKey);
-			CrateRecipe(ItemType<Bomb_Launcher>(), crate: ItemID.DungeonFishingCrate, crateHard: ItemID.DungeonFishingCrateHard, extraItem: ItemID.GoldenKey);
-			CrateRecipe(ItemType<Bomb_Handling_Device>(), crate: ItemID.DungeonFishingCrate, crateHard: ItemID.DungeonFishingCrateHard, extraItem: ItemID.GoldenKey);
-
-			CrateRecipe(ItemType<Desert_Crown>(), crate: ItemID.OasisCrate, crateHard: ItemID.OasisCrateHard);
-
-			CrateRecipe(ItemType<Messy_Leech>(), crate: ItemID.JungleFishingCrate, crateHard: ItemID.JungleFishingCrateHard);
-
-			CrateRecipe(ItemType<Stone_Mask>(), crate: ItemID.OceanCrate, crateHard: ItemID.OceanCrateHard);
-
-			CrateRecipe(GetInstance<Brine_Crates>(), ItemType<Huff_Puffer_Bait>(), crateAmount: 3);
-
-			CrateRecipe(ItemType<Knee_Slapper>(), crateHard: GetInstance<Defiled_Crates>().GetItem(HardmodeVariant.Hardmode).Type, crateAmount: 3);
-			CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Manasynk>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Kruncher>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Dim_Starlight>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Monolith_Rod>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Krakram>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Defiled_Crates>(), ItemType<Suspicious_Looking_Pebble>(), crateAmount: 3);
-
-			CrateRecipe(ItemType<Scabcoral_Lyre>(), crateHard: GetInstance<Riven_Crates>().GetItem(HardmodeVariant.Hardmode).Type, crateAmount: 3);
-			CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Ocotoral_Bud>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Riven_Splitter>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Amebolize_Incantation>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Splitsplash>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Riverang>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Amoeba_Toy>(), crateAmount: 3);
-			CrateRecipe(GetInstance<Riven_Crates>(), ItemType<Primordial_Soup>(), crateAmount: 3);
+			}
 			#endregion
 			#region Misc
-			Recipe.Create(ItemType<Surveysprout_Item>(), 5)
-			.AddIngredient(ItemID.HerbBag)
-			.AddTile(TileID.WorkBenches)
-			.Register();
-			Recipe.Create(ItemType<Wilting_Rose_Item>(), 5)
-			.AddIngredient(ItemID.HerbBag)
-			.AddTile(TileID.WorkBenches)
-			.Register();
-			Recipe.Create(ItemType<Wrycoral_Item>(), 5)
-			.AddIngredient(ItemID.HerbBag)
-			.AddTile(TileID.WorkBenches)
-			.Register();
-
-			Recipe.Create(ItemType<Chambersite_Item>(), 5)
-			.AddIngredient<Chambersite_Bunny_Item>()
-			.AddTile(TileID.Solidifier)
-			.Register();
-			Recipe.Create(ItemType<Chambersite_Item>(), 5)
-			.AddIngredient<Chambersite_Squirrel_Item>()
-			.AddTile(TileID.Solidifier)
-			.Register();
+			if (FargoServerConfig.Instance.MiscRecipes) {
+				Recipe.Create(ItemType<Chambersite_Item>(), 5)
+				.AddIngredient<Chambersite_Bunny_Item>()
+				.AddTile(TileID.Solidifier)
+				.Register();
+				Recipe.Create(ItemType<Chambersite_Item>(), 5)
+				.AddIngredient<Chambersite_Squirrel_Item>()
+				.AddTile(TileID.Solidifier)
+				.Register();
+			}
 			#endregion
 
 			SetFargosStaticDefaults();
