@@ -3,6 +3,7 @@ using Origins.Dev;
 using Origins.Items.Materials;
 using Origins.Journal;
 using Origins.Projectiles;
+using Origins.World;
 using PegasusLib;
 using System;
 using Terraria;
@@ -12,8 +13,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Origins.Items.Weapons.Summoner {
-	public class Defective_Mortar_Shell : ModItem, ICustomWikiStat, IJournalEntrySource, IBroken {
-		static string IBroken.BrokenReason => "Make sure you can't decraft it pre-TM";
+	public class Defective_Mortar_Shell : ModItem, ICustomWikiStat, IJournalEntrySource {
 		public string EntryName => "Origins/" + typeof(Defective_Mortar_Shell_Entry).Name;
 		public class Defective_Mortar_Shell_Entry : JournalEntry {
 			public override string TextKey => "Defective_Mortar_Shell";
@@ -50,6 +50,7 @@ namespace Origins.Items.Weapons.Summoner {
 			.AddIngredient(ModContent.ItemType<NE8>(), 9)
 			.AddIngredient(ModContent.ItemType<Sanguinite_Bar>(), 10)
 			.AddTile(TileID.Anvils)
+			.AddDecraftCondition(ProgressFlags.DownedTrenchmaker)
 			.Register();
 		}
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {

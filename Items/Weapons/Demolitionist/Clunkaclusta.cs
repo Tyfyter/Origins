@@ -2,6 +2,7 @@
 using Origins.Items.Materials;
 using Origins.Items.Weapons.Ammo.Canisters;
 using Origins.Projectiles;
+using Origins.World;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -11,8 +12,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Origins.Items.Weapons.Demolitionist {
-	public class Clunkaclusta : ModItem, ICustomDrawItem, IBroken {
-		static string IBroken.BrokenReason => "Make sure you can't decraft it pre-TM";
+	public class Clunkaclusta : ModItem, ICustomDrawItem {
 		public override void SetStaticDefaults() {
 			Origins.AddGlowMask(this);
 			Main.RegisterItemAnimation(Type, new DrawAnimationVertical(int.MaxValue, 11));
@@ -65,6 +65,7 @@ namespace Origins.Items.Weapons.Demolitionist {
 			.AddIngredient<NE8>(15)
 			.AddIngredient<Sanguinite_Bar>(10)
 			.AddTile(TileID.Anvils)
+			.AddDecraftCondition(ProgressFlags.DownedTrenchmaker)
 			.Register();
 		}
 	}
