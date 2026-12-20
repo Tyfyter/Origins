@@ -184,6 +184,7 @@ public abstract class Structure {
 			bool canGenerate = false;
 			int tries = 10;
 			do {
+				StructureInstance.sprawlAttempts = 0;
 				instance = new(this, new Point(i, j));
 				if (!instance.TryAdd(new(startRoom, new Point(i, j) - startRoom.GetOrigin(startRoom.StartPos)), out instance, out _)) break;
 				instance = instance.Sprawl(lookup);
@@ -478,6 +479,9 @@ public record class RoomSocket(string Key, Direction Direction, bool Optional = 
 }
 public class StructureInstance {
 	internal static StructureInstance currentlyGenerating;
+	// A layout that can't be finished backtracks almost endlessly, so give up on it and let Structure.Generate start over
+	const int max_sprawl_attempts = 2500;
+	internal static int sprawlAttempts;
 	public readonly RoomInstance[] rooms;
 	readonly StructureOverlapTracker overlapTracker;
 	internal readonly SocketTracker socketTracker;
@@ -523,6 +527,7 @@ public class StructureInstance {
 		currentlyGenerating = this;
 		Structure.SetProgressMessage($"{rooms[^1].Room.Identifier}\n{rooms.Length}: {socketTracker.sockets.Count}");
 		if (WorldGenPreviewer.CancelRequested) return this;
+		if (++sprawlAttempts > max_sprawl_attempts) return this;
 		if (PickRoom(newRoomOptions, out RoomInstance room, out int socketIndex)) {
 			if (socketTracker.sockets[socketIndex].IsRoomFailed(this, room)) goto reselect;
 			if (!TryAdd(room, out StructureInstance newInstance, out RoomInstance responsibleRoom)) {
@@ -784,7 +789,7 @@ public sealed record class RoomInstance(ARoom Room, Point Position, RepetitionDa
 					Tile existing = Main.tile[i + x, j + y];
 					if (existing.HasTile && (!TileID.Sets.CanBeClearedDuringGeneration[existing.TileType] || !TileID.Sets.GeneralPlacementTiles[existing.TileType])) return false;
 					for (int k = 0; k < protectedStructuresToCheck.Count; k++) {
-						if (!protectedStructuresToCheck[k].Contains(i + x, j + y)) return false;
+						if (protectedStructuresToCheck[k].Contains(i + x, j + y)) return false;
 					}
 					if (!overlapTracker.TryAdd(mod, rooms, i + x, j + y, this, out responsibleRoom, addOverlap)) return false;
 				}
@@ -934,7 +939,8 @@ public class StructureOverlapTracker {
 			//List<char> chars = [];
 			for (int k = 0; k < depths.Count; k++) {
 				if (depths[k] >= rooms.Length) {
-					depths.RemoveRange(k, depths.Count - k);
+					// Only prune when actually placing a room: CanAdd checks share this tracker, and can run against a shorter room list than the one being built
+					if (addOverlap) depths.RemoveRange(k, depths.Count - k);
 					break;
 				}
 				RoomInstance otherRoom = rooms[depths[k]];

@@ -240,10 +240,10 @@ public partial class Ashen_Alt_Biome {
 		} else {
 			outpostIndex = distances[^2].index;
 		}
-		Rectangle outpostRect = Ashen_Generation_Pass.scrapyards[factoryIndex];
+		Rectangle outpostRect = Ashen_Generation_Pass.scrapyards[outpostIndex];
 		Point outpostLoc = new(outpostRect.X + outpostRect.Width / 2, outpostRect.Y);
 		while (!Main.tile[outpostLoc.X, outpostLoc.Y].HasFullSolidTile()) outpostLoc.Y++;
-		DeserializedStructure.Load("Origins/World/Structures/AshenOutposts").Generate(outpostLoc.X, outpostLoc.Y);
+		ProtectRooms(DeserializedStructure.Load("Origins/World/Structures/AshenOutposts").Generate(outpostLoc.X, outpostLoc.Y));
 
 		Rectangle factoryRect = Ashen_Generation_Pass.scrapyards[factoryIndex];
 		(int factoryRangeStart, int[] deviation) = factoryRect.GetTerrainDeviation(34);
@@ -252,15 +252,23 @@ public partial class Ashen_Alt_Biome {
 			rand.Multiply(factoryRangeStart + i, factoryRangeStart + i + 1, 1.0 / (deviation[i] + 1));
 		}
 		DeserializedStructure factory = DeserializedStructure.Load("Origins/World/Structures/AshenFactory");
-		bool generated;
+		RoomInstance[] factoryRooms;
 		do {
 			Point factoryLoc = new(factoryStart.Pop(), factoryRect.Y);
 			while (!Main.tile[factoryLoc.X, factoryLoc.Y].HasFullSolidTile()) factoryLoc.Y++;
-			generated = factory.Generate(factoryLoc.X, factoryLoc.Y) is not null;
-		} while (!generated);
+			factoryRooms = factory.Generate(factoryLoc.X, factoryLoc.Y);
+		} while (factoryRooms is null);
+		ProtectRooms(factoryRooms);
 
 		for (int i = 0; i < Ashen_Generation_Pass.scrapyards.Count; i++) {
 			ScrapyardPass3(Ashen_Generation_Pass.scrapyards[i]);
+		}
+		// Scrapyards can be right next to each other, so later structures need to know to stay out of earlier ones
+		static void ProtectRooms(RoomInstance[] rooms) {
+			foreach (RoomInstance room in rooms ?? []) {
+				Rectangle box = room.GetBoundingBox();
+				GenVars.structures?.AddProtectedStructure(new Rectangle(box.X, box.Y, box.Width + 1, box.Height + 1));
+			}
 		}
 		void ScrapyardPass3(Rectangle scrapyard) {
 			RangeRandom rand = new(genRand, scrapyard.Left + 7, scrapyard.Right - 6);
