@@ -194,10 +194,12 @@ namespace Origins.World.BiomeData {
 				const double wall_thickness = 24;
 				float decay = 1;
 				while (strength > 16) {
-					int minX = (int)(pos.X - (strength + wall_thickness) * 0.5);
-					int maxX = (int)(pos.X + (strength + wall_thickness) * 0.5);
-					int minY = (int)(pos.Y - (strength + wall_thickness) * 0.5);
-					int maxY = (int)(pos.Y + (strength + wall_thickness) * 0.5);
+					// strength is squared, so on its own it covers far more than the walls can reach, the extra 10 is a buffer for the wall offset
+					double range = Math.Min((strength + wall_thickness) * 0.5, baseStrength + wall_thickness + 10);
+					int minX = (int)(pos.X - range);
+					int maxX = (int)(pos.X + range);
+					int minY = (int)(pos.Y - range);
+					int maxY = (int)(pos.Y + range);
 					if (minX < 1) {
 						minX = 1;
 					}
