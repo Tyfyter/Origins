@@ -852,8 +852,8 @@ namespace Origins.World {
 		/// When I wrote this code, only God knew how it worked, that fact has not changed
 		/// </summary>
 		/// <param name="value">the x value along the mostly continuous function</param>
-		/// <returns>mostly continuous noise based on the value of x, may have some near-looping period</returns>
-		public static float GetWallDistOffset(float value) {//TODO: replace with more performant pseudorandom algorithm, this is responsible for most of the time it takes to generate the riven
+		/// <returns>mostly continuous noise based on the value of x, repeats every <see cref="wall_dist_period"/> units</returns>
+		static float CalculateWallDistOffset(float value) {
 			float x = value * 0.4f;
 			float halfx = x * 0.5f;
 			float quarx = x * 0.5f;
@@ -874,6 +874,27 @@ namespace Origins.World {
 			float fx1 = MathF.Min(MathF.Pow(halfx % 3, halfx % 5), 2);
 			float fx2 = fx0 * (MathF.Min(MathF.Pow(quarx % 3, quarx % 5), 2) + 0.5f);
 			return fx0 - fx2 + fx1;
+		}
+		const int wall_dist_period = 75;
+		const int wall_dist_samples_per_unit = 32;
+		// The calculation above is slow and gets called for every tile some biomes touch, but it repeats, so one period is calculated ahead of time
+		static readonly float[] positiveWallDistOffsets = SampleWallDistOffsets(0);
+		static readonly float[] negativeWallDistOffsets = SampleWallDistOffsets(-2 * wall_dist_period);
+		static float[] SampleWallDistOffsets(int start) {
+			float[] samples = new float[wall_dist_period * wall_dist_samples_per_unit];
+			for (int i = 0; i < samples.Length; i++) samples[i] = CalculateWallDistOffset(start + (i + 0.5f) / wall_dist_samples_per_unit);
+			return samples;
+		}
+		/// <summary>
+		/// Looks up a precalculated value of <see cref="CalculateWallDistOffset"/>
+		/// </summary>
+		/// <param name="value">the x value along the mostly continuous function</param>
+		/// <returns>mostly continuous noise based on the value of x, repeats every <see cref="wall_dist_period"/> units</returns>
+		public static float GetWallDistOffset(float value) {
+			float[] samples = value < 0 ? negativeWallDistOffsets : positiveWallDistOffsets;
+			int index = (int)MathF.Floor(value * wall_dist_samples_per_unit) % samples.Length;
+			if (index < 0) index += samples.Length;
+			return samples[index];
 		}
 	}
 	public static class AdjID {
