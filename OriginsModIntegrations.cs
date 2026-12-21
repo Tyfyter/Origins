@@ -1,6 +1,7 @@
 ﻿using AltLibrary.Common.AltBiomes;
 using AltLibrary.Common.Systems;
 using Fargowiltas.Common.Configs;
+using Fargowiltas.Content.Items.Summons.Deviantt;
 using Fargowiltas.Content.Items.Tiles;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -836,6 +837,8 @@ namespace Origins {
 
 			Paintings[ItemType<EchPainting>()] = true;
 			Paintings[ItemType<WiresPainting>()] = true;
+
+			GetInstance<AmalgamatedSpiritBuff>().NPCTypes += () => [NPCType<Etherealizer>()];
 		}
 		[JITWhenModsEnabled(nameof(Fargowiltas))]
 		static void AddFargosRecipes() {

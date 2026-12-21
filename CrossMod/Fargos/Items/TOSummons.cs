@@ -108,33 +108,6 @@ namespace Origins.CrossMod.Fargos.Items {
 
 	[ExtendsFromMod("Fargowiltas")]// stops the class from being autoloaded or JIT compiled
 	public class FargoItemToNPC : GlobalItem {
-		public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-			if (item.type == ModContent.ItemType<AmalgamatedSpirit>()) {
-				Projectile.NewProjectile(player.GetSource_ItemUse(source.Item), player.position.RandomPosAround(-800, 800, -1000, -250), Vector2.Zero, ModContent.ProjectileType<SpawnProj>(), 0, 0, Main.myPlayer, ModContent.NPCType<Etherealizer>());
-			}
-			return true;
-		}
-		public override bool CanShoot(Item item, Player player) {
-			if (item.type == ModContent.ItemType<HeartChocolate>()) {
-				return !player.ZoneShimmer;
-			}
-			return true;
-		}
-		public override bool CanUseItem(Item item, Player player) {
-			if (item.type == ModContent.ItemType<HeartChocolate>()) return ModContent.GetInstance<HeartChocolate>().CanUseItem(player) || player.ZoneShimmer;
-			return true;
-		}
-		public override bool? UseItem(Item item, Player player) {
-			if (item.type == ModContent.ItemType<HeartChocolate>() && player.ZoneShimmer) {
-				SoundEngine.PlaySound(SoundID.Roar, player.Center);
-				if (!NetmodeActive.MultiplayerClient) {
-					NPC npc = NPC.NewNPCDirect(NPC.GetBossSpawnSource(player.whoAmI), player.Center.RandomPosAround(-800, 800, -800, -250), ModContent.NPCType<Fae_Nymph>());
-					ChatHelper.BroadcastChatMessage(NetworkText.FromKey("Announcement.HasAwoken", npc.FullName), new Color(175, 75, 255));
-				}
-				return true;
-			}
-			return null;
-		}
 		public override void ModifyTooltips(Item item, List<TooltipLine> tooltips) {
 			if (item.type == ModContent.ItemType<HeartChocolate>()) {
 				tooltips.Insert("Tooltip0", "Mods.Origins.CrossMod.Fargos.Items.HeartChocolate.Tooltip", "SummonExtraTooltip");
