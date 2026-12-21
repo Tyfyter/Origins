@@ -260,15 +260,15 @@ namespace Origins {
 				FargosMutant.Call("AddEvilAltar", Riven_Altar.ID);
 
 				const string path_key = "Mods.Origins.CrossMod.Fargos.StatSheet.Explosive.";
-				FargosMutant.Call("AddStatCategory", "Origins/Explosive", path_key + "Name", "Terraria/Images/Item_" + ItemID.Bomb, null);
+				FargosMutant.Call("AddStatCategory", "Origins/Explosive", path_key + "Name", "Terraria/Images/Item_" + ItemID.Bomb, new object());
 				FargosMutant.Call("AddStat", "Origins/Explosive", "Damage",
 					(Func<object>)(() => Math.Round(Main.LocalPlayer.GetTotalDamage(DamageClasses.Explosive).Additive * Main.LocalPlayer.GetTotalDamage(DamageClasses.Explosive).Multiplicative * 100f - 100f)),
-					() => path_key + "Damage",
-					nameof(Origins));
+					() => Language.GetTextValue(path_key + "Damage"),
+					nameof(Origins), -1);
 				FargosMutant.Call("AddStat", "Origins/Explosive", "CritChance",
 					(Func<object>)(() => (int)Main.LocalPlayer.GetTotalCritChance(DamageClasses.Explosive)),
-					() => path_key + "ExplosiveCritical",
-					nameof(Origins));
+					() => Language.GetTextValue(path_key + "ExplosiveCritical"),
+					nameof(Origins), -1);
 
 				FargosMutant.Call("AddPermaUpgrade", ContentSamples.ItemsByType[ItemType<Mojo_Injection>()], () => Main.LocalPlayer.OriginPlayer().mojoInjection);
 				FargosMutant.Call("AddPermaUpgrade", ContentSamples.ItemsByType[ItemType<Crown_Jewel>()], () => Main.LocalPlayer.OriginPlayer().crownJewel);
