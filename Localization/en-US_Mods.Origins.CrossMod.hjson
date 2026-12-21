@@ -19,6 +19,6 @@ Fargos: {
 			SummonCreature: Summons {0}
 		}
 
-		HeartChocolate.Tooltip: Summons {$NPCs.Fae_Nymph.DisplayName} while in the Aether or thrown into shimmer
+		HeartChocolate.Tooltip: Summons {$NPCs.Fae_Nymph.DisplayName} when shimmered
 	}
 }
