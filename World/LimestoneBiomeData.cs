@@ -220,7 +220,7 @@ namespace Origins.World {
 				float radius2 = radius1 + 10;
 				for (int x = -(sizeLeft + 10); x <= sizeRight + 10; x++) {
 					int side = Math.Sign(x);
-					for (int y = 0; y < caveHeight + 20; y++) {
+					for (int y = (int)(halfCaveHeight - radius2) - 1; y < caveHeight + 20; y++) {
 						switch (Squirclish(x - halfCaveWidth + (int)(GenRunners.GetWallDistOffset(j + y) * 1 * side), y - halfCaveHeight, radius1, radius2)) {
 							case 0: {
 								Tile tile = Framing.GetTileSafely(i + x, j + y);
