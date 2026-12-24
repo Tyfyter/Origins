@@ -11,7 +11,6 @@ using Terraria.ModLoader;
 using Terraria.Utilities;
 using ThoriumMod.Items.Donate;
 using ThoriumMod.Projectiles;
-using static Fargowiltas.FargoSets;
 
 namespace Origins.Items.Accessories {
 	public class Royal_Gel_Global : GlobalItem, ICustomWikiStat {

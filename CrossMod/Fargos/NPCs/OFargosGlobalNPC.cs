@@ -1,5 +1,6 @@
-﻿using Fargowiltas.Items.Summons.Deviantt;
-using Fargowiltas.NPCs;
+﻿using Fargowiltas.Content.Items.Summons.Deviantt;
+using Fargowiltas.Content.NPCs;
+using Fargowiltas.Content.NPCs.DevianttNPC;
 using Origins.CrossMod.Fargos.Items;
 using Origins.NPCs;
 using Origins.Tiles.Defiled;

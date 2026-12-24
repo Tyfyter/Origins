@@ -1,6 +1,6 @@
 ﻿using AltLibrary.Common.AltBiomes;
 using AltLibrary.Common.Systems;
-using Fargowiltas.Items.Tiles;
+using Fargowiltas.Content.Items.Tiles;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoMod.Cil;
@@ -57,6 +57,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.Exceptions;
 using Terraria.UI;
 using ThoriumMod;
 using ThoriumMod.Items;
@@ -688,8 +689,28 @@ namespace Origins {
 			conditionalCompatRecommendations.Add((() => ModLoader.HasMod("AlchemistNPCLite") && !(ModLoader.HasMod("ShopExtender") || ModLoader.HasMod("ShopExpander")), Language.GetText("Mods.Origins.ModCompatNotes.AlchemistShops")));
 		}
 		public static void AddRecipes() {
-			if (instance.thorium is not null) AddThoriumRecipes();
-			if (instance.fargosMutant is not null) AddFargosRecipes();
+			if (instance.thorium is not null) {
+				try {
+					AddThoriumRecipes();
+				} catch (JITException) {
+#if DEBUG
+					throw;
+#else
+					PegasusLib.PegasusLib.LogLoadingWarning(Language.GetOrRegister("Mods.Origins.Warnings.JITError").WithFormatArgs("Thorium"));
+#endif
+				}
+			}
+			if (instance.fargosMutant is not null) {
+				try {
+					AddFargosRecipes();
+				} catch (JITException) {
+#if DEBUG
+					throw;
+#else
+					PegasusLib.PegasusLib.LogLoadingWarning(Language.GetOrRegister("Mods.Origins.Warnings.JITError").WithFormatArgs("Fargo's Mutant Mod"));
+#endif
+				}
+			}
 		}
 		public static void AddRecipeGroups() {
 			if (ModLoader.TryGetMod("MagicStorage", out _)) AddMagicStorageGroups();
@@ -797,7 +818,7 @@ namespace Origins {
 				} else if (ambientOcclusionType?.GetMethod("ApplyAmbientOcclusion", BindingFlags.NonPublic | BindingFlags.Instance) is MethodInfo DrawAmbientOcclusion) {
 					MonoModHooks.Add(
 						DrawAmbientOcclusion,
-						((Func<object, RenderTarget2D, RenderTarget2D, RenderTarget2D, bool, bool, RenderTarget2D>  orig,
+						((Func<object, RenderTarget2D, RenderTarget2D, RenderTarget2D, bool, bool, RenderTarget2D> orig,
 						object self,
 						RenderTarget2D wallTarget,
 						RenderTarget2D tileTarget,
@@ -955,7 +976,7 @@ namespace Origins {
 		}
 		[JITWhenModsEnabled(nameof(Fargowiltas))]
 		static void SetFargosStaticDefaults() {
-			OriginsSets.NPCs.TargetDummies[NPCType<Fargowiltas.NPCs.SuperDummy>()] = true;
+			OriginsSets.NPCs.TargetDummies[NPCType<Fargowiltas.Content.NPCs.SuperDummyNPC>()] = true;
 
 			Paintings[ItemType<EchPainting>()] = true;
 			Paintings[ItemType<WiresPainting>()] = true;

@@ -22,7 +22,7 @@
 			<HintPath>..\ModAssemblies\CalamityMod_v2.0.5.dll</HintPath>
 		</Reference>
 		<Reference Include="Fargowiltas">
-			<HintPath>..\ModAssemblies\Fargowiltas_v3.3.6.2.dll</HintPath>
+			<HintPath>..\ModAssemblies\Fargowiltas_v3.4.0.3.dll</HintPath>
 		</Reference>
 		<Reference Include="PegasusLib">
 		  <HintPath>..\ModAssemblies\PegasusLib_v1.1.4.3.dll</HintPath>
