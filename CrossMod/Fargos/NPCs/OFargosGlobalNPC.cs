@@ -1,4 +1,4 @@
-﻿using AltLibrary.Common.AltBiomes;
+using AltLibrary.Common.AltBiomes;
 using AltLibrary.Common.Conditions;
 using Fargowiltas.Content.Items.Summons.Deviantt;
 using Fargowiltas.Content.NPCs;

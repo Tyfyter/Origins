@@ -10,6 +10,7 @@
 // SpecialChest.PreventDestruction_PreventStackOverflow: Could not appply detour, malformed multitiles may cause a crash
 // MissingCrossModItem: Missing cross mod item {0}
 // ModIntegrationError: Error loading mod integration {0}: {1}
+// JITError: Error, {0} has moved or removed something, causing an error, more details in log
 
 DropRuleType: {
 	// Main: Main
