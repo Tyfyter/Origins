@@ -268,7 +268,7 @@ namespace Origins {
 					(Func<object>)(() => Math.Round(Main.LocalPlayer.GetTotalDamage(DamageClasses.Explosive).Additive * Main.LocalPlayer.GetTotalDamage(DamageClasses.Explosive).Multiplicative * 100f - 100f)),
 					() => Language.GetTextValue(path_key + "Damage"),
 					nameof(Origins), -1);
-				FargosMutant.Call("AddStat", "Origins/Explosive", "CritChance",
+				FargosMutant.Call("AddStat", "Origins/Explosive", "Critical",
 					(Func<object>)(() => (int)Main.LocalPlayer.GetTotalCritChance(DamageClasses.Explosive)),
 					() => Language.GetTextValue(path_key + "ExplosiveCritical"),
 					nameof(Origins), -1);
