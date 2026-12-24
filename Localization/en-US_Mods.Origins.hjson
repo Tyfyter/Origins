@@ -1549,6 +1549,11 @@ Buffs: {
 		DisplayName: Extinguished Debuff
 		Description: Mods.Origins.Buffs.Extinguished_Debuff.Description
 	}
+
+	Carrier_Pigeon_Buff: {
+		DisplayName: Carrier Pigeon
+		Description: It'll take anything off your hands, for a price
+	}
 }
 
 DamageClassName: {
@@ -2390,6 +2395,7 @@ Projectiles: {
 	HA_24_Missile.DisplayName: H A_24 Missile
 	Hive_Jacket_Explosion.DisplayName: Hive Jacket Explosion
 	Trenchmaker_Laser_Heatsinks_P.DisplayName: Trenchmaker Laser Heatsinks P
+	Carrier_Pigeon_P.DisplayName: Carrier Pigeon
 }
 
 Prefixes: {

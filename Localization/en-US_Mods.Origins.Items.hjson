@@ -2035,6 +2035,19 @@ Amoeba_Toy: {
 	Tooltip: Summons a Meberoid to light up the day
 }
 
+Carrier_Pigeon: {
+	DisplayName: Carrier Pigeon
+	Tooltip:
+		'''
+		Summons a carrier pigeon
+		Right click it to open its bag, it will fly off and sell whatever you put in
+		'''
+	SellText: Sell
+	CooldownText: Sell ({0})
+	NoMerchantText: There's no one around to buy from your pigeon
+	NothingToSellText: There's nothing in the bag to sell
+}
+
 Chromatic_Scale: {
 	DisplayName: Chromatic Scale
 	Tooltip: Summons a rainbow pangolin
