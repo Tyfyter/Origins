@@ -1,8 +1,8 @@
 using AltLibrary.Common.AltBiomes;
 using AltLibrary.Common.Conditions;
 using Fargowiltas.Content.Items.Summons.Deviantt;
-using Fargowiltas.Content.NPCs;
 using Fargowiltas.Content.NPCs.DevianttNPC;
+using Fargowiltas.Content.NPCs.LumberJackNPC;
 using Origins.CrossMod.Fargos.Items;
 using Origins.Items.Weapons.Ammo;
 using Origins.Tiles;
