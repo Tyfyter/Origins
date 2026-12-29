@@ -31,7 +31,7 @@ namespace Origins.CrossMod.Fargos.Items {
 			Item.maxStack = Item.CommonMaxStack;
 			Item.consumable = true;
 			Item.useStyle = ItemUseStyleID.Swing;
-			Item.rare = ItemRarityID.Orange;
+			Item.rare = Supreme ? ItemRarityID.Lime : ItemRarityID.Orange;
 			Item.UseSound = SoundID.Item1;
 			Item.useAnimation = 20;
 			Item.useTime = 20;
@@ -40,6 +40,9 @@ namespace Origins.CrossMod.Fargos.Items {
 			Item.noMelee = true;
 			if (Proj?.Projectile is not null) Item.shoot = Proj.Type;
 			Item.shootSpeed = 5f;
+		}
+		public override bool CanUseItem(Player player) {
+			return !(ModLoader.TryGetMod("SubworldLibrary", out Mod subWorldLib) && subWorldLib.Call("Current") != null);
 		}
 		public override void AddRecipes() {
 			int amt;

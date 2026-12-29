@@ -860,6 +860,7 @@ namespace Origins {
 
 			Paintings[ItemType<EchPainting>()] = true;
 			Paintings[ItemType<WiresPainting>()] = true;
+			Paintings[ItemType<WoodenToken>()] = true;
 
 			GetInstance<AmalgamatedSpiritBuff>().NPCTypes += () => [NPCType<Etherealizer>()];
 		}
