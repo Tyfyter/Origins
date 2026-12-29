@@ -1543,7 +1543,7 @@ TILES:
 (^) Riven Grass
 (^) Riven Jungle Grass
 (^) Rusty Piping
-(X) Sanguinite Brick
+(@, ^3) Sanguinite Brick !!!
 (^) Sanguinite Ore
 (^) Scrap Heap
 (^) Silica
