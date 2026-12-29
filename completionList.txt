@@ -277,12 +277,15 @@ ENEMY NPCS:
 (^) Graveshield Zombie
 (^) Hammerhand
 (X) Limestone Creeper
+(X) Muncher Scruncher
 (^) Optiphage
 (^) Packhunter
 (X) Packhunter Prowler
 (#3, ^2) Pinwheel (randomly gets stuck on walls, idk how to fix)
 (^) Power Suit Zombie
 (^) Pustule Jellyfish
+(X) Psymanti Forager
+(X) Psymanti Hunter
 (^) QM-76 'Quakemaker'
 (^) Reject
 (^) Repairboy
@@ -362,6 +365,7 @@ ENEMY NPCS:
 (^) Trash Compactor Mimic
 (X) Tree Sapper
 (^) Trijaw Shark
+(X) Unstable Process
 (#2, ^2) VV-13 !!!
 
 (X) Angel
@@ -766,7 +770,7 @@ ACCESSORIES:
 (^) Return To Sender
 (^) Rockstar Choker
 (^) Ruby Reticle
-(^) Seal of Cinders
+(ᗢ) Seal of Cinders
 (^) Scavenger Bag
 (^) Scrap Barrier (Cursed)
 (^) Scrap Barrier (Uncursed)
@@ -1002,6 +1006,7 @@ TOOLS:
 (^) Multi-Bucket
 (^) Oil Absorbant Sponge
 (^) Oil Bucket
+(@2, #) Pigeon Whistle
 (^) Pincushion
 ---
 
@@ -1451,12 +1456,17 @@ GENERIC WEAPONS:
 
 STAR SOLDIER PARTS:
 |---
+(X) A32 Pile Bunker
 (X) ASU-9u Laser Blade
+(X) CAG Grenade Launcher
 (X) DCU-4 Drone Pod
+(X) F6 Chain Blade
 (X) HEVL12 Rocket Pod
 (X) HiPCL-6 Combat Laser
+(X) KR44 Anti-Mech Rifle
 (X) Overed Grind Blade
 (X) PACT42 Chaingun
+(X) RTA2 Plasma Projectile Cannon
 |---
 
 
@@ -1489,13 +1499,12 @@ TILES:
 (X) Chromtain Ore
 (X) D:set_46/Tile/Encoded_Defiled_Grass
 (X) D:set_46/Tile/Encoded_Defiled_Jungle_Grass
-(X) D:set_46/Tile/Encoded_Defiled_Regolith
 (X) D:set_46/Tile/Encoded_Defiled_Stone
 (X) Dawnslate
 (^) Defiled Cactus
 (^) Defiled Grass
 (^) Defiled Jungle Grass
-(@, ^3) Defiled Regolith
+(␡) Defiled Regolith
 (^) Defiled Sand
 (^) Defiled Sandstone
 (^) Defiled Stone
@@ -1528,7 +1537,6 @@ TILES:
 (^) Quartz Block
 (X) Rec0d# D3f71 Grass
 (X) Rec0d# D3f71 Jungle_Grass
-(X) Rec0d# D3f71 Regolith
 (X) Rec0d# D3f71 Stone
 (X) Residue Block
 (^) Riven Cactus
@@ -1750,6 +1758,7 @@ TILES:
 (X) Cathartic Vine
 (X) D:set_46/Tile/Encoded_Hardware_Bundle
 (X) D:set_46/Tile/Encoded_Server_Stack
+(X) D:set_46/Tile/Encoded_Signal_Booster
 (^) Defiled Altar
 (^) Defiled Foliage
 (々) Defiled Heart
@@ -1762,7 +1771,7 @@ TILES:
 (^) Floodlight
 (^) Fungarust
 (^) Fuzzvine
-(^) Gel Blister
+(␡) Gel Blister
 (^) Generation Station
 (^) Hanging Scrap
 (^) Heat Vent
@@ -1783,12 +1792,14 @@ TILES:
 (X) Psymanti Pottery
 (^) Radio Broadcaster
 (X) Rec0d# C0Rr#PT3 Tree
+(X) Rec0d# D3f71 Ant3NA
 (X) Rec0d# D3f71 Bundl?
 (^) Riven Altar
 (^) Riven Foliage
 (^) Riven Pot
 (^) Sheet Metal
 (^) Shelf Coral
+(X) Shinespore
 (^) Soulspore
 (^) Steel Support Beam
 (^) Suit Locker
@@ -1950,6 +1961,7 @@ MATERIALS:
 (X) Scrappy Robot Core
 (X) Seed of Change
 (X) Soul of Spite
+(X) Vehicle Weapon Blueprint
 
 (X) Alien Conduit
 (X) Armor Piece Blueprint
@@ -2176,6 +2188,7 @@ CONSUMABLES:
 (^) Magic Oil Dropper
 (^) Polluted Water
 (X) Rigged Repairboy Controller
+(X) Shinespore Spore
 (^) Spyglass
 (^) Void Lock
 (^) White Water
